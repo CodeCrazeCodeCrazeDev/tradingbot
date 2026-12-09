@@ -26,6 +26,9 @@ class LiveDashboard:
         # FastAPI app
         self.app = FastAPI(title="Elite Trading Bot Dashboard")
         
+        from auth01_boundary import ReadOnlyIdentityBoundary
+        self.app.add_middleware(ReadOnlyIdentityBoundary, read_paths=["/api/status","/api/metrics","/api/positions","/api/orders","/health/live","/health/ready"])
+
         # Active WebSocket connections
         self.active_connections: List[WebSocket] = []
         

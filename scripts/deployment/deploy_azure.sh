@@ -1,4 +1,7 @@
 #!/bin/bash
+
+# AUTH-01: operator supplies a rotated secret; never use repository credentials.
+: "${MT5_PASSWORD:?Set a rotated MT5 password through a secure environment}"
 # Azure Deployment Script for Elite Trading Bot
 
 set -e
@@ -37,7 +40,7 @@ az keyvault create --name $VAULT_NAME \
 
 echo -e "${YELLOW}Step 5: Storing secrets...${NC}"
 az keyvault secret set --vault-name $VAULT_NAME \
-  --name mt5-password --value "WdHb@1Zk"
+  --name mt5-password --value "${MT5_PASSWORD}"
 
 echo "Enter your Outlook app password:"
 read -s SMTP_PASSWORD
@@ -58,7 +61,7 @@ az container create \
     MT5_SERVER=MetaQuotes-Demo \
     EMAIL_ADDRESS=peterkiragu68@outlook.com \
   --secure-environment-variables \
-    MT5_PASSWORD=WdHb@1Zk \
+    MT5_PASSWORD="$MT5_PASSWORD" \
   --restart-policy Always \
   --ports 8080
 

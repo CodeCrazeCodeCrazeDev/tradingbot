@@ -21,15 +21,15 @@ Deploy your MVP trading bot to the cloud for:
 
 ## 🔒 SECURITY CHECKLIST
 
-### ✅ Credentials Secured
+### Credential provisioning (rotate previously exposed credentials first)
 - Login: 97224465 (in environment variables)
-- Password: WdHb@1Zk (encrypted in cloud secrets)
-- Investor: B-CtN4Ev (read-only access)
+- Password: YOUR_ROTATED_MT5_PASSWORD (encrypted in cloud secrets)
+- Investor: YOUR_ROTATED_INVESTOR_PASSWORD (read-only access)
 - Server: MetaQuotes-Demo
 
 ### ✅ Security Measures
 - Credentials stored in cloud secrets manager
-- No hardcoded passwords in code
+- Never commit passwords to code or documentation
 - Encrypted environment variables
 - HTTPS/TLS for all communications
 - Access control via IAM roles
@@ -119,7 +119,7 @@ aws configure
 # Store MT5 password
 aws secretsmanager create-secret \
   --name trading-bot/mt5-password \
-  --secret-string "WdHb@1Zk" \
+  --secret-string "YOUR_ROTATED_MT5_PASSWORD" \
   --region us-east-1
 
 # Store SMTP password (get from Outlook)
@@ -219,8 +219,8 @@ notepad .env
 Fill in:
 ```env
 MT5_LOGIN=97224465
-MT5_PASSWORD=WdHb@1Zk
-MT5_INVESTOR=B-CtN4Ev
+MT5_PASSWORD=YOUR_ROTATED_MT5_PASSWORD
+MT5_INVESTOR=YOUR_ROTATED_INVESTOR_PASSWORD
 MT5_SERVER=MetaQuotes-Demo
 EMAIL_ADDRESS=peterkiragu68@outlook.com
 SMTP_PASSWORD=your_outlook_app_password
@@ -310,8 +310,8 @@ docker inspect --format='{{json .State.Health}}' elite-trading-bot | jq
 ```env
 # Trading Account
 MT5_LOGIN=97224465
-MT5_PASSWORD=WdHb@1Zk
-MT5_INVESTOR=B-CtN4Ev
+MT5_PASSWORD=YOUR_ROTATED_MT5_PASSWORD
+MT5_INVESTOR=YOUR_ROTATED_INVESTOR_PASSWORD
 MT5_SERVER=MetaQuotes-Demo
 
 # Notifications
@@ -416,13 +416,13 @@ WantedBy=multi-user.target
 # AWS Secrets Manager
 aws secretsmanager create-secret \
   --name trading-bot/credentials \
-  --secret-string '{"login":"97224465","password":"WdHb@1Zk"}'
+  --secret-string '{"login":"97224465","password":"YOUR_ROTATED_MT5_PASSWORD"}'
 
 # Azure Key Vault
 az keyvault secret set \
   --vault-name trading-bot-vault \
   --name mt5-credentials \
-  --value '{"login":"97224465","password":"WdHb@1Zk"}'
+  --value '{"login":"97224465","password":"YOUR_ROTATED_MT5_PASSWORD"}'
 ```
 
 ### 2. Network Security
