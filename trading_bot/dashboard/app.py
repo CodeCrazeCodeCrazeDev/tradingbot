@@ -16,6 +16,9 @@ from pathlib import Path
 from typing import Dict, List
 
 app = FastAPI(title="Elite Trading Bot Dashboard")
+from auth01_boundary import ReadOnlyIdentityBoundary
+app.add_middleware(ReadOnlyIdentityBoundary, read_paths=["/api/system/status","/api/trading/positions","/api/trading/performance","/api/alerts"])
+
 templates = Jinja2Templates(directory="trading_bot/dashboard/templates")
 
 # Mount static files

@@ -90,9 +90,12 @@ class SurvivalDashboard:
             version="1.0.0"
         )
         
+        from auth01_boundary import ReadOnlyIdentityBoundary
+        self.app.add_middleware(ReadOnlyIdentityBoundary, read_paths=["/api/status"])
+
         # Set up API key security
         self.api_key_header = APIKeyHeader(name="X-API-Key")
-        self.api_keys = self.dashboard_config.get('api_keys', ["default_key"])
+        self.api_keys = self.dashboard_config.get('api_keys', [])
         
         # Initialize data storage
         self.system_status = {}

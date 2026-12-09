@@ -90,6 +90,9 @@ if HAS_FASTAPI:
             version="0.1.0"
         )
         
+        from auth01_boundary import ReadOnlyIdentityBoundary
+        app.add_middleware(ReadOnlyIdentityBoundary, read_paths=["/health","/status","/metrics","/evolution/status"])
+
         # Store GETS instance in app state
         if gets_instance:
             app.state.gets = gets_instance
