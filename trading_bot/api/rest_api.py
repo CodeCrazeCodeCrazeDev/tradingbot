@@ -153,7 +153,7 @@ class TradingAPIServer:
         self.config = config or {}
         self.host = self.config.get('host', '0.0.0.0')
         self.port = self.config.get('port', 8080)
-        self.api_key = self.config.get('api_key', os.getenv('API_KEY', 'dev-key'))
+        self.api_key = self.config.get('api_key', os.getenv('API_KEY'))
         
         # Create FastAPI app
         self.app = FastAPI(
@@ -189,6 +189,9 @@ Use API key in the `X-API-Key` header for all requests.
             allow_headers=["*"],
         )
         
+        from auth01_boundary import ReadOnlyIdentityBoundary
+        self.app.add_middleware(ReadOnlyIdentityBoundary, read_paths=[])
+
         # Dependencies
         self.broker = None
         self.order_router = None
