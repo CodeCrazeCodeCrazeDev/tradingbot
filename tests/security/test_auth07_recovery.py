@@ -13,6 +13,7 @@ from contextlib import closing
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from auth02_execution_gate import provision_ledger
+import auth07_recovery
 from auth07_recovery import (EmergencyDenied, EmergencyGate, backup_ledger, halt,
                              provision_lease, reconcile, recover_rows, signed_state)
 
@@ -150,7 +151,7 @@ class RecoveryTests(unittest.TestCase):
     def test_operator_file_isolated_from_unprivileged_peer(self):
         self.root.chmod(0o755)
         module = self.root / 'auth07_recovery.py'
-        shutil.copyfile(Path(__file__).with_name('auth07_recovery.py'), module)
+        shutil.copyfile(Path(auth07_recovery.__file__), module)
         module.chmod(0o444)
         script = """import sys, os
 sys.path.insert(0, sys.argv[1])
