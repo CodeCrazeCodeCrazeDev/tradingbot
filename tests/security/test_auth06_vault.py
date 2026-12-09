@@ -2,6 +2,7 @@ import concurrent.futures
 import os
 from pathlib import Path
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -73,7 +74,7 @@ class VaultTests(unittest.TestCase):
     def test_ciphertext_swap(self):
         self.v.put('mt5_password', b'one', expected=0)
         self.v.put('mt5_login', b'two', expected=0)
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("UPDATE secrets SET value=(SELECT value FROM secrets WHERE name='mt5_login') WHERE name='mt5_password'")
         with self.assertRaises(VaultDenied):
             self.v.get('mt5_password')
@@ -101,7 +102,7 @@ class VaultTests(unittest.TestCase):
         self.v.put('mt5_password', b'synthetic confidential value', expected=0)
         with self.assertRaises(VaultDenied):
             self.v.get('synthetic attacker value')
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             rows = db.execute('SELECT operation,name,outcome FROM audit').fetchall()
         self.assertIn(('get', '-', 'denied'), rows)
         self.assertNotIn('synthetic', repr(rows))
