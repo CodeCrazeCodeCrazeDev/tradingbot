@@ -365,7 +365,7 @@ class CanonicalExecutionService:
 
     async def submit_authorized(self, order: OrderRequest, *, claims,
                                 risk_signature: bytes, governance_signature: bytes) -> ExecutionReport:
-        """Experimental signed paper route. The normal simulation route remains available."""
+        """Signed paper route for a service provisioned with a verifier."""
         from dataclasses import asdict
         from copy import deepcopy
         from auth02_execution_gate import PaperAuthorizationGate
@@ -377,15 +377,21 @@ class CanonicalExecutionService:
         snapshot = deepcopy(order)
         gate.consume(order=asdict(snapshot), claims=claims,
                      risk_signature=risk_signature, governance_signature=governance_signature)
-        return await self.submit(snapshot)
+        return await self._submit_paper(snapshot)
 
     async def submit(self, order: OrderRequest) -> ExecutionReport:
+        if self._authorization_gate is not None:
+            raise PermissionError("AUTH-02: signed paper permit required")
+        return await self._submit_paper(order)
+
+    async def _submit_paper(self, order: OrderRequest) -> ExecutionReport:
         self._require_paper()
         existing = self._reports.get(order.client_order_id)
         if existing is not None:
             return existing
         if self.repository is not None:
             await self.repository.record_order(order, OrderStatus.SUBMITTED)
+        self._require_paper()
         report = await self.adapter.submit_order(order)
         self._orders[order.client_order_id] = order
         self._reports[order.client_order_id] = report
