@@ -338,13 +338,14 @@ class LegacyBrokerAdapter:
 
 
 class CanonicalExecutionService:
-    """Idempotent execution boundary shared by paper and live adapters."""
+    """AUTH-02 containment: reference paper adapter only; no live authority."""
 
     def __init__(
         self,
         adapter: Optional[BrokerAdapter] = None,
         mode: str = "paper",
         repository: Any = None,
+        authorization_gate: Any = None,
     ) -> None:
         # AUTH-02 containment: arbitrary adapters cannot acquire capital authority.
         if mode != "paper":
@@ -354,6 +355,7 @@ class CanonicalExecutionService:
         self.adapter = adapter if adapter is not None else PaperBrokerAdapter()
         self.mode = mode
         self.repository = repository
+        self._authorization_gate = authorization_gate
         self._reports: Dict[str, ExecutionReport] = {}
         self._orders: Dict[str, OrderRequest] = {}
 
@@ -361,7 +363,7 @@ class CanonicalExecutionService:
         if self.mode != "paper" or type(self.adapter) is not PaperBrokerAdapter:
             raise PermissionError("AUTH-02: non-paper or external broker adapter disabled")
 
-    async def submit_authorized(self, order: OrderRequest, *, gate, claims,
+    async def submit_authorized(self, order: OrderRequest, *, claims,
                                 risk_signature: bytes, governance_signature: bytes) -> ExecutionReport:
         """Experimental signed paper route. The normal simulation route remains available."""
         from dataclasses import asdict
@@ -369,6 +371,7 @@ class CanonicalExecutionService:
         from auth02_execution_gate import PaperAuthorizationGate
 
         self._require_paper()
+        gate = self._authorization_gate
         if type(gate) is not PaperAuthorizationGate:
             raise PermissionError("AUTH-02: invalid authorization gate")
         snapshot = deepcopy(order)
