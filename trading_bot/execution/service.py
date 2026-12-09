@@ -346,17 +346,38 @@ class CanonicalExecutionService:
         mode: str = "paper",
         repository: Any = None,
     ) -> None:
-        if adapter is None:
-            if mode != "paper":
-                raise ValueError("A broker adapter is required for non-paper execution")
-            adapter = PaperBrokerAdapter()
-        self.adapter = adapter
+        # AUTH-02 containment: arbitrary adapters cannot acquire capital authority.
+        if mode != "paper":
+            raise ValueError("AUTH-02: non-paper broker adapter disabled")
+        if adapter is not None and type(adapter) is not PaperBrokerAdapter:
+            raise ValueError("AUTH-02: external broker adapter disabled")
+        self.adapter = adapter if adapter is not None else PaperBrokerAdapter()
         self.mode = mode
         self.repository = repository
         self._reports: Dict[str, ExecutionReport] = {}
         self._orders: Dict[str, OrderRequest] = {}
 
+    def _require_paper(self) -> None:
+        if self.mode != "paper" or type(self.adapter) is not PaperBrokerAdapter:
+            raise PermissionError("AUTH-02: non-paper or external broker adapter disabled")
+
+    async def submit_authorized(self, order: OrderRequest, *, gate, claims,
+                                risk_signature: bytes, governance_signature: bytes) -> ExecutionReport:
+        """Experimental signed paper route. The normal simulation route remains available."""
+        from dataclasses import asdict
+        from copy import deepcopy
+        from auth02_execution_gate import PaperAuthorizationGate
+
+        self._require_paper()
+        if type(gate) is not PaperAuthorizationGate:
+            raise PermissionError("AUTH-02: invalid authorization gate")
+        snapshot = deepcopy(order)
+        gate.consume(order=asdict(snapshot), claims=claims,
+                     risk_signature=risk_signature, governance_signature=governance_signature)
+        return await self.submit(snapshot)
+
     async def submit(self, order: OrderRequest) -> ExecutionReport:
+        self._require_paper()
         existing = self._reports.get(order.client_order_id)
         if existing is not None:
             return existing
@@ -370,6 +391,7 @@ class CanonicalExecutionService:
         return report
 
     async def cancel(self, client_order_id: str) -> bool:
+        self._require_paper()
         cancelled = await self.adapter.cancel_order(client_order_id)
         if cancelled:
             report = await self.adapter.get_order(client_order_id)
@@ -382,6 +404,7 @@ class CanonicalExecutionService:
         return cancelled
 
     async def status(self, client_order_id: str) -> OrderStatus:
+        self._require_paper()
         report = self._reports.get(client_order_id)
         if report is None:
             report = await self.adapter.get_order(client_order_id)
@@ -389,4 +412,5 @@ class CanonicalExecutionService:
         return report.status
 
     async def reconcile(self, portfolio: Optional[PortfolioSnapshot] = None) -> ReconciliationResult:
+        self._require_paper()
         return await self.adapter.reconcile(portfolio)
