@@ -66,6 +66,9 @@ class WebDashboard:
             allow_headers=["*"],
         )
         
+        from auth01_boundary import ReadOnlyIdentityBoundary
+        self.app.add_middleware(ReadOnlyIdentityBoundary, read_paths=[])
+
         # Dependencies
         self.broker = None
         self.monitor = None
