@@ -1,7 +1,7 @@
 
 from enum import Enum
 from dataclasses import dataclass, field
-import uuid, hashlib, hmac, time
+import time
 from datetime import datetime, timezone
 from typing import List, Dict, Any, Optional
 
@@ -13,39 +13,7 @@ class CapabilityDomain(Enum):
     EXECUTION = "EXECUTION"
     DEPLOYMENT = "DEPLOYMENT"
 
-@dataclass
-class SignedInterAgentMessage:
-    sender_id: str
-    sender_version: str
-    task_id: str
-    message_id: str = field(default_factory=lambda: str(uuid.uuid4()))
-    timestamp: float = field(default_factory=lambda: datetime.now(timezone.utc).timestamp())
-    causal_parent: Optional[str] = None
-    provenance: Dict[str, Any] = field(default_factory=dict)
-    payload: Dict[str, Any] = field(default_factory=dict)
-    payload_hash: str = ""
-    capabilities: List[str] = field(default_factory=list)
-    expiration: float = field(default_factory=lambda: datetime.now(timezone.utc).timestamp() + 300.0)
-    signature: str = ""
-
-    def __post_init__(self):
-        if not self.payload_hash:
-            self.payload_hash = hashlib.sha256(str(sorted(self.payload.items())).encode("utf-8")).hexdigest()
-        if not self.signature:
-            self.signature = self.compute_signature("SYSTEM_SECRET_KEY")
-
-    def compute_signature(self, secret: str) -> str:
-        data = f"{self.sender_id}:{self.sender_version}:{self.task_id}:{self.message_id}:{self.timestamp}:{self.payload_hash}"
-        return hmac.new(secret.encode("utf-8"), data.encode("utf-8"), hashlib.sha256).hexdigest()
-
-    def verify_signature(self, secret: str = "SYSTEM_SECRET_KEY") -> bool:
-        if datetime.now(timezone.utc).timestamp() > self.expiration:
-            return False
-        current_hash = hashlib.sha256(str(sorted(self.payload.items())).encode("utf-8")).hexdigest()
-        if current_hash != self.payload_hash:
-            return False # Payload was tampered with!
-        expected = self.compute_signature(secret)
-        return hmac.compare_digest(self.signature, expected)
+from auth05_identity import AgentDenied, AgentIngress, SignedInterAgentMessage, TOPICS
 
 """
 LogAct Shared-Log Backbone - UCA V6 Core Component
@@ -220,6 +188,8 @@ class UnifiedDecisionBus:
         self._running = False
         self._processor_task: Optional[asyncio.Task] = None
         self._tasks: Set[asyncio.Task] = set()
+        self._agent_ingress = None
+        self._observation_handlers = defaultdict(list)
         self._initialized = True
         logger.info("LogAct Shared-Log Backbone initialized")
 
@@ -237,6 +207,7 @@ class UnifiedDecisionBus:
                 decision_bus._log.clear()
                 decision_bus._voters.clear()
                 decision_bus._subscribers.clear()
+                decision_bus._observation_handlers.clear()
                 try:
                     decision_bus._action_queue = asyncio.PriorityQueue()
                     decision_bus._action_seq = itertools.count()
@@ -305,51 +276,32 @@ class UnifiedDecisionBus:
             except asyncio.QueueEmpty:
                 break
 
-    async def propose_action(self, action: LogAction):
-        """Proposes an action to the shared log."""
-        running_loop = asyncio.get_running_loop()
-        self._migrate_queue_to_loop(running_loop)
-        processor = getattr(self, "_processor_task", None)
-        if self._running and processor is not None and not processor.done():
-            try:
-                stale_loop = processor.get_loop() is not running_loop
-            except Exception:
-                stale_loop = True
-            if stale_loop:
-                logger.warning(
-                    "LogAct: processor task bound to a different event loop; "
-                    "restarting on the current loop so actions are not dropped."
-                )
-                processor.cancel()
-                self._processor_task = None
-        if not self._running or getattr(self, "_processor_task", None) is None:
-            logger.warning(f"LogAct: Attempted to propose action {action.action_id} while bus is not running. Starting bus...")
-            await self.start()
+    def configure_agent_ingress(self, registry_path):
+        """Trusted host startup only. No implicit registry or caller-selected key."""
+        if self._agent_ingress is not None:
+            raise AgentDenied("Agent ingress already configured")
+        self._agent_ingress = AgentIngress(registry_path)
 
-        action.status = ActionStatus.PROPOSED
-        if self._action_queue is None:
-            self._action_queue = asyncio.PriorityQueue()
-        if getattr(self, "_action_seq", None) is None:
-            self._action_seq = itertools.count()
-        # seq is the final tiebreaker: equal priorities+timestamps must never
-        # fall through to comparing LogAction instances (unorderable).
-        await self._action_queue.put((-action.priority.value, action.timestamp, next(self._action_seq), action))
-        logger.debug(f"LogAct: Action {action.action_id} queued for auditing (Priority: {action.priority.name})")
+    def subscribe_observation(self, topic, handler):
+        """Trusted startup only; observations never reach action/wildcard subscribers."""
+        if topic not in TOPICS or not callable(handler):
+            raise AgentDenied("Invalid observation subscription")
+        self._observation_handlers[topic].append(handler)
 
     async def publish(self, event: Any):
-        if isinstance(event, UnifiedEvent):
-            # Events dispatch directly to subscribers; only LogActions go
-            # through voter consensus (an event has no audit fields).
-            await self._dispatch(event)
-        elif isinstance(event, LogAction) or hasattr(event, "priority"):
-            await self.propose_action(event)
-        else:
-            action = LogAction(
-                action_type=getattr(event, "event_type", "EVENT"),
-                payload=getattr(event, "payload", {}),
-                agent_id=getattr(event, "source", "anon")
-            )
-            await self.propose_action(action)
+        """AUTH-05 public ingress: only registered, verified observation envelopes."""
+        if self._agent_ingress is None:
+            raise AgentDenied("Agent ingress unavailable")
+        claims = self._agent_ingress.accept(event)
+        from copy import deepcopy
+        # Durable acceptance precedes delivery; failures do not unconsume a message.
+        for handler in tuple(self._observation_handlers[claims["message_type"]]):
+            await handler(deepcopy(claims))
+        return claims
+
+    async def propose_action(self, action: LogAction):
+        """Unsigned legacy ingress is quarantined until trusted migration."""
+        raise AgentDenied("Unsigned action ingress disabled by AUTH-05")
 
     async def publish_contract(
         self,
@@ -358,27 +310,7 @@ class UnifiedDecisionBus:
         source: str = "foundation",
         priority: EventPriority = EventPriority.NORMAL,
     ) -> LogAction:
-        """Publish a typed foundation contract through the shared audit bus.
-
-        The bus remains backward-compatible with dictionary payloads while this
-        bridge makes the contract boundary explicit for new data and execution
-        paths. Contracts must expose ``to_dict`` so secrets and serialization
-        policy stay outside the bus implementation.
-        """
-        serializer = getattr(contract, "to_dict", None)
-        if serializer is None or not callable(serializer):
-            raise TypeError("publish_contract requires a contract with to_dict()")
-        payload = serializer()
-        if not isinstance(payload, dict):
-            raise TypeError("contract.to_dict() must return a dictionary")
-        action = LogAction(
-            action_type=action_type,
-            payload=payload,
-            agent_id=source,
-            priority=priority,
-        )
-        await self.propose_action(action)
-        return action
+        raise AgentDenied("Unsigned contract ingress disabled by AUTH-05")
 
     def subscribe(self, action_type: str, handler: Callable, subscriber_id: str = "anon", priority: int = 0):
         # Support legacy subscription signature: subscribe(subscriber_id, action_type, handler)
