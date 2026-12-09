@@ -346,6 +346,7 @@ class CanonicalExecutionService:
         mode: str = "paper",
         repository: Any = None,
         authorization_gate: Any = None,
+        emergency_gate: Any = None,
     ) -> None:
         # AUTH-02 containment: arbitrary adapters cannot acquire capital authority.
         if mode != "paper":
@@ -356,12 +357,20 @@ class CanonicalExecutionService:
         self.mode = mode
         self.repository = repository
         self._authorization_gate = authorization_gate
+        self._emergency_gate = emergency_gate
         self._reports: Dict[str, ExecutionReport] = {}
         self._orders: Dict[str, OrderRequest] = {}
 
     def _require_paper(self) -> None:
         if self.mode != "paper" or type(self.adapter) is not PaperBrokerAdapter:
             raise PermissionError("AUTH-02: non-paper or external broker adapter disabled")
+
+    def _require_emergency_ready(self) -> None:
+        from auth07_recovery import EmergencyGate, EmergencyDenied
+
+        if type(self._emergency_gate) is not EmergencyGate:
+            raise EmergencyDenied("AUTH-07: operator emergency gate unavailable")
+        self._emergency_gate.require_ready()
 
     async def submit_authorized(self, order: OrderRequest, *, claims,
                                 risk_signature: bytes, governance_signature: bytes) -> ExecutionReport:
@@ -374,6 +383,7 @@ class CanonicalExecutionService:
         gate = self._authorization_gate
         if type(gate) is not PaperAuthorizationGate:
             raise PermissionError("AUTH-02: invalid authorization gate")
+        self._require_emergency_ready()
         snapshot = deepcopy(order)
         gate.consume(order=asdict(snapshot), claims=claims,
                      risk_signature=risk_signature, governance_signature=governance_signature)
@@ -386,12 +396,14 @@ class CanonicalExecutionService:
 
     async def _submit_paper(self, order: OrderRequest) -> ExecutionReport:
         self._require_paper()
+        self._require_emergency_ready()
         existing = self._reports.get(order.client_order_id)
         if existing is not None:
             return existing
         if self.repository is not None:
             await self.repository.record_order(order, OrderStatus.SUBMITTED)
         self._require_paper()
+        self._require_emergency_ready()
         report = await self.adapter.submit_order(order)
         self._orders[order.client_order_id] = order
         self._reports[order.client_order_id] = report
