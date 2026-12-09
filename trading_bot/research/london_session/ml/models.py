@@ -40,7 +40,7 @@ class BaselineModel:
         if len(y) > 0:
             counts = pd.Series(y).value_counts(normalize=True)
             self.majority_class = int(counts.index[0])
-            self.prior_prob = float(counts.iloc[0])
+            self.prior_prob = float(counts.get(1, 0.0))
         return self
 
     def predict(self, X: pd.DataFrame) -> np.ndarray:
