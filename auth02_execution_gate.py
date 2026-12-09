@@ -1,4 +1,5 @@
 """AUTH-02 experimental paper authorization protocol; never a live broker permit."""
+from contextlib import closing
 import hashlib
 import json
 import re
@@ -42,7 +43,7 @@ def provision_ledger(path):
     path = Path(path).resolve()
     with path.open("xb"):
         pass
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db, db:
         db.execute("CREATE TABLE consumed (nonce TEXT PRIMARY KEY, account TEXT NOT NULL, "
                    "order_id TEXT NOT NULL, order_hash TEXT NOT NULL, consumed_at INTEGER NOT NULL, "
                    "UNIQUE(account, order_id))")
@@ -91,7 +92,7 @@ class PaperAuthorizationGate:
             self._risk.verify(risk_signature, signing_bytes("risk", claims))
             self._governance.verify(governance_signature, signing_bytes("governance", claims))
             # No creation or repair on the execution path. Missing/corrupt ledger denies.
-            with sqlite3.connect(self._ledger, uri=True, timeout=2.0) as db:
+            with closing(sqlite3.connect(self._ledger, uri=True, timeout=2.0)) as db, db:
                 db.execute("PRAGMA synchronous=FULL")
                 db.execute("BEGIN IMMEDIATE")
                 now = int(time.time())
