@@ -136,6 +136,7 @@ class LegacyBrokerAdapter:
     """
 
     def __init__(self, broker: Any, venue_id: str = "legacy") -> None:
+        raise PermissionError("AUTH-08-R1: legacy broker adapter quarantined")
         if broker is None or not hasattr(broker, "place_order"):
             raise ValueError("LegacyBrokerAdapter requires a broker with place_order()")
         self.broker = broker
