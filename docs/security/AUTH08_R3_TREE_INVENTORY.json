@@ -1,0 +1,2025 @@
+{
+  "baseline_commit": "3e61be697a8dec59400ce9fb6bc8c3daf5cee620",
+  "root_tree": "f579456ccc07c01991b89217b2d6e234aacef81a",
+  "truncated": false,
+  "entries": 12389,
+  "tracked_blobs": 11235,
+  "unique_blob_ids": 9706,
+  "tracked_bytes": 260512553,
+  "python": {
+    "total": 8969,
+    "archived_or_quarantined": 1737,
+    "non_archive_test": 3560,
+    "non_archive_non_test": 3672
+  },
+  "priority_filename_candidates": [
+    {
+      "path": "auth02_execution_gate.py",
+      "sha": "599a9baeacabe77ce1b3c6613ca394ac2486938d",
+      "size": 5623,
+      "mode": "100644"
+    },
+    {
+      "path": "broker/__init__.py",
+      "sha": "8fda8bfe1326c20a3dc62486fb587e369ce2b135",
+      "size": 685,
+      "mode": "100644"
+    },
+    {
+      "path": "broker/binance_broker.py",
+      "sha": "65f0e0dd60b3dc26c3e24e2fd5b82e66da1810b5",
+      "size": 10938,
+      "mode": "100644"
+    },
+    {
+      "path": "broker/broker_interface.py",
+      "sha": "af3e3c561cedc0d9b94f8b27bd0e016482bbb467",
+      "size": 11241,
+      "mode": "100644"
+    },
+    {
+      "path": "broker/ib_broker.py",
+      "sha": "3ad3b21ab4255fd7b928399219b8914ec51d3eba",
+      "size": 12733,
+      "mode": "100644"
+    },
+    {
+      "path": "diagnostics/position_sizing_improvements.py",
+      "sha": "14c163cc5878d3a1789433c23d3d422d8fe49a28",
+      "size": 9686,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/fixes/fix_position_check.py",
+      "sha": "c77af8df24132857add817e209ff5ceb84b2b6d1",
+      "size": 324,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/fixes/fix_position_sizing.py",
+      "sha": "14a946b07bdf20b488b010032830949f2b3da606",
+      "size": 1825,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/fixes/fix_position_sizing_correct.py",
+      "sha": "3fecfee73b65411b969f2c1287d113600e161546",
+      "size": 4084,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/launchers/run_live_trading.py",
+      "sha": "4f45234ca1d5f81f532b53a37ca0821b4a041859",
+      "size": 15181,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validation/validate_and_fix_position_sizing.py",
+      "sha": "bc235a892a13fc6d45790886ef451db8af318e3b",
+      "size": 11541,
+      "mode": "100644"
+    },
+    {
+      "path": "trading/order_execution.py",
+      "sha": "1707727f9d3a3ae382bd05a81116936814fc94bc",
+      "size": 14064,
+      "mode": "100644"
+    },
+    {
+      "path": "trading/order_fill_tracker.py",
+      "sha": "223d383b170e2bb4de9d07586cb3b4b8f839ffe4",
+      "size": 10545,
+      "mode": "100644"
+    },
+    {
+      "path": "trading/position_manager.py",
+      "sha": "ed3350436ad1ebaa55cef727da1983abe129b8a7",
+      "size": 16684,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/adaptive_systems/order_flow_analyzer.py",
+      "sha": "2203d8f878562fba9aaf76ef4771a077d2e717ac",
+      "size": 30230,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/__init__.py",
+      "sha": "694843166a7f4bf5175268a8018003650b2e3166",
+      "size": 2460,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/auction_analyzer.py",
+      "sha": "b197eaaf2fd6fc49924313c7bce3743dc4a205a6",
+      "size": 1315,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/basket_execution.py",
+      "sha": "1dc39494b5ddcf25e74a88c5d715622025296ab7",
+      "size": 1207,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/block_trading.py",
+      "sha": "52587809997bf2202019dd7a06ff2480a5407314",
+      "size": 1288,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/circuit_breaker.py",
+      "sha": "ffe383785563cb0c0ad396994e65891a6414d6b4",
+      "size": 1321,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/cross_venue.py",
+      "sha": "6dc0edc5dedb1f3d4fbdb565df05d3eedbb17f96",
+      "size": 1453,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/dark_pool_router.py",
+      "sha": "98f9d9ac4e84984148719924623e4bb38cf0d024",
+      "size": 1168,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/execution_algo.py",
+      "sha": "f5528622a63af153d768e614db0bd0aec5c78211",
+      "size": 1166,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/execution_quality.py",
+      "sha": "11c77ff944602079c13259b2a17a16bc24851443",
+      "size": 1312,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/fill_probability.py",
+      "sha": "26869f6a1a5cd7dc07d841d228987ebccdee62dc",
+      "size": 1218,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/flash_crash.py",
+      "sha": "e444f7575ea4f76a2c177dfdbfccd6b53898c066",
+      "size": 1433,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/iceberg_detector.py",
+      "sha": "ac4dba5ce50a770ebe7e7863496e8fefb5c18e72",
+      "size": 1236,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/internalization.py",
+      "sha": "444c2c8348d85ccc694a55af4ed1ae20b7aa5618",
+      "size": 1248,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/inventory_manager.py",
+      "sha": "770cd5eda1b583b2b28d62625f9abac9c97e6901",
+      "size": 1302,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/latency_optimizer.py",
+      "sha": "d30662f883defcafb21fa04a67f29d0f5d6e1007",
+      "size": 1081,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/market_impact.py",
+      "sha": "3310082392d1b73920b35b92abcec66ec7d8440f",
+      "size": 1247,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/market_making.py",
+      "sha": "8b75aca5bea05e7147912443025edeaa629d5ffc",
+      "size": 1255,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/momentum_ignition.py",
+      "sha": "241eed2be745838641b0181ca8798e8e299b6b35",
+      "size": 1450,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/order_book_analysis.py",
+      "sha": "ecc4aafcaac92d092f4b01f5de688e2b0816960f",
+      "size": 1306,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/pairs_execution.py",
+      "sha": "be9ac4b04594742c32b8a9ebded282f89629600c",
+      "size": 1164,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/pre_market.py",
+      "sha": "c8539c1ec75f247fc1c366f8d65d8b42e158727e",
+      "size": 1382,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/price_improvement.py",
+      "sha": "92e88c23472a305eaec5713ac52b686042d11141",
+      "size": 1255,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/queue_position.py",
+      "sha": "6ed14f4d19235eb0f1411d25f44ec5f5dc2c50d9",
+      "size": 1223,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/rebalance_optimizer.py",
+      "sha": "91da9e7ce153717496021239e4f39eec6b4552bb",
+      "size": 1343,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/slippage_predictor.py",
+      "sha": "7fdf749e94c20fdebde13b379faf47b951fb60a6",
+      "size": 1170,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/smart_order_router.py",
+      "sha": "1b381fa8e2e9e94769c697564a349d51fe6ae7ea",
+      "size": 1316,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/spoofing_detector.py",
+      "sha": "7ce563828f5919967593df4d5526cb086a05323e",
+      "size": 1217,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/spread_capture.py",
+      "sha": "6fd6cbf6d070c28f90124b120ab8b6574897a830",
+      "size": 1305,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/tick_data.py",
+      "sha": "c3ec550f4cfc4cde02d0db98fc20eb11da57d189",
+      "size": 1184,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/transaction_cost.py",
+      "sha": "686505c12cdc53588230f51f2aa6654d9568df83",
+      "size": 1200,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/execution_microstructure/venue_selection.py",
+      "sha": "e4b1369213527ad1908a1cfff52a4215bc794d22",
+      "size": 1343,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/advanced_intelligence/nlp_capabilities/executive_quotes.py",
+      "sha": "8162998c424f0bd15962a3fb4bf8db08e3af1e83",
+      "size": 1501,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/adversarial_decision/position_sizer.py",
+      "sha": "b64ab1cd8a1657959f9e074d115c18d57cfdb721",
+      "size": 12955,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/agents/executor_agent.py",
+      "sha": "bd55b29a930c24b1accc35e0f3d0e55aa868f909",
+      "size": 2546,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/ai_core/agents/executor_agent.py",
+      "sha": "0ffa83c5347399d3b3d539655f7221006dfa6fc6",
+      "size": 514,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alpha_engine/advanced_execution.py",
+      "sha": "5435bcaaa5e5a8210e8169755106b2c79475e8c4",
+      "size": 36415,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alpha_engine/advanced_rl_execution.py",
+      "sha": "0c866f8fda22cd235ad7c4da596e5b445f2d9cf2",
+      "size": 25377,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alpha_engine/execution.py",
+      "sha": "74983f08172a3a04a67b98caac6ac882a4cfbddf",
+      "size": 34133,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alpha_engine/rl_execution.py",
+      "sha": "69e761ee19e0f7ce29280aa109a9a08de6f0adac",
+      "size": 25423,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alphaalgo_core/broker_hub.py",
+      "sha": "f4f92c260429bab96fe9cf5c2e9ee6ac2a31128a",
+      "size": 18294,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alphaalgo_institutional/layer6_execution.py",
+      "sha": "74e73b6e156c77564cca9f71b014acee005d221c",
+      "size": 32834,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alphaalgo_v2/execution/__init__.py",
+      "sha": "f3e751a996e61fde08ee7da879e81ee9029aeb44",
+      "size": 291,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alphaalgo_v2/execution/algorithms/__init__.py",
+      "sha": "3109e6a3518915d505fda3b3fe31a0248f8adee6",
+      "size": 321,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alphaalgo_v2/execution/algorithms/smart.py",
+      "sha": "c882d72bb901beaf9bf0be5a82a7099e1863b87d",
+      "size": 8308,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alphaalgo_v2/execution/brokers/__init__.py",
+      "sha": "1ad3e6b94d258aad654f4c3ceeb7f48b1b67776e",
+      "size": 294,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alphaalgo_v2/execution/brokers/base.py",
+      "sha": "63c846058e7741ccea5c4b7e293fced02f0bd499",
+      "size": 5128,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alphaalgo_v2/execution/brokers/paper.py",
+      "sha": "feaac7430a838d31cd0c644dfb5e081aed298d88",
+      "size": 12824,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alphaalgo_v2/execution/engine.py",
+      "sha": "9b32a282a813cbc655c8f322f6e8f230ab66e218",
+      "size": 10359,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alphaalgo_v2/risk_engine/position/__init__.py",
+      "sha": "d178e89bce8451003ba4384ba37d0fa0aadf1f30",
+      "size": 297,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/alphaalgo_v2/risk_engine/position/sizer.py",
+      "sha": "2de0f85f3f974ede4cfb626dc0cb6ed1e442c53a",
+      "size": 10019,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/analysis/advanced_order_flow.py",
+      "sha": "2c66ffac748b8b1bf0f012e9b82c07923785122d",
+      "size": 29644,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/analysis/institutional_order_flow.py",
+      "sha": "65b299acffd122cbee8a74ec96203bf94321924a",
+      "size": 26790,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/analysis/order_block.py",
+      "sha": "5a5e8279ea0cf0beb617d41e895d564a50cb62a3",
+      "size": 3618,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/analysis/order_block_tracker.py",
+      "sha": "36ff1d5296960b3db0efc1792c5a2f9aff0069e5",
+      "size": 27520,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/analysis/order_flow.py",
+      "sha": "bdf63c221dbd9f1aa182f6b0738965eac753b690",
+      "size": 54688,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/analytics/order_flow_intelligence.py",
+      "sha": "acace6e634bdd7b69abe6089a90327c65f22d0f6",
+      "size": 35932,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/apex_fi/layer5_execution_intelligence.py",
+      "sha": "98b3598bfbd66f39c8b9094246e5173d8466320b",
+      "size": 22430,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brain/tier2_orderflow.py",
+      "sha": "43c26e31e3a69125d4040e8810790805edab51de",
+      "size": 21415,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brain/tier8_execution.py",
+      "sha": "a26b95c2e04acc39e5bd3a4669886931e0591d24",
+      "size": 21374,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/bridges/core_to_execution_bridge.py",
+      "sha": "b51b7688c09408436b253f239d66b7ccc6b1a07c",
+      "size": 2821,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/bridges/signals_to_execution_bridge.py",
+      "sha": "e4fc05c8010919774698837ef99c0912dcc724b3",
+      "size": 2845,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/broker.py",
+      "sha": "0bf2e62638a3628cebe75be8c99fee1664a6a6af",
+      "size": 598,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/broker/__init__.py",
+      "sha": "0ccdabc3e398febc8f1d0f5d9aba0fc851957877",
+      "size": 1810,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/broker/binance_broker.py",
+      "sha": "8a6ac91d696e331906aa6989818ff40a8324c4ca",
+      "size": 11181,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/broker/broker_interface.py",
+      "sha": "af3e3c561cedc0d9b94f8b27bd0e016482bbb467",
+      "size": 11241,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/broker/ib_broker.py",
+      "sha": "e41ea3fcf89da183d138fef265a4355b43a88435",
+      "size": 13058,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/__init__.py",
+      "sha": "2b7de2ca33fe85e12ff461f91634ad9976571e3d",
+      "size": 2664,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/adapter_bridge.py",
+      "sha": "d7fe407a5a3d0beab32b5720fb077c81f005cb39",
+      "size": 860,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/alpaca_adapter.py",
+      "sha": "38c3519ef3eae4719e5af8623759cb84cd41f7b2",
+      "size": 17792,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/alpaca_broker.py",
+      "sha": "8008b1a428776d29c21dd91f8cb4b0fa904bc879",
+      "size": 1612,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/binance_adapter.py",
+      "sha": "fcaf20134bc51f700f9b92d3ff904cbf543a7bef",
+      "size": 27061,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/binance_broker.py",
+      "sha": "bca8fc81b9265ff7668f8b3dfb0e228ae7369a81",
+      "size": 1618,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/broker_adapter.py",
+      "sha": "57202daba29f0600a968457582edcf87e5449795",
+      "size": 34041,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/broker_interface.py",
+      "sha": "3432e64f9dbb8728cb49056226a8548a4d278445",
+      "size": 2576,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/connection_manager.py",
+      "sha": "5bf7b2722fdc7314607fb2c7e86d646bd42d69d0",
+      "size": 22372,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/free_brokers.py",
+      "sha": "320a4198348458ac338d0280af03b89373c69a86",
+      "size": 2540,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/kraken_adapter.py",
+      "sha": "3428052aa17903beaa12511b9aac5a5d4ea77f66",
+      "size": 20172,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/live_order_router.py",
+      "sha": "c5054a3970b44ade26f17dda4cbf18f8df1c5129",
+      "size": 27795,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/mt5_adapter.py",
+      "sha": "a5a8e719af992d05a42cec8c595c779f9c62af62",
+      "size": 23624,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/mt5_adapter/MT5.py",
+      "sha": "6cbd979d3dd9865c37466fa292c2d6054037dfa5",
+      "size": 1939,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/mt5_adapter/__init__.py",
+      "sha": "d75b07b2f72e7bdae48bf3527b32c0d7d95fa0b2",
+      "size": 139,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/mt5_broker.py",
+      "sha": "df487c7887167fbb4ab9f3cd9134b882b0f2cf1f",
+      "size": 1635,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/multi_broker_adapter.py",
+      "sha": "9bd06a21029d89df3ddca6d1c5cd0e6b6f297393",
+      "size": 20527,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/brokers/real_broker_integration.py",
+      "sha": "6a5be075d128aaf6cbd5e44d9b7475870f52cd72",
+      "size": 42819,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/connectivity_unified/unified_connector.py",
+      "sha": "5184f4f16c52b3db75479419687fd11b10680dbd",
+      "size": 10710,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/connectors/__init__.py",
+      "sha": "69988a559d404c83715095880758e4003f813a1e",
+      "size": 1210,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/connectors/base_connector.py",
+      "sha": "21371c8e1bff4099f8f6cfd8863fd71889aa63eb",
+      "size": 8417,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/connectors/binance_connector.py",
+      "sha": "423b3347f6f7060da23e3a4e7be494b587cf84ef",
+      "size": 14014,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/connectors/exchange_abstraction.py",
+      "sha": "f961fe371b67f22eaba06cda2782aeafb972b81a",
+      "size": 26866,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/connectors/exchange_monitor.py",
+      "sha": "4534bca81012bd9e32f92243677ad3cbcbe251f7",
+      "size": 25264,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/connectors/interactive_brokers_connector.py",
+      "sha": "e2cc168d4166988f7e9dc012d4f833fb36558ddc",
+      "size": 22570,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/connectors/mt5_connector.py",
+      "sha": "1e336f5e684d437779deca4ff930f58ea120da01",
+      "size": 21087,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/connectors/ticktrader_connector.py",
+      "sha": "3b34772fd8eaec190012eef068e4e6ac57a43217",
+      "size": 18808,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/core/confidence_weighted_position_sizer.py",
+      "sha": "9086bf2f21fae813a3eead10ca3dcc783a9596eb",
+      "size": 13608,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/core/emergency_kill_switch.py",
+      "sha": "1f6143f6f225119f229e89d1ceb01de9f108bfe2",
+      "size": 16191,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/core/execution_bridge.py",
+      "sha": "828e21566880be57fdbf325708804e03f8bb75be",
+      "size": 13096,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/core/execution_manager.py",
+      "sha": "4a6268da1dc2dfc498dcb0e56dc679f7301ea250",
+      "size": 30983,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/core/explicit_claim_decomposition.py",
+      "sha": "81049218c0e036da67aa74a3cbb70be83d55f0ac",
+      "size": 26962,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/core/infrastructure/broker_adapter.py",
+      "sha": "1fd5b704301a2141b70f8c4be3eb7bdb88f86918",
+      "size": 1129,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/core/liquidityawareexecutor.py",
+      "sha": "b09715ba225467761e23023f910397637c55699c",
+      "size": 1389,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/core/position_reconciliation.py",
+      "sha": "f5ad972e292fd236998fa85b99ca04b3ee24402d",
+      "size": 17660,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/core/risk/evaluators/execution.py",
+      "sha": "94ca97ad0a9d5fe09f04e921b81df4e708ae1b40",
+      "size": 997,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/critical_fixes/execution_quality_monitor.py",
+      "sha": "f90ab0e33c1bb9706cc12e9feb9972ec326b1f14",
+      "size": 27783,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/critical_fixes/multi_layer_kill_switch.py",
+      "sha": "dee4c3d539c6458232e3f6085a1b93d08c551321",
+      "size": 26009,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/critical_fixes/position_state_manager.py",
+      "sha": "762714f01a8d98304212eb15b59605fd10230c3c",
+      "size": 30067,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/database/influxdb_connector.py",
+      "sha": "27301a251621de231e9852ae73765ef4d94fcb66",
+      "size": 2602,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/database/order_flow_processor.py",
+      "sha": "2c7e74987718e0d6904d680db7d0df126599bff1",
+      "size": 14068,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/decision_governance/execution_engine.py",
+      "sha": "e521465299bc1d11793a4164c3d3d5ca4f1479f3",
+      "size": 17631,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/decision_governance/execution_engine_enhanced.py",
+      "sha": "a2290d317083142bde4893b94036d33a2e74bfd4",
+      "size": 20381,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/deepchart/execution_forecast_engine.py",
+      "sha": "65048598d8f1d9838ffd67e1d3020bce65421826",
+      "size": 16350,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/deepchart/intent_decomposition_core.py",
+      "sha": "3b75131c3a0711624453c1b66ff0226736118b10",
+      "size": 26041,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/elite_ai_system/elite_execution_engine.py",
+      "sha": "e0a2bf7e9a739b20ecc79068fcaf247f46150e6a",
+      "size": 18464,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/elite_system/order_flow_decryptor.py",
+      "sha": "4b59c900b95d64554bf322b5fbc4111667bc11c8",
+      "size": 49762,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/__init__.py",
+      "sha": "0c7a7ffdc372606f55625b95177e4b511c10cc91",
+      "size": 4036,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/adaptive_exits.py",
+      "sha": "6fcb730d7a69386c015b4a59341d72a76413c6a4",
+      "size": 1500,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/advanced_algorithms.py",
+      "sha": "15aed46b5ef81d7a66cde1b2dc5a798e800b9217",
+      "size": 30224,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/advanced_execution_algorithms.py",
+      "sha": "133b84d7f1556c91e0b87bfcb3a37c6a40df1d35",
+      "size": 17839,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/advanced_order_management.py",
+      "sha": "3acc286de4cccd3796f7da206c04f171c1ca210e",
+      "size": 34769,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/algorithms.py",
+      "sha": "1af1f88fb355a39db7543761caa6ac3e287e24c4",
+      "size": 36203,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/algorithms_updated.py",
+      "sha": "7b0702fae959fb999a0c502a27363705f069a901",
+      "size": 35021,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/almgren_chriss.py",
+      "sha": "b5a6bace48c9a436f0fd87c6b71a74f0a3240848",
+      "size": 11517,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/atomic_execution.py",
+      "sha": "ce6c250e7d4a82c4dcbb4bd8f6a458d99b76670d",
+      "size": 15537,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/binancebroker.py",
+      "sha": "e3e22ff4437d86159f95816f61408aa7e4072d36",
+      "size": 1263,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/brokerconnectionmonitor.py",
+      "sha": "bfd4831ab9776bf134e5d0e357b5bda40ff40a81",
+      "size": 1403,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/brokerfactory.py",
+      "sha": "2e918ba93e0d3768a19d9a5f9567208b4dbcdbe1",
+      "size": 1263,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/chainofthoughttrader.py",
+      "sha": "b2058712f618e8684eefd8f4fd40dceafb4a96be",
+      "size": 1361,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/complete_execution_system.py",
+      "sha": "4742e706d654d1f34c62784edb46bd373c71226c",
+      "size": 11209,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/dark_pool_executor.py",
+      "sha": "a3170f1c10274029d62a1ee0882cb989bf0e6f71",
+      "size": 17796,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/dynamic_management.py",
+      "sha": "b12d9441af56c0948a34e8511d0faaf09acfa708",
+      "size": 1536,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/execution_scheduler.py",
+      "sha": "edc465f435ca741bdfe26079e9bd69bd877d9695",
+      "size": 2599,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/exit_optimizer.py",
+      "sha": "8bad8588f174410a36afb057ad79d7b84db1cd57",
+      "size": 10122,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/exit_strategy.py",
+      "sha": "d36c11880ab709ec5af09aa204e5a8e56c888636",
+      "size": 1491,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/explainabletrader.py",
+      "sha": "ba61a4d4307705b39fce3e79a6a420214f0a9363",
+      "size": 1319,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/fill_tracker.py",
+      "sha": "d60a5a84c6e861fcd2d2e6dc61979b51c4392e9c",
+      "size": 16126,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/frequency_limiter.py",
+      "sha": "5ae43cdbeff4ac8d1911e677183a5adbbcc50ac1",
+      "size": 2581,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/iceberg_executor.py",
+      "sha": "c1aeeaecb6e94c6fcc1e78afd9ae41df5348effd",
+      "size": 1666,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/iceberg_optimizer.py",
+      "sha": "dc55d4a7584e6fcdbbfb81ef2d5eab6962bd6a4f",
+      "size": 17184,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/idempotent_executor.py",
+      "sha": "a7c28220cb7617b4df15d3a75db924e041fcc3f8",
+      "size": 14378,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/impact_calibration.py",
+      "sha": "f4fe98c94ee46d567f126efcd71a46720d2e53ac",
+      "size": 2590,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/interactivebrokersbroker.py",
+      "sha": "9f3d1cf9462e346926d3bdd3fb0bbb51d7777f66",
+      "size": 1417,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/internetawareexecution.py",
+      "sha": "acfc9ad0a2f7e7aac5d5f4bd16dcb9604147819b",
+      "size": 1389,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/liquidity_analyzer.py",
+      "sha": "49f333073b93bcb7366aded744ead3702f2bcc20",
+      "size": 71826,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/liquidity_aware_sizer.py",
+      "sha": "beb64babaeb793155c063d0b018c3668781565fc",
+      "size": 20089,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/live_executor.py",
+      "sha": "a7072639a0cf0bf6bc5b4d031d9c16419f4d3e2f",
+      "size": 7344,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/lob_smart_router.py",
+      "sha": "d635f059f26ac8254249c70eb5bc741d4388a3a5",
+      "size": 2565,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/market_impact.py",
+      "sha": "c0a3e1b19d6abbf3848e3ad614b392bb7d7dfac4",
+      "size": 31402,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/mt5broker.py",
+      "sha": "b13ec7e32f19b0ef0a5da50835d80a8a38c4aa0b",
+      "size": 1207,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/order_confirmation.py",
+      "sha": "2adcb442ae0ae67129df01a09d912fae249aac5d",
+      "size": 10649,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/order_execution.py",
+      "sha": "ba9b35d87df057f2fbe6d16e76755795a187b462",
+      "size": 2563,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/order_manager.py",
+      "sha": "2aafaedba05fd75e49299cdcfe2f5906c9bf7346",
+      "size": 25751,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/order_reconciliation.py",
+      "sha": "e506bf8b00d852c77e01d574193e93d6bb8a854c",
+      "size": 2608,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/order_state_machine.py",
+      "sha": "719a62a2bf6e42ec252b911b5717315a1e30bd6e",
+      "size": 27958,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/orderblockpanel.py",
+      "sha": "4e9047108a46a1f57cc287e1c68a03c7fac6d270",
+      "size": 1291,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/orderbookanalyzer.py",
+      "sha": "5dc01c6e79923852e8f8066abb4cf50b356fed65",
+      "size": 1319,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/orderbookencoder.py",
+      "sha": "dcbc27cd15f6cef2ff812197aac97ca04eeb3944",
+      "size": 1305,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/orderexecutionmanager.py",
+      "sha": "5b2f1c1faa7c6ee7a8d15c9f02de791b165f0af9",
+      "size": 1375,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/ordermanager.py",
+      "sha": "5b65cedea924c5ffa9a86573909a6326ccf06464",
+      "size": 1249,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/paper_executor.py",
+      "sha": "329c2028e94e2adf74e7e7ca3735ace16472701b",
+      "size": 9809,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/partial_fill_aggregator.py",
+      "sha": "959bfc087a8532c855c5bc9ed1aba6123b668787",
+      "size": 15573,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/position_manager.py",
+      "sha": "63a36c45719623b76b68c8744cce0f51177b4f31",
+      "size": 2572,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/profit_maximizer.py",
+      "sha": "893acef22d1566ec39e91dc93d0ccaac0d53430b",
+      "size": 1518,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/robust_retry.py",
+      "sha": "e7f00fd0ec030aad6c2f4ec84309f64e544061c6",
+      "size": 13204,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/service.py",
+      "sha": "1dabff20cf2ef6dc64dd0e615b51c9f414981b68",
+      "size": 19331,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/slippage_protection.py",
+      "sha": "a40b4265bd3e5855f4776a3728586abfe6a5739b",
+      "size": 9162,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/slippage_tracker.py",
+      "sha": "9e82b79a66b0babd3d18efd3f521feacc7fc7200",
+      "size": 11207,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/smart_execution.py",
+      "sha": "d5d5f1bb7e991aa32aa05f50bd04d683372afab9",
+      "size": 79431,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/smart_order_router.py",
+      "sha": "45fc193553a74018110887d14e0ef0ab74e225cf",
+      "size": 17963,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/smart_router.py",
+      "sha": "a7679171ae402d4faef3750fd4c34a9a7f0d14b7",
+      "size": 5003,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/trade_executor.py",
+      "sha": "2c85e3a724d964b1338abc56ab1a78cd4532cc96",
+      "size": 8852,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/trailing_stop.py",
+      "sha": "4304929d8052b2e45fbe4aad2f152c5a2c5e76d1",
+      "size": 9273,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/twap_executor.py",
+      "sha": "c4f8486d98ab7ea79529fb7bd865705a8a4125c5",
+      "size": 2545,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/execution/vwap_executor.py",
+      "sha": "23b1ee66bb4bba26f477d3b9a79ff1bf361ed276",
+      "size": 2545,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/hedge_fund/prime_broker.py",
+      "sha": "70d43ac1eedbffe20a0dc894c599e0cb235dff3b",
+      "size": 24658,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/improvements/forecast_improvements/position_sizing.py",
+      "sha": "e65ae13e38d3b10640bbb1ae15b7757d27c94c86",
+      "size": 29408,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/improvements/forecast_improvements/real_broker_connection.py",
+      "sha": "8f366cf0a50b61636a1f24f81b8e73f3eeaffbf3",
+      "size": 41675,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/improvements/position_sizing.py",
+      "sha": "6032d590da24b14cfd99e8af43599ef4230158d3",
+      "size": 19293,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/ingestion/orderbook_builder.py",
+      "sha": "4e68caf41cf912eec93f0787f199b578e8167323",
+      "size": 23441,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/market_intelligence/trading_execution.py",
+      "sha": "1356de48d9c52dbe65884ddf58163a755c0c68c7",
+      "size": 34233,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/ml/limitorderbookagent.py",
+      "sha": "c90e13af4cd6e9acf2d8167f300b08d1a7f40069",
+      "size": 1347,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/msos/execution_reality.py",
+      "sha": "9a62ddef1b1bd872897ccf9b8f83fc3b7ecd973f",
+      "size": 21400,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/neuros_evolution/execution_stages.py",
+      "sha": "c201b943ee997e2622f2aaee4c9bd29cc9be86c0",
+      "size": 36096,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/neuros_evolution/universal_model_connector.py",
+      "sha": "88b751ad3fd32cc8f0f21c952a1e7f5c80c19b8e",
+      "size": 21243,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/observability/strategy_kill_switch.py",
+      "sha": "de5b7def26410f6212f1474ad4f019165d7b33ca",
+      "size": 23985,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/orchestrator/execution_engine.py",
+      "sha": "a6cd362b9a71398580ef8fc05289aec7e99187d4",
+      "size": 29269,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/orchestrator/position_rotator.py",
+      "sha": "5c8ad7f3db43dd5e905c36b689cef9872bb9767d",
+      "size": 16047,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/position/__init__.py",
+      "sha": "34c12876c435e6329e10626f2ce6fb0b335db9b9",
+      "size": 1803,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/position/advanced_position_manager.py",
+      "sha": "8221a9f2659e403479045d30a0ba7cbee6619cf1",
+      "size": 31492,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/position/position_management.py",
+      "sha": "d4aa410ac7ddace2978000339e5a90560c9b2f36",
+      "size": 44399,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/position/position_manager.py",
+      "sha": "af6ceb8175c58bd8a490ea28618057eca113de8f",
+      "size": 1691,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/position/position_tracker.py",
+      "sha": "406f7a2456d2bec4f198e1dc065d2f5da3d860c5",
+      "size": 1641,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/position/realtime_pnl.py",
+      "sha": "8a0d8eb039ad21497777ad6e674e870f940ad62b",
+      "size": 21903,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/position_manager.py",
+      "sha": "e834a34c376d5da8687520476490b8627bda4895",
+      "size": 17888,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/production/interactive_brokers_live.py",
+      "sha": "8e6a5fb95039e2872319c1cd57438217f59acf3b",
+      "size": 35906,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/production/live_trading_system.py",
+      "sha": "20bf7aabc1990cf1f8d5aab94bf7c99d891fefb0",
+      "size": 45612,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/radar_ai/agents/execution_agent.py",
+      "sha": "2655f8a734e1cda75674e6c9e9287d2d44189c70",
+      "size": 14229,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/reality_gates/execution_realism_gate.py",
+      "sha": "9a75f52bb6c1f46c30e0ff8c5b4c9fa096d32c7b",
+      "size": 19012,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/reality_gates/kill_switch_gate.py",
+      "sha": "e1acd00d0b6e30b12f42951a4bbe5f89b5f8761a",
+      "size": 22393,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/realtime/realtime_execution.py",
+      "sha": "850c3aecb3dba6076491f1d37eb569d1249c1f89",
+      "size": 19607,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/recursive_improvement/execution_recursion.py",
+      "sha": "5f06985cc736c5c54011c20e4282ab580ee65058",
+      "size": 20036,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/research/alpha_research/orderbook_forecaster.py",
+      "sha": "da192d51050b40071e237205dc7b3f45f2cfce93",
+      "size": 29045,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/research/alpha_research/smart_order_router.py",
+      "sha": "44cb527e1a033419c4efac3fef47364ad103d8c8",
+      "size": 40038,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/research/london_session/execution_adapter/__init__.py",
+      "sha": "6616d7351a99388923a8f47ea786809085b2908e",
+      "size": 113,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/research/london_session/execution_adapter/london_execution.py",
+      "sha": "96bca7c67066e058b3a3af8b4b5a0b98443cf9ba",
+      "size": 4165,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/risk/advanced_position_sizing.py",
+      "sha": "e755199e04f42ae6f3f603440723cda954b3b533",
+      "size": 2649,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/risk/fractal_position_sizing.py",
+      "sha": "a922fa5f80b536aa67bea20375b073bd51e109d1",
+      "size": 1572,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/risk/position_size_calculator.py",
+      "sha": "1947ce3d4358e8f4c2153cb3189b09d03fcefc72",
+      "size": 13921,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/risk/position_sizer.py",
+      "sha": "4b12fbd889b4e9b2a54ba2674db233e58b0a0acc",
+      "size": 15603,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/risk/position_validator.py",
+      "sha": "ad7264fbbbd406aef0368e5b22a5f0b43ced8ebf",
+      "size": 2457,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/risk_management/position_sizing.py",
+      "sha": "6cfc7acb95ac27fdc084e8cf1a68c591401a437b",
+      "size": 32323,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/rl_executor.py",
+      "sha": "e32443021f6790b2f162a266e70fc1ac6b7e267f",
+      "size": 637,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/safety/emergency_kill_switch.py",
+      "sha": "927b586ac8ce6fb102f8681a0452d60f89d94426",
+      "size": 15253,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/self_healing_ai/validators/execution.py",
+      "sha": "e4cea6634a4e265a27c19d1b91591969251606c9",
+      "size": 40468,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/self_healing_ai/validators/kill_switch.py",
+      "sha": "84ddbe7383afa77396d503a9ceeb33fae412d297",
+      "size": 26384,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/self_learning/execution_optimizer.py",
+      "sha": "6cbeb5817a78e92da26201385765a59d0f9c2c51",
+      "size": 20261,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/services/broker_service.py",
+      "sha": "1ed92de21b3ff0b8dd3525390e4923154ab148da",
+      "size": 2753,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/services/brokers_service.py",
+      "sha": "c2bb190d82d78461445348b106cec33435aa1ca2",
+      "size": 3297,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/services/connectors_service.py",
+      "sha": "0633778c29c1bee692e045417f6160edb494a095",
+      "size": 2510,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/services/execution_service.py",
+      "sha": "a2ec5e9b0043017f200376321dbe667be456bdba",
+      "size": 14873,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/services/position_service.py",
+      "sha": "5434489134a4f73663c984c07876368675feb8a7",
+      "size": 2599,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/__init__.py",
+      "sha": "a667b762112f2a6730f52c5d3df61ad03224d6c2",
+      "size": 553,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/adaptive_twap_vwap.py",
+      "sha": "cc2d1cfe6c407e6c50e7246414b765c4fa5afd56",
+      "size": 5135,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/execution_quality.py",
+      "sha": "2ebef4cd772d98f7ee3b3d84757897da0e6dcf92",
+      "size": 3295,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/fill_probability.py",
+      "sha": "29e0a51186ee1422eee87a7bfe2d49be21749006",
+      "size": 3051,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/implementation_shortfall.py",
+      "sha": "80a842c6f7f67aabec33cfad64926608392718c6",
+      "size": 3626,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/latency_defense.py",
+      "sha": "420403f3b445beca9d7b30c5e98837e11e59dfe7",
+      "size": 4348,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/maker_taker.py",
+      "sha": "40b70b5d1997318497821eb74d6fad56e3baf1f8",
+      "size": 2855,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/optimal_execution.py",
+      "sha": "e7b20ad0789c37fccb7bf84c3f9fe44062e48085",
+      "size": 7138,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/order_anticipation.py",
+      "sha": "348991ab953827b5a154874a747846bb04f14af1",
+      "size": 2980,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/order_fragmenter.py",
+      "sha": "f223f75228baafadbbb2500d17be53f057328f8c",
+      "size": 2914,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/participation_rate.py",
+      "sha": "f3b5bf1cc2e45668c0471ca476289b62b324b065",
+      "size": 3192,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/queue_position.py",
+      "sha": "67b442d8e5aa0199c6d9d4446af20a4554a6e758",
+      "size": 2738,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/slippage_predictor.py",
+      "sha": "382391f7a5172c9b83bf67cb79771e00ae113f40",
+      "size": 2884,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/spread_capture.py",
+      "sha": "98570ce8e46d16d6cf019298deaf39376db3ef49",
+      "size": 2673,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/urgency_classifier.py",
+      "sha": "3453da16aa43bad35caf14e1761056377caedc54",
+      "size": 2829,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/skills/execution_optimization/venue_selection.py",
+      "sha": "d5107ebb5bdfe936cd4c7a0204c062178f6c5f8b",
+      "size": 3300,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/trading/order_execution.py",
+      "sha": "1c26083bf3528ad7aeb0c6aa9e2af2cf070dd402",
+      "size": 872,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/trading/order_fill_tracker.py",
+      "sha": "4cd82b721b35b1d5d116c8c6360efe40dfdfc213",
+      "size": 887,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/trading/position_manager.py",
+      "sha": "5b27cfea04d31e901c7a7a405d451ba180c9dbbb",
+      "size": 881,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/trading/position_reconciliation.py",
+      "sha": "4faa29773cef5dd100f129f9789d36e26311137a",
+      "size": 20895,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/ultimate_production/smart_executor.py",
+      "sha": "f4402b7271621b1cb0947a51021138b233f0bebe",
+      "size": 28079,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/unified_architecture/layer4_execution.py",
+      "sha": "e46aea61eee32184060b766024cef0876e03487c",
+      "size": 22047,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/unified_system/layers/layer8_execution.py",
+      "sha": "a15e6d7df76c77947f3b9266641ba23ca834c20c",
+      "size": 2993,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/upgrades/execution_upgrades_401_450.py",
+      "sha": "98d7f870ab5d63b0ee2c8600db9523ad680b695b",
+      "size": 33923,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/upgrades/execution_upgrades_451_500.py",
+      "sha": "0afd29527080a66670b24fec3fbfcaf34de10322",
+      "size": 33985,
+      "mode": "100644"
+    }
+  ],
+  "mandatory_test_directory_files": [
+    {
+      "path": "tests/architecture/test_architecture_invariants.py",
+      "sha": "ca449c6d6e2ca36c8bf71334c9b288fb02a3f3a6",
+      "size": 3771,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/architecture/test_legacy_boundaries.py",
+      "sha": "de57cfa4bb98cf508e342c0eb0e7fe7ae3f466aa",
+      "size": 22365,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/architecture/test_waves6_7.py",
+      "sha": "d0d1612956ac86a7d1ff90c0e9429689d5078554",
+      "size": 11151,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_agent_capability_adapter.py",
+      "sha": "281ab81827050117f315fcaa63059b37a77f336f",
+      "size": 729,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_capability_registry.py",
+      "sha": "9cff1cbb075bc1b66f6df1aa05436d8093857e64",
+      "size": 712,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_concrete_broker_bridge.py",
+      "sha": "2f23b1e734ade48c1ff76e8be2923e6f14fdc864",
+      "size": 1699,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_conformance.py",
+      "sha": "948ff236b9d001bd345db2e0be2fcf6afd48ef4c",
+      "size": 1431,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_contracts.py",
+      "sha": "680b4624f07b63c1156065d9434427079f10d1e8",
+      "size": 3271,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_data_normalizer.py",
+      "sha": "5c07780db7ce83e65ad61818923503143b1b258a",
+      "size": 1676,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_execution_bridge_typed.py",
+      "sha": "6722d6b0978e6342712b6bd4bc173eb1b3e92a68",
+      "size": 1528,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_execution_repository_lifecycle.py",
+      "sha": "629e077659d3a4864c4525f9afcdf14fc2a78505",
+      "size": 3905,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_execution_service.py",
+      "sha": "16a09ef9e22732358a5293efd6c0b1eac12cbb46",
+      "size": 2621,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_experiment_grounding.py",
+      "sha": "805dbe26ff2e3eac22f29d70fdf5be8b5637d023",
+      "size": 2009,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_interface_adapters.py",
+      "sha": "fcda2ebfe18bb66123bbe3847ac9004f9e7f107d",
+      "size": 2914,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_legacy_convergence_boundary.py",
+      "sha": "91b73b1a92c5109543c7eeb7279182b9dcd059f6",
+      "size": 2274,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_market_data_adapter.py",
+      "sha": "79de4ff98ed423fe79a0bfb56aa17399daafb0f3",
+      "size": 963,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_persistence_repository.py",
+      "sha": "4bbff8da1547fd42d00f0f4c28ed2af44db7674a",
+      "size": 2624,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_policy_adapters.py",
+      "sha": "4de503f089e63520949e4aea8c60944feb3302e7",
+      "size": 2928,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_read_models.py",
+      "sha": "e74eefa87edbbd2eaef3af788bca2da572335739",
+      "size": 1250,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_registry_boundary.py",
+      "sha": "294d2762a7718d336bf8feef2a88667ca0c119ec",
+      "size": 1760,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_risk_service.py",
+      "sha": "82ea191c2a6a8a8ea13d1030b622e32c6ece0625",
+      "size": 2362,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_risk_state_provider.py",
+      "sha": "d406f15087ff778cc20aa86844b91756fc1cdbb5",
+      "size": 4037,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_rsi_evidence.py",
+      "sha": "b0a923b21d02788062bc49142ca2e4fdc1d498bf",
+      "size": 10782,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_rsi_loop.py",
+      "sha": "1c42165d0295bd5914547177add69ca671c0f452",
+      "size": 3777,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_rsi_replay_causality.py",
+      "sha": "810b8e7819e034d138cbedd409743691a87e69fb",
+      "size": 3454,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_rsi_trust_boundaries.py",
+      "sha": "e382dd98cb65f400136d59d3975da37dd396b359",
+      "size": 9943,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_runtime_data_boundary.py",
+      "sha": "fd749816773210139dd87d17c5cfedbcf742f38c",
+      "size": 3789,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_safety_boundary.py",
+      "sha": "92809c0d7e24d68a45427f0346a35b4079608f28",
+      "size": 1766,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_strategy_adapter.py",
+      "sha": "a1495dcaa4ac425b215da0db5949c6fd1c2e9a62",
+      "size": 1195,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_strategy_registry.py",
+      "sha": "efa465906333ac4bc670ad36e3b805fef105f00a",
+      "size": 1073,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_walk_forward_runner.py",
+      "sha": "deae0b16a27b1710f69e0854def5374a59ce43a8",
+      "size": 1060,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_wave2_policy_adapters.py",
+      "sha": "4d293f6b896b3963e2b15880271807ccd1cac7c4",
+      "size": 4799,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_wave3_broker_conformance.py",
+      "sha": "fc2f4f3bf1864be210ea6ff5951edb108d3e781f",
+      "size": 6902,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_wave3_execution_persistence.py",
+      "sha": "272637b2abbd5ab0130ad833913829ab6268f2fd",
+      "size": 4209,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_wave5_cognition.py",
+      "sha": "8e11dee3594897110ab48e6f1a4efa81fd44032a",
+      "size": 1974,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_weakness_wave1.py",
+      "sha": "db2a13f9c2d0b2b98e3bbaeb44b65ba9816972f2",
+      "size": 11365,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation/test_weakness_wave2.py",
+      "sha": "89610526119b5f078cdc14934e44106e6bb76cb8",
+      "size": 2979,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_advanced_security.py",
+      "sha": "fcc6d974a1e8d0d8868e63cba54406d6146ab357",
+      "size": 28264,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_audit_logging.py",
+      "sha": "1044ed806e3bdf9bdbc68a04b827f8894a3b8ae6",
+      "size": 17486,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_auth01_boundary.py",
+      "sha": "ad03037efaf786e2d5a3f8a8fbd95758d41dab89",
+      "size": 4644,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_auth02_gate.py",
+      "sha": "b5d99ebf3ddeae6535e247c9d406de20d8ec728a",
+      "size": 6251,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_auth02_service_integration.py",
+      "sha": "90985cce1f3c8d16e821d773446f253829734178",
+      "size": 3146,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_auth05_bus_integration.py",
+      "sha": "b90e5b8224e3c08fbc0a356b8d8ee41dfd4089ab",
+      "size": 2485,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_auth05_identity.py",
+      "sha": "bbbfb54b39eb6ad8720550628b81494ccb6686af",
+      "size": 6680,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_auth06_scan.py",
+      "sha": "df02835b6e90b8425934c1b8c4aafcdcb93a5691",
+      "size": 1780,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_auth06_vault.py",
+      "sha": "4712ddc1f8f84eb862cc076eae61365867bbd98f",
+      "size": 5457,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_auth07_crash.py",
+      "sha": "d2241bec044eb7d5d92a57420bcd76f93102a83b",
+      "size": 1778,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_auth07_recovery.py",
+      "sha": "4dbedf6a58381b410ef52a5917cbcfb0b2014542",
+      "size": 7811,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_auth07_service_integration.py",
+      "sha": "1f0b5cb17f449186f97a4384c2dedff8a073c24a",
+      "size": 1634,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_complete_security_system.py",
+      "sha": "696a1636a5103a3315364d93d16f4f6c3ecf49ca",
+      "size": 9738,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_credential_vault.py",
+      "sha": "82602b0f4929a56240e5667a164181a2ed0182ff",
+      "size": 14730,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_credentials.py",
+      "sha": "cb71d2b0044a57b3b6c58b97c3627bf1c2326fd4",
+      "size": 9707,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_credentialvault.py",
+      "sha": "52fd0c203bc4fc2d3a94d97f20561891a395f01e",
+      "size": 7061,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_enhanced_security.py",
+      "sha": "2df88743e8297fdbc345bf4c2d1e2a5787cb42a5",
+      "size": 9611,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_jwt_auth.py",
+      "sha": "a7c11a5586f4b057ece7d1c79316d578d4c128fb",
+      "size": 4802,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_jwtauthenticator.py",
+      "sha": "eba98d9c288df5371f76bb111c9e380c491bcbec",
+      "size": 7089,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_safe_eval.py",
+      "sha": "87974019b072ab69811bb8dac34aff132e99b93d",
+      "size": 3332,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_secure_credentials.py",
+      "sha": "cc3f0d18068df509205dd69cde2785da2748e67c",
+      "size": 11442,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_security_policy.py",
+      "sha": "3496ddde7a1b1ce20349f3f6257bb9ca2abbdc55",
+      "size": 5776,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_strategy_sandbox.py",
+      "sha": "748e3e101530be4686e86c64fdd7c2c9eb9710ec",
+      "size": 1933,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security/test_vault.py",
+      "sha": "e6df364914ae2bf81206b4f6e40e816683d2fb6b",
+      "size": 7773,
+      "mode": "100644"
+    }
+  ],
+  "root_test_files": [
+    {
+      "path": "test_auth08_r1_rollback.py",
+      "sha": "e374784dac70a7a2bc98d539ce0479997aec9f76",
+      "size": 7267,
+      "mode": "100644"
+    },
+    {
+      "path": "test_auth08_r2_paper.py",
+      "sha": "bcfe0845849fc83980c4b5c6e663f1798f1d32ed",
+      "size": 8882,
+      "mode": "100644"
+    },
+    {
+      "path": "test_auth08_r2_witness.py",
+      "sha": "c2a87bf8c7412e9a5474486d05803e1c7baac0e7",
+      "size": 6030,
+      "mode": "100644"
+    },
+    {
+      "path": "test_auth08_state.py",
+      "sha": "133a37ac682a5a7921cbb5817f6ae2fc8b1bcfd2",
+      "size": 5045,
+      "mode": "100644"
+    },
+    {
+      "path": "test_autonomous_superintelligence.py",
+      "sha": "7a5722b71cc707ec07e282cb356abc1fd4144e23",
+      "size": 9753,
+      "mode": "100644"
+    },
+    {
+      "path": "test_persistence.py",
+      "sha": "8bac71daf187e9aabd6282c862f81ff3f457f426",
+      "size": 2113,
+      "mode": "100644"
+    },
+    {
+      "path": "test_phase1_refactor.py",
+      "sha": "af7240648ec4ea888e4bfc3d5c55a258fc4d69bd",
+      "size": 10678,
+      "mode": "100644"
+    },
+    {
+      "path": "test_phase5_integration.py",
+      "sha": "89b07b83c1f3feb9adb9bc71930d1a599c8ded30",
+      "size": 22845,
+      "mode": "100644"
+    },
+    {
+      "path": "test_phases_2_3_4.py",
+      "sha": "0e56cec6394001c6b2eec623c40cf3b36ec83f8d",
+      "size": 18560,
+      "mode": "100644"
+    }
+  ],
+  "gitlinks": [
+    {
+      "path": "OpenJarvis",
+      "sha": "90ef8338d6c2531f0ebe5c099397cbd8ea54958c",
+      "mode": "160000"
+    }
+  ],
+  "symlinks": [
+    {
+      "path": "agents 2",
+      "sha": "93aa575b2804e25ec8ff4398e131a66fea60eb53",
+      "size": 6,
+      "mode": "120000"
+    }
+  ],
+  "oversize_auth06": [
+    {
+      "path": "docs/integration/module_inventory_20260307_155059.json",
+      "sha": "5af55caaf9163a7312e5f9c9796faef989047246",
+      "size": 30232959,
+      "mode": "100644"
+    },
+    {
+      "path": "trading_bot/_archive/autonomous_logs/fix_report_20251209_230310.json",
+      "sha": "e159466d26b3d61d69330f18577bda81a21d93f8",
+      "size": 36179756,
+      "mode": "100644"
+    }
+  ],
+  "qualification": "METADATA_ONLY_NOT_REACHABILITY"
+}
