@@ -36,7 +36,7 @@ class MT5BrokerAdapter:
     """Production-ready MT5 broker adapter"""
     
     def __init__(self, config: Dict[str, Any]):
-        warnings.warn("MT5BrokerAdapter is a legacy/quarantined component: capital path outside the canonical execution boundary. It carries no production authority.", DeprecationWarning, stacklevel=2)
+        raise PermissionError("AUTH-08-R1: legacy execution path quarantined")
         if not MT5_AVAILABLE:
             raise ImportError("MetaTrader5 package not installed")
         
