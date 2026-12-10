@@ -210,13 +210,10 @@ class UnifiedTradingBot:
             account_id=self.config.get("account_id", "runtime"),
         )
         registry.register("portfolio_state_provider", self.risk_service.state_provider, "Risk", overwrite=True)
-        self.execution_service = CanonicalExecutionService(
-            mode="paper", repository=self.trading_repository
-        )
-        registry.register("execution_service", self.execution_service, "Execution", overwrite=True)
-        self.bridge = PaperExecutionBridge(execution_service=self.execution_service)
-        self.bridge.attach(decision_bus)
-        registry.register("execution_bridge", self.bridge, "Execution", overwrite=True)
+        # Research runtime must not own or register execution authority.
+        # Independently provision the signed paper service in the broker process.
+        self.execution_service = None
+        self.bridge = None
 
         # 9. The One Brain
         self.csc = CognitiveSystemController(
