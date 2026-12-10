@@ -276,11 +276,14 @@ class UnifiedDecisionBus:
             except asyncio.QueueEmpty:
                 break
 
-    def configure_agent_ingress(self, registry_path):
+    def configure_agent_ingress(self, registry_path, *, authority):
         """Trusted host startup only. No implicit registry or caller-selected key."""
         if self._agent_ingress is not None:
             raise AgentDenied("Agent ingress already configured")
-        self._agent_ingress = AgentIngress(registry_path)
+        from auth08_state import AuthorityClient
+        if type(authority) is not AuthorityClient:
+            raise AgentDenied("Independent state authority required")
+        self._agent_ingress = AgentIngress(registry_path, authority=authority)
 
     def subscribe_observation(self, topic, handler):
         """Trusted startup only; observations never reach action/wildcard subscribers."""
