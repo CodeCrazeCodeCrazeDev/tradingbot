@@ -61,6 +61,10 @@ for op,fields,expected in json.loads(sys.argv[2]):
             try:
                 a=start(A,root/'as/sock',ac)
                 req(B,('ready',{},True),('consume',permit,True),('consume',permit,False))
+                self.assertEqual(run(W,'from auth08_state import unresolved_snapshot;print(len(unresolved_snapshot(r/"w/db")))'),'1')
+                receipt=dict(account='paper',order='o1',digest='b'*64,status='FILLED')
+                req(B,('receipt',dict(receipt,digest='f'*64),False),('receipt',dict(receipt,status='UNKNOWN'),False),('receipt',receipt,True),('receipt',receipt,False))
+                self.assertEqual(run(W,'from auth08_state import unresolved_snapshot;print(len(unresolved_snapshot(r/"w/db")))'),'0')
                 stop(a);a=None; current=(root/'a/db').read_bytes();restore(initial)
                 a=start(A,root/'as/sock',ac);req(B,('ready',{},False),('consume',permit,False))
                 stop(a);a=None;restore(current)
