@@ -64,8 +64,10 @@ def provision_lease(path, key, session):
     _new_file(path, signed_state(key, session, "READY", now, now + LEASE_TTL), 0o644)
 
 
-def halt(path, key, session):
+def halt(path, key, session, *, authority=None):
     """Operator-owned directory; atomic durable replacement. No resume operation."""
+    if authority is not None:
+        authority.call("halt")
     path = Path(path)
     now = int(time.time())
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
@@ -82,9 +84,10 @@ def halt(path, key, session):
 
 
 class EmergencyGate:
-    def __init__(self, path, *, session, operator_uid, public_key):
+    def __init__(self, path, *, session, operator_uid, public_key, authority=None):
         if os.name != "posix" or type(session) is not str or not IDENT.fullmatch(session):
             raise EmergencyDenied("Unqualified host or session")
+        self._authority = authority
         self.path = Path(path).absolute()
         self.session = session
         self.uid = operator_uid
@@ -121,6 +124,10 @@ class EmergencyGate:
                     or not 0 < c["expires"] - c["issued"] <= LEASE_TTL
                     or not c["issued"] <= now < c["expires"]):
                 raise EmergencyDenied("Halted or invalid operator lease")
+            if self._authority is not None:
+                if self._authority.session != self.session:
+                    raise EmergencyDenied("Authority session mismatch")
+                self._authority.call("ready")
         except (OSError, ValueError, TypeError, KeyError, InvalidSignature, RecursionError) as exc:
             raise EmergencyDenied("Operator state unavailable or invalid") from exc
 
