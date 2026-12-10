@@ -96,7 +96,8 @@ def provision_registry(path, identities):
 
 
 class AgentIngress:
-    def __init__(self, path):
+    def __init__(self, path, authority=None):
+        self._authority = authority
         self._uri = Path(path).resolve().as_uri() + "?mode=rw"
 
     def _connect(self):
@@ -104,6 +105,8 @@ class AgentIngress:
 
     def disable(self, sender, *, quarantine=False):
         """Trusted administrator operation, not exposed on agent ingress. Irreversible here."""
+        if self._authority is not None:
+            self._authority.call("revoke", sender=sender)
         with closing(self._connect()) as db, db:
             db.execute("PRAGMA synchronous=FULL")
             db.execute("BEGIN IMMEDIATE")
@@ -152,7 +155,9 @@ class AgentIngress:
                 now = int(time.time())
                 if not issued <= now < expiry:
                     raise AgentDenied("Expired or future message")
+                if self._authority is not None:
+                    self._authority.call("accept", sender=c["sender_id"], message=c["message_id"])
                 db.execute("INSERT INTO seen VALUES (?,?,?)", (c["message_id"], c["sender_id"], now))
             return c
-        except (InvalidSignature, sqlite3.Error, ValueError, TypeError, OverflowError, RecursionError, UnicodeError) as exc:
+        except (InvalidSignature, sqlite3.Error, OSError, ValueError, TypeError, OverflowError, RecursionError, UnicodeError) as exc:
             raise AgentDenied("Agent verification or replay ledger failed") from exc
