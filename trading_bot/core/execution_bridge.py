@@ -124,6 +124,7 @@ class PaperExecutionBridge:
         logger.info("PaperExecutionBridge attached to decision bus")
 
     async def execute(self, action: Any) -> Dict[str, Any]:
+        raise PermissionError("AUTH-08-R1: unsigned decision-bus execution bridge quarantined")
         """Handle an approved TRADE_EXECUTION LogAction."""
         payload = action.payload if isinstance(getattr(action, "payload", None), dict) else {}
 
