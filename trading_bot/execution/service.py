@@ -373,8 +373,8 @@ class CanonicalExecutionService:
             raise EmergencyDenied("AUTH-07: operator emergency gate unavailable")
         from auth08_state import AuthorityClient
         authority = self._emergency_gate._authority
-        if type(authority) is not AuthorityClient:
-            raise EmergencyDenied("AUTH-08-R1: independent state authority required")
+        if type(authority) is not AuthorityClient or not authority.require_anchor:
+            raise EmergencyDenied("AUTH-08-R2: witnessed state authority required")
         self._emergency_gate.require_ready()
 
     async def submit_authorized(self, order: OrderRequest, *, claims,
@@ -392,9 +392,14 @@ class CanonicalExecutionService:
         if gate._authority is not self._emergency_gate._authority:
             raise PermissionError("AUTH-08-R1: same independent authority required")
         snapshot = deepcopy(order)
-        gate.consume(order=asdict(snapshot), claims=claims,
-                     risk_signature=risk_signature, governance_signature=governance_signature)
-        return await self._submit_paper(snapshot)
+        digest = gate.consume(order=asdict(snapshot), claims=claims,
+                              risk_signature=risk_signature, governance_signature=governance_signature)
+        report = await self._submit_paper(snapshot)
+        if report.client_order_id != snapshot.client_order_id or report.status.name not in ("FILLED", "REJECTED", "CANCELLED"):
+            raise PermissionError("AUTH-08-R2: unresolved paper receipt")
+        gate._authority.call("receipt", account=gate._account, order=snapshot.client_order_id,
+                             digest=digest, status=report.status.name)
+        return report
 
     async def submit(self, order: OrderRequest) -> ExecutionReport:
         raise PermissionError("AUTH-08-R1: unsigned paper submission disabled")
