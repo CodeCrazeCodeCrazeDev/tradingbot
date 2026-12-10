@@ -56,7 +56,7 @@ class TradeExecutor:
     """
     
     def __init__(self, config: Optional[Dict[str, Any]] = None):
-        warnings.warn("TradeExecutor is a legacy/quarantined component: parallel order execution outside CanonicalExecutionService. It carries no production authority.", DeprecationWarning, stacklevel=2)
+        raise PermissionError("AUTH-08-R1: legacy execution path quarantined")
         """
         Initialize trade executor
         

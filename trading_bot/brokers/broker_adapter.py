@@ -141,6 +141,7 @@ class MT5BrokerAdapter(BrokerAdapter):
     """MetaTrader 5 broker adapter"""
     
     def __init__(self, config: Optional[Dict[str, Any]] = None):
+        raise PermissionError("AUTH-08-R1: legacy external broker quarantined")
         super().__init__(config)
         self.mt5 = None
         
@@ -512,6 +513,7 @@ class AlpacaBrokerAdapter(BrokerAdapter):
     """Alpaca broker adapter for stocks and crypto"""
     
     def __init__(self, config: Optional[Dict[str, Any]] = None):
+        raise PermissionError("AUTH-08-R1: legacy external broker quarantined")
         super().__init__(config)
         self.api = None
         self.api_key = config.get('api_key', '') if config else ''
@@ -721,6 +723,7 @@ class BinanceBrokerAdapter(BrokerAdapter):
     """Binance broker adapter for crypto"""
     
     def __init__(self, config: Optional[Dict[str, Any]] = None):
+        raise PermissionError("AUTH-08-R1: legacy external broker quarantined")
         super().__init__(config)
         self.client = None
         self.api_key = config.get('api_key', '') if config else ''

@@ -735,15 +735,8 @@ class CognitiveSystemController:
         return None
 
     async def _stage_logact_proposal(self, decision_proposal: Optional[Dict[str, Any]]) -> None:
-        """Stage 9: TRADE_PROPOSAL onto the decision bus."""
-        log_action = LogAction(
-            action_type="TRADE_PROPOSAL",
-            payload=decision_proposal,
-            agent_id="CSC_V6",
-            priority=EventPriority.HIGH,
-        )
-        if self.decision_bus is not None and hasattr(self.decision_bus, "propose_action"):
-            await self._safe_await(self.decision_bus.propose_action(log_action))
+        """Proposal stays local; no unsigned action may enter the decision bus."""
+        return None
 
     async def _stage_verification(
         self, best_branch: ReasoningBranch, sim_results: Dict[str, Any],
@@ -814,36 +807,11 @@ class CognitiveSystemController:
         if self.hms is not None and hasattr(self.hms, "store_ledger_entry"):
             self.hms.store_ledger_entry(ledger_entry)
 
-        action = LogAction(
-            action_type="TRADE_EXECUTION",
-            payload=decision_proposal,
-            agent_id="CSC_V6",
-            priority=EventPriority.CRITICAL,
-        )
-        status = action.status
-        if self.decision_bus is not None and hasattr(self.decision_bus, "propose_action"):
-            await self._safe_await(self.decision_bus.propose_action(action))
-            status = await self._safe_await(action.wait_for_decision(timeout=5.0))
-
-        if status not in (ActionStatus.APPROVED, ActionStatus.EXECUTED):
-            # Surface the veto/timeout reason from the audit trail so callers
-            # see *why* consensus failed, not just the terminal status.
-            voter_reasons = [
-                str(report.get("reason", ""))
-                for report in getattr(action, "voter_reports", {}).values()
-                if isinstance(report, dict) and report.get("reason")
-            ]
-            detail = f" ({'; '.join(voter_reasons)})" if voter_reasons else ""
-            return CoreDecision(
-                outcome=DecisionOutcome.TRADE_REJECTED,
-                trade_id=decision_proposal.get("trade_id", trade_id),
-                dominant_rejection_reason=f"LogAct consensus failure: {status}{detail}",
-            )
-
+        # Preserve research output; this process cannot assert execution approval.
         return CoreDecision(
-            outcome=DecisionOutcome.TRADE_APPROVED,
-            trade_id=decision_proposal.get("trade_id"),
-            confidence_vector=self._calculate_composite_confidence(ledger_entry),
+            outcome=DecisionOutcome.TRADE_REJECTED,
+            trade_id=(decision_proposal or {}).get("trade_id", trade_id),
+            dominant_rejection_reason="AUTH-08-R1: proposal only; independent signed execution pipeline not provisioned",
         )
 
     async def process_market_observation(self, observation: Any) -> Optional[CoreDecision]:

@@ -52,11 +52,12 @@ def provision_ledger(path):
 class PaperAuthorizationGate:
     """Public-key verifier with durable, atomic one-shot authorization consumption."""
 
-    def __init__(self, *, account, risk_public_key, governance_public_key, ledger):
+    def __init__(self, *, account, risk_public_key, governance_public_key, ledger, authority=None):
         if not isinstance(account, str) or not ID.fullmatch(account):
             raise ValueError("Invalid account")
         if risk_public_key == governance_public_key:
             raise ValueError("Independent signing keys required")
+        self._authority = authority
         self._account = account
         self._risk = Ed25519PublicKey.from_public_bytes(risk_public_key)
         self._governance = Ed25519PublicKey.from_public_bytes(governance_public_key)
@@ -98,10 +99,12 @@ class PaperAuthorizationGate:
                 now = int(time.time())
                 if not issued <= now < expires:
                     raise AuthorizationDenied("Expired or future authorization")
+                if self._authority is not None:
+                    self._authority.call("consume", account=self._account, order=claims["order_id"], nonce=claims["nonce"], digest=claims["order_hash"])
                 db.execute("INSERT INTO consumed VALUES (?, ?, ?, ?, ?)",
                            (claims["nonce"], self._account, claims["order_id"],
                             claims["order_hash"], now))
             # A consumed permit is never automatically retried, including after a crash.
             return claims["order_hash"]
-        except (InvalidSignature, sqlite3.Error, TypeError, ValueError, OverflowError) as exc:
+        except (InvalidSignature, sqlite3.Error, OSError, TypeError, ValueError, OverflowError) as exc:
             raise AuthorizationDenied("Authorization verification or replay ledger failed") from exc
