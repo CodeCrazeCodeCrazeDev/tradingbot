@@ -21,6 +21,7 @@ HEX = re.compile(r'[0-9a-f]{64}')
 NONCE = re.compile(r'[0-9a-f]{32}')
 OPS = {'ready': ('broker', ()), 'halt': ('operator', ()),
        'consume': ('broker', ('account', 'order', 'nonce', 'digest')),
+       'receipt': ('broker', ('account', 'order', 'digest', 'status')),
        'accept': ('ingress', ('sender', 'message')),
        'revoke': ('operator', ('sender',))}
 
@@ -78,6 +79,7 @@ def provision(path, session):
         db.execute('CREATE TABLE state (session TEXT PRIMARY KEY, halted INTEGER NOT NULL)')
         db.execute('INSERT INTO state VALUES (?,0)', (session,))
         db.execute('CREATE TABLE permits (nonce TEXT PRIMARY KEY, account TEXT, order_id TEXT, digest TEXT, UNIQUE(account,order_id))')
+        db.execute('CREATE TABLE receipts (account TEXT, order_id TEXT, digest TEXT, status TEXT, PRIMARY KEY(account,order_id))')
         db.execute('CREATE TABLE revoked (sender TEXT PRIMARY KEY)')
         db.execute('CREATE TABLE messages (sender TEXT,message TEXT,PRIMARY KEY(sender,message))')
 
@@ -87,6 +89,7 @@ def _digest(db):
     queries = ('SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name',
                'SELECT session,halted FROM state ORDER BY session',
                'SELECT nonce,account,order_id,digest FROM permits ORDER BY nonce',
+               'SELECT account,order_id,digest,status FROM receipts ORDER BY account,order_id',
                'SELECT sender FROM revoked ORDER BY sender',
                'SELECT sender,message FROM messages ORDER BY sender,message')
     return hashlib.sha256(_canonical([db.execute(q).fetchall() for q in queries])).hexdigest()
@@ -129,6 +132,13 @@ def apply(path, session, role, req, *, witness=None, expected=None):
             db.execute('UPDATE state SET halted=1')
         elif op == 'consume':
             db.execute('INSERT INTO permits VALUES (?,?,?,?)', (req['nonce'],req['account'],req['order'],req['digest']))
+        elif op == 'receipt':
+            if req['status'] not in ('FILLED','REJECTED','CANCELLED'):
+                raise StateDenied('Nonterminal receipt')
+            row = db.execute('SELECT digest FROM permits WHERE account=? AND order_id=?', (req['account'],req['order'])).fetchone()
+            if row != (req['digest'],):
+                raise StateDenied('Receipt does not match consumed permit')
+            db.execute('INSERT INTO receipts VALUES (?,?,?,?)', (req['account'],req['order'],req['digest'],req['status']))
         elif op == 'revoke':
             db.execute('INSERT OR IGNORE INTO revoked VALUES (?)', (req['sender'],))
         elif op == 'accept':
@@ -142,6 +152,15 @@ def apply(path, session, role, req, *, witness=None, expected=None):
             if witness is not None:
                 # Witness commits first. If local commit/response fails, never repair or retry automatically.
                 witness.transition(role, req, before, after)
+
+
+def unresolved_snapshot(path):
+    """Offline witness-owner report; receipts are broker assertions, not venue proof."""
+    with closing(sqlite3.connect(Path(path).absolute().as_uri()+'?mode=ro',uri=True)) as db:
+        db.execute('BEGIN')
+        if db.execute('PRAGMA integrity_check').fetchall() != [('ok',)]:
+            raise StateDenied('Corrupt witness')
+        return db.execute('SELECT p.account,p.order_id,p.digest FROM permits p LEFT JOIN receipts r ON p.account=r.account AND p.order_id=r.order_id WHERE r.account IS NULL OR r.digest!=p.digest OR r.status NOT IN ("FILLED","REJECTED","CANCELLED") ORDER BY p.account,p.order_id').fetchall()
 
 
 def _storage(path, address):
