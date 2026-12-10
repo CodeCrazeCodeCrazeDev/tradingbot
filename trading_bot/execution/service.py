@@ -370,6 +370,10 @@ class CanonicalExecutionService:
 
         if type(self._emergency_gate) is not EmergencyGate:
             raise EmergencyDenied("AUTH-07: operator emergency gate unavailable")
+        from auth08_state import AuthorityClient
+        authority = self._emergency_gate._authority
+        if type(authority) is not AuthorityClient:
+            raise EmergencyDenied("AUTH-08-R1: independent state authority required")
         self._emergency_gate.require_ready()
 
     async def submit_authorized(self, order: OrderRequest, *, claims,
@@ -384,15 +388,15 @@ class CanonicalExecutionService:
         if type(gate) is not PaperAuthorizationGate:
             raise PermissionError("AUTH-02: invalid authorization gate")
         self._require_emergency_ready()
+        if gate._authority is not self._emergency_gate._authority:
+            raise PermissionError("AUTH-08-R1: same independent authority required")
         snapshot = deepcopy(order)
         gate.consume(order=asdict(snapshot), claims=claims,
                      risk_signature=risk_signature, governance_signature=governance_signature)
         return await self._submit_paper(snapshot)
 
     async def submit(self, order: OrderRequest) -> ExecutionReport:
-        if self._authorization_gate is not None:
-            raise PermissionError("AUTH-02: signed paper permit required")
-        return await self._submit_paper(order)
+        raise PermissionError("AUTH-08-R1: unsigned paper submission disabled")
 
     async def _submit_paper(self, order: OrderRequest) -> ExecutionReport:
         self._require_paper()
