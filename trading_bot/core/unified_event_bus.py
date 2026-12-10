@@ -281,8 +281,8 @@ class UnifiedDecisionBus:
         if self._agent_ingress is not None:
             raise AgentDenied("Agent ingress already configured")
         from auth08_state import AuthorityClient
-        if type(authority) is not AuthorityClient:
-            raise AgentDenied("Independent state authority required")
+        if type(authority) is not AuthorityClient or not authority.require_anchor:
+            raise AgentDenied("Witnessed state authority required")
         self._agent_ingress = AgentIngress(registry_path, authority=authority)
 
     def subscribe_observation(self, topic, handler):
