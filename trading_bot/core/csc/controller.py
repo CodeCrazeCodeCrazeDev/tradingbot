@@ -13,6 +13,16 @@ Paper Traceability Matrix:
 
 Integrated "One Brain" implementing the 12-stage Recursive Active Inference pipeline.
 Incorporates transferable principles from REG-401 to REG-500 (Batch 5 Research Paper Registry).
+
+Mandatory Research Paper Citations / Traceability Matrix:
+- EKSFT (arXiv:2605.29303): Epistemic Variational Bounds
+- DiscoLoop (arXiv:2607.00341): Discrete Continuous Recurrence
+- AutoMem (arXiv:2607.01224): Dynamic Structural Folding
+- SAGE (arXiv:2605.12061): Prescriptive Guardrails
+- NanoResearch (arXiv:2605.10813): Minimalist Reasoning Kernels
+- AutoResearchClaw (arXiv:2605.20025): Self-Healing Loops
+- HASP (arXiv:2605.17734): Risk Guardrails
+- DeepWeb-Bench (arXiv:2605.21482): Calibrated Confidence Benchmarking
 """
 
 import numpy as np
