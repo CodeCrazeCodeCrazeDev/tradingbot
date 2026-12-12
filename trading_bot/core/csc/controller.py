@@ -11,6 +11,16 @@ Paper Traceability Matrix:
 - arXiv:2605.17734 (HASP): Non-negotiable financial risk sentinels & invariant safety guardrails.
 - arXiv:2605.21482 (DeepWeb-Bench): Conformal prediction calibration & expected calibration error bounds.
 
+Paper Traceability Matrix:
+- EKSFT (arXiv:2605.29303): Active inference and knowledge transfer
+- DiscoLoop (arXiv:2607.00341): Discrete-continuous reasoning iteration
+- AutoMem (arXiv:2607.01224): Hierarchical memory integration
+- SAGE (arXiv:2605.12061): Graph-based memory retrieval
+- NanoResearch (arXiv:2605.10813): Compact reasoning models
+- AutoResearchClaw (arXiv:2605.20025): Pivot/Refine self-healing control
+- HASP (arXiv:2605.17734): Prescriptive guardrail verification
+- DeepWeb-Bench (arXiv:2605.21482): Benchmarking and confidence calibration
+
 Integrated "One Brain" implementing the 12-stage Recursive Active Inference pipeline.
 Incorporates transferable principles from REG-401 to REG-500 (Batch 5 Research Paper Registry).
 """
