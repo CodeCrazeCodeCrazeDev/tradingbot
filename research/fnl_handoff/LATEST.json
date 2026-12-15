@@ -2,11 +2,11 @@
   "schema": "fnl-handoff-v1",
   "project": "AGFII",
   "date": "2026-12-15",
-  "status": "NO_QUALIFIED_ARCHITECTURE",
   "base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
-  "checkpoint": "NAD V1 15/15 validation runs recovered or executed; A/C/F all fail frozen paired CI gate; test untouched. ID-012 rejected; CSNRI V1.2 8/10 closure unverified.",
-  "artifacts": "Task output /mnt/data/agfii-nad-resume-KgaN/evidence.tar.gz; aggregate.json, evidence.sha256, run.py, contract.txt, 15 weights and metrics. Local artifacts not repository blobs.",
-  "source_sha256": "e30da32f793f0d30081a300f6e7733ce7ce2294f57cecdfe52b48286e7501589",
-  "next_action": "Freeze distinct B selective diagonal state-space screen with constant-transition ablation and fitted statistical controls; do not promote A/C/F or evaluate reserved test.",
-  "limitations": "Three seeds, synthetic marginal forecasts, mixed recovered/new runs, no independent qualification, ARC-0044 unavailable."
+  "status": "NO_QUALIFIED_ARCHITECTURE",
+  "checkpoint": "NAD B 3/3 paired seeds plus smoke; selective gain over constant 0.001988 (95% CI 0.000262–0.003715), below 0.01 gate. A/C/F prior rejection preserved; ID-012 rejected; CSNRI V1.2 8/10 closure unverified.",
+  "artifacts": "Task output /mnt/data/agfii-nad-b-NQ1t/B-evidence.tar.gz; local not repo blobs",
+  "archive_sha256": "e781c22f7602fb34d8d3551d5ee64ea4def30c13b5fa70e7ff7323e23c8aef69",
+  "next_action": "Freeze D predictive latent screen with collapse controls; integrate fitted statistical challengers before promotion; reserved test untouched.",
+  "limitations": "Synthetic marginal forecasts, historical neural controls, no fitted statistical controls this cycle, wrapper timeout despite all checkpoints, ARC-0044 unavailable."
 }
