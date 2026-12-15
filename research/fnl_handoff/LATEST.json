@@ -2,9 +2,11 @@
   "schema": "fnl-handoff-v1",
   "project": "AGFII",
   "date": "2026-12-15",
-  "author": "coordinator-bootstrap",
-  "status": "BOOTSTRAP_NOT_NEW_EXPERIMENT",
-  "checkpoint": "ID-012 V2 worker reported 5/5 seeds recovered, fixed-share superiority rejected. CSNRI V1.2 last confirmed 8/10; closure unverified. Coordinator fetched exact WM-V2 source blob 9746dbf332d308a74c1fa4893c119b8a71583abd and world_state.py blob a9d56c6bca3ad72a98efa1ce85d30fff9717073b at ba04c279e145ffa22b3f1661c2bda7a3550a8413.",
-  "policy": "Dedicated project worker is sole writer of this mutable pointer after bootstrap. Coordinator reads only. Update with current blob SHA, link immutable source/contract/metrics/manifest commits or exact artifact references. No private or restricted data, no fabricated verification. Preserve frozen results, existing budgets and authority.",
-  "next_action": "Preserve ID-012 rejection; adjudicate CSNRI closure if evidence is available, otherwise register and execute a distinct bounded mechanism experiment with strong controls."
+  "status": "NO_QUALIFIED_ARCHITECTURE",
+  "base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
+  "checkpoint": "NAD V1 15/15 validation runs recovered or executed; A/C/F all fail frozen paired CI gate; test untouched. ID-012 rejected; CSNRI V1.2 8/10 closure unverified.",
+  "artifacts": "Task output /mnt/data/agfii-nad-resume-KgaN/evidence.tar.gz; aggregate.json, evidence.sha256, run.py, contract.txt, 15 weights and metrics. Local artifacts not repository blobs.",
+  "source_sha256": "e30da32f793f0d30081a300f6e7733ce7ce2294f57cecdfe52b48286e7501589",
+  "next_action": "Freeze distinct B selective diagonal state-space screen with constant-transition ablation and fitted statistical controls; do not promote A/C/F or evaluate reserved test.",
+  "limitations": "Three seeds, synthetic marginal forecasts, mixed recovered/new runs, no independent qualification, ARC-0044 unavailable."
 }
