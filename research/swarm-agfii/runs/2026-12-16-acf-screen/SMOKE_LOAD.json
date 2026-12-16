@@ -1,0 +1,21 @@
+{
+  "loaded_and_inferred": 9,
+  "models": [
+    "A",
+    "C",
+    "F"
+  ],
+  "seeds": [
+    136021,
+    136022,
+    136023
+  ],
+  "output_shape": [
+    281,
+    2,
+    3
+  ],
+  "checks": "All nine saved weights loaded; predictions and scales finite; scales strictly positive; expected shape verified.",
+  "torch_threads": 1,
+  "scope": "Engineering checkpoint-load/inference smoke only; not scientific qualification."
+}
