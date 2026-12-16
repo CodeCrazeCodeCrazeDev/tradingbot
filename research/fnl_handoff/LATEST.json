@@ -4,10 +4,16 @@
   "date": "2026-12-16",
   "base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
   "status": "NO_QUALIFIED_ARCHITECTURE",
-  "checkpoint": "NAD-F-01 fresh synthetic seeds 126001-3: calibrated EWMA 10.5102466, F 10.5129639, diagonal MLP 10.7505741. F vs EWMA gain -0.0027173 CI [-0.098431,0.092996]; rejected advancement. F vs MLP gain .237610 CI [.143570,.331651]. 6 trained checkpoints, 234 updates, 5.052s measured, peak 370196 KiB. Prior NAD01 A/C trained but not superior; NAD02 calibrated EWMA stronger. ID-012 rejected; CSNRI V1.2 8/10 closure unverified.",
-  "artifacts": "Task output /mnt/data/agfii-nad-f-tNbR/evidence.tar.gz (local, not repository blobs)",
-  "archive_sha256": "e6174c2c0faeff3590057215f29796644a3d9cab3604fc58ecfab130a7b73519",
-  "next_action": "Fresh common A/C/F comparison with full covariance nonanchored control and fitted GARCH/DCC; no repeat of F configuration.",
-  "limitations": "Synthetic validation only; no held-out confirmation; diagonal MLP confounds anchor and covariance structure; ARC-0044 search empty; no independent qualification.",
-  "previous_checkpoint": "XVAR-01 three seeds: zero 5.083403, own 5.091202, cross 5.066298, shuffle 5.121387, neural 5.087074. Cross improvement .017104 CI [-.023694,.057903], fails confidence gate; neural rejected. ID-012 rejected; CSNRI V1.2 8/10 closure unverified."
+  "checkpoint": "Chunked recurrent training work unit: implemented and executed compact GRU(3,24), 2,238 parameters, 3 synthetic seeds, 2 epochs, 24 chronological chunks/epoch, length 32, hidden state detached at chunk boundaries, per-seed/epoch atomic checkpoints. Shift-validation Student-t NLL by seed: 1.47332, 1.34941, 1.31503; mean 1.37925, SD 0.08326, descriptive t95 interval [1.17243,1.58608]. One CPU thread, peak RSS 369184 KiB, elapsed <=1.32s/seed. This repairs/validates a chunked recurrent training path but is not a superiority result. Earlier B01 diagonal-decay Student-t screen seeds 136001-3 remains FAIL: mean NLL B 9.62282 vs EWMA 9.61717 and fixed .5 decay 9.63010; mean B-minus-EWMA +0.00564 (worse), with no gate pass. Preserve rejection.",
+  "artifacts": {
+    "report": "research/swarm-agfii/runs/2026-12-16-chunk-gru/REPORT.json",
+    "source": "research/swarm-agfii/runs/2026-12-16-chunk-gru/chunk_gru.py",
+    "local_checkpoints": "/mnt/data/agfii-ssm-tgf0/run_20261216_1844/seed-{136011,136012,136013}-epoch-{1,2}.pt",
+    "local_manifest": "/mnt/data/agfii-ssm-tgf0/run_20261216_1844/SHA256SUMS.txt"
+  },
+  "literature": "Full text inspected: Gu, Goel, Re, Efficiently Modeling Long Sequences with Structured State Spaces, arXiv:2111.00396 v1 (2021-10-31), ICLR 2022. It motivates continuous-time latent state plus recurrent/convolutional representations and structured DPLR computation; its long-range benchmark results do not establish financial forecasting superiority. Code repository is Apache-2.0; arXiv manuscript license is non-exclusive distribution, not a blanket license for third-party datasets.",
+  "taste": "Retain continuous-state and multiscale recurrence as testable hypotheses only. A diagonal decay pool is not S4 and is not a substitute for structured state-space dynamics. Any next SSM challenger must share the common encoder, Student-t/joint task head, input cutoff, train/validation split and tuning budget with Transformer and GRU; benchmark against fitted EWMA/GARCH/DCC, include full covariance, PIT/CRPS/QLIKE, regime shift and abstention. Fail if it cannot beat statistical baselines on validation with calibration not degraded.",
+  "next_action": "Recover ARC-0044 exact source and frozen contract from its actual branch/path; run matched joint multihorizon A/C/F with full covariance and GARCH/DCC, plus real-world licensed chronological data. Do not repeat rejected B01 diagonal decay. Keep validation-only screening and frozen confirmation gate.",
+  "blockers": "ARC-0044 path/source not found by targeted connector retrieval yet. No real-world licensed dataset confirmed in this run. No GARCH/EWMA matched comparison was run for this GRU candidate. No independent reviewer or held-out confirmation. Synthetic-only evidence cannot qualify an architecture.",
+  "preserved": "ID-012 fixed-share rejection unchanged. CSNRI V1.2 remains 8/10; closure unverified. Prior F01 rejection and XVAR-01 rejection remain unchanged. No AEAN edits, production changes, execution authority, live trades or deployment."
 }
