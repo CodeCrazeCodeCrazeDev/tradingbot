@@ -1,0 +1,23 @@
+{
+  "id": "NAD-AGFII-STAT-ADDENDUM-20261216-01",
+  "status": "PREREGISTERED_BEFORE_FIT",
+  "data": "Same synthetic generator and chronological split as A/C/F; train-only fitted parameters.",
+  "controls": [
+    "ridge VAR(16)+Student-t GARCH(1,1) per asset",
+    "ridge VAR(16)+fitted Student-t EWMA per asset"
+  ],
+  "df": 5,
+  "forecast": "one-step and cumulative four-step; independent marginal Student-t",
+  "failure_gates": [
+    "no validation targets in fitting",
+    "nonfinite/nonpositive variance fails",
+    "nonconvergence fails",
+    "no claim of joint dependence or financial qualification"
+  ],
+  "limitations": [
+    "synthetic",
+    "no untouched test",
+    "approximate four-step Student-t aggregation",
+    "compute budget not exactly matched"
+  ]
+}
