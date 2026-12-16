@@ -1,0 +1,68 @@
+{
+  "run": "NAD-AGFII-STAT-ADDENDUM-20261216-01",
+  "status": "EXECUTED_SYNTHETIC_CONTROLS_NO_PROMOTION",
+  "controls": {
+    "VAR16_GARCH11": {
+      "nll": [
+        1.6370419175,
+        1.7018909264,
+        1.7415650052
+      ],
+      "mean_nll": 1.693499283,
+      "mean_90pct_coverage": 0.884341637,
+      "all_fits_converged": true
+    },
+    "VAR16_EWMA": {
+      "nll": [
+        1.6381272529,
+        1.7083491897,
+        1.7696888352
+      ],
+      "mean_nll": 1.7053884259,
+      "mean_90pct_coverage": 0.8780150257,
+      "all_fits_converged": true
+    }
+  },
+  "paired_gain_control_minus_neural": {
+    "GARCH_minus_A": {
+      "mean": 0.0334000945,
+      "ci95": [
+        -0.0043025145,
+        0.0711027035
+      ]
+    },
+    "GARCH_minus_C": {
+      "mean": 0.0383632541,
+      "ci95": [
+        -0.0131680704,
+        0.0898945786
+      ]
+    },
+    "EWMA_minus_A": {
+      "mean": 0.0452892374,
+      "ci95": [
+        0.0188034283,
+        0.0717750466
+      ]
+    },
+    "EWMA_minus_C": {
+      "mean": 0.050252397,
+      "ci95": [
+        0.0185239303,
+        0.0819808637
+      ]
+    }
+  },
+  "resources": {
+    "one_thread": true,
+    "max_rss_kib": 144396,
+    "seconds_per_seed": [
+      0.63998,
+      0.5739,
+      0.63057
+    ]
+  },
+  "source_sha256": "a137de57dca22fefa9fbc1993f9c95fccb7829840e749cebaf4fa6564d1df210",
+  "prereg_sha256": "18cf6c58235e9da80fd3a4732b0b4eed6962ef233ee19d2b4cd0618f6ca515dd",
+  "decision": "A/C beat EWMA on mean NLL but do not pass GARCH CI gate; no promotion."
+}
