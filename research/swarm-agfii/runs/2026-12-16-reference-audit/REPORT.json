@@ -1,0 +1,68 @@
+{
+  "schema":"agfii-reference-audit-v1",
+  "unit":"NAD-AGFII-REF-AUDIT-20261216-01",
+  "date":"2026-12-16",
+  "repository":"CodeCrazeCodeCrazeDev/tradingbot",
+  "identity":{
+    "handoff_base_sha":"ba04c279e145ffa22b3f1661c2bda7a3550a8413",
+    "handoff_branch":"research/swarm-agfii/handoff-v1",
+    "reference_commit":"6554ce180f00293bdc7fab8202a7bb8c3be74893",
+    "reference_path":"research/nad_delivery/agfii_backbone.py",
+    "reference_blob_sha":"0ec25a5238788d96f2cee735dd494d92de0541fd",
+    "handoff_blob_sha_before_update":"123192978854b63dabdd9a269cc8d9f15d7563ab"
+  },
+  "recovery":{
+    "arc0044":"NOT_RECOVERED",
+    "attempts":["GitHub code search for ARC-0044 and ARC-0044 contract in repository","targeted path fetch at handoff branch","searched handoff pointer"],
+    "fnl001_charter":"NOT_RECOVERED at guessed README path; no evidence to claim charter reviewed",
+    "latest_checkpoint":"NAD-AGFII-TGRU-SHIFT-20261216-01; rejected on all 3 seeds vs EWMA Student-t",
+    "preserved":"ID-012 rejection; CSNRI V1.2 8/10 closure unverified; F01 and XVAR-01 rejections unchanged"
+  },
+  "source_review":{
+    "implemented":"Transformer and GRU share masked encoder and full joint lower-triangular Cholesky head. Transformer uses causal upper-triangular attention mask. Availability mask is explicit. GRU hidden state is internal to forward.",
+    "limitations":["distribution() explicitly returns torch.distributions.MultivariateNormal, not Student-t","no explicit df/shape head or Student-t log score","no streaming/state-in-state-out inference interface for GRU chunk carry","no provenance/cutoff metadata in prediction return type","no explicit abstention/quality gate","no explicit calibration layer; random-tensor smoke cannot establish calibration"],
+    "authority_boundary":"module is a research-only torch model; no broker/execution interface in reviewed source"
+  },
+  "execution":{
+    "status":"executed bounded distribution-contract audit, not model training",
+    "environment":"PyTorch 2.10.0+cpu",
+    "threads":1,
+    "event_dim":6,
+    "test":"compared Gaussian and covariance-matched multivariate Student-t log-density formula on four deterministic random Cholesky distributions",
+    "gaussian_nll_mean":620.4475708007812,
+    "student_t5_nll_mean":26.198726654052734,
+    "mean_delta_t_minus_gaussian":-594.2488403320312,
+    "peak_rss_kib":339968,
+    "interpretation":"Formula smoke only; extreme random scale matrices make score magnitude unsuitable as performance evidence. Confirms distinct distributional contracts; no architecture ranking."
+  },
+  "literature":[
+    {
+      "title":"Efficiently Modeling Long Sequences with Structured State Spaces",
+      "authors":["Albert Gu","Karan Goel","Christopher Ré"],
+      "date":"2021-10-31 preprint; ICLR 2022",
+      "url":"https://arxiv.org/abs/2111.00396",
+      "version":"v3",
+      "review_status":"peer-reviewed ICLR 2022; full OpenReview PDF inspected",
+      "claims":"S4 uses normal-plus-low-rank/diagonal-plus-low-rank structure and Cauchy-kernel computation; paper derives near-linear sequence-length/state-size complexity and reports long-range benchmark gains.",
+      "limitations":"No financial forecasting, distributional calibration or regime-shift evidence; custom kernels/optimizer details and numerical conditioning matter.",
+      "code_license":"Official state-spaces/s4 repository Apache-2.0",
+      "paper_license":"arXiv non-exclusive distribution license",
+      "hypothesis":"Only a true structured SSM with stable recurrent and convolutional equivalence is worth testing; diagonal decay pooling is not S4. Compare against matched GRU/Transformer and fitted EWMA/GARCH under identical financial cutoffs."
+    },
+    {
+      "title":"Forecasting Probability Distributions of Financial Returns with Deep Neural Networks",
+      "authors":["Jakub Michańków"],
+      "date":"2025-08-26",
+      "url":"https://arxiv.org/abs/2508.18921",
+      "version":"v2 reported by secondary index",
+      "review_status":"arXiv preprint; peer review not verified; abstract-level inspection only",
+      "claims":"Abstract reports CNN/LSTM distribution forecasts with Normal, Student-t and skewed Student-t, evaluated on six equity indices with LPS/CRPS/PIT and VaR.",
+      "limitations":"Full paper not inspected in this cycle; claims not independently replicated; dataset provenance and exact licensing need audit.",
+      "code_license":"Author repository license not verified; do not reuse code until checked",
+      "hypothesis":"Tail-capable Student-t/skew-t heads are plausible, but any benefit must survive fitted GARCH/EWMA and chronological shift controls."
+    }
+  ],
+  "decision":"Do not adopt pinned reference unchanged for the NAD Student-t benchmark: its output distribution is Gaussian. Preserve its encoder/backbone/head skeleton, add a properly parameterized multivariate Student-t head with positive df and matched covariance semantics, and expose stateful GRU chunk interface. Do not claim model superiority.",
+  "next_action":"Recover ARC-0044 exact file/contract and lawful real dataset provenance; implement a shared Student-t likelihood adapter plus stateful GRU interface on isolated worker branch, then run common validation-only A/C/F versus fitted EWMA/GARCH/DCC controls.",
+  "qualification":"NOT_INDEPENDENTLY_QUALIFIED; synthetic contract smoke only; no real-world dataset used."
+}
