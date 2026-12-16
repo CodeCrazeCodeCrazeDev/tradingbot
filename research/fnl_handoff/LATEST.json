@@ -13,7 +13,7 @@
   },
   "literature": "Full-text S4 and Chen et al. inspected in this cycle; details and falsifiers in RESULT_REPORT.md.",
   "taste": "Retain continuous-state and multiscale recurrence as testable hypotheses only. A diagonal decay pool is not S4 and is not a substitute for structured state-space dynamics. Any next SSM challenger must share the common encoder, Student-t/joint task head, input cutoff, train/validation split and tuning budget with Transformer and GRU; benchmark against fitted EWMA/GARCH/DCC, include full covariance, PIT/CRPS/QLIKE, regime shift and abstention. Fail if it cannot beat statistical baselines on validation with calibration not degraded.",
-  "next_action": "Recover ARC-0044 exact immutable path/contract; build joint multivariate Student-t A/C benchmark with cross-asset covariance, real licensed chronological data and independent confirmation.",
+  "next_action": "Joint multivariate Student-t head and cross-asset covariance benchmark; recover ARC-0044 source/contract; verify licensed real financial dataset before real-world qualification.",
   "blockers": "ARC-0044 exact source/contract absent from searched pinned/current/handoff trees; no lawful real-world dataset verified; no joint cross-asset benchmark, untouched confirmation or independent reviewer.",
   "preserved": "ID-012 fixed-share rejection unchanged. CSNRI V1.2 remains 8/10; closure unverified. Prior F01 rejection and XVAR-01 rejection remain unchanged. No AEAN edits, production changes, execution authority, live trades or deployment.",
   "latest_worker_unit": {
@@ -32,13 +32,16 @@
       "Chen et al., Context-driven distribution shift calibration, arXiv:2310.14838, KDD 2024, DOI 10.1145/3637528.3671926; full article inspected."
     ],
     "arc0044": "Not found in pinned NAD tree, current master tree or handoff branch tree; targeted commit search empty. Exact source/contract still required.",
-    "next_action": "Recover ARC-0044 exact immutable path/contract; build joint multivariate Student-t A/C benchmark with cross-asset covariance, real licensed chronological data and independent confirmation.",
+    "next_action": "Joint multivariate Student-t head and cross-asset covariance benchmark; recover ARC-0044 source/contract; verify licensed real financial dataset before real-world qualification.",
     "statistical_controls": {
       "report": "research/swarm-agfii/runs/2026-12-16-acf-screen/STAT_CONTROL_REPORT.md",
       "metrics": "research/swarm-agfii/runs/2026-12-16-acf-screen/STAT_CONTROL_METRICS.json",
       "preregistration": "research/swarm-agfii/runs/2026-12-16-acf-screen/STAT_CONTROL_PREREG.json",
       "source": "research/swarm-agfii/runs/2026-12-16-acf-screen/statistical_controls.py",
-      "result": "Added fitted Student-t GARCH(1,1) and fitted EWMA variance controls over a shared ridge VAR(16) mean; all six asset-level fits converged on each of 3 seeds."
-    }
+      "result": "Added fitted Student-t GARCH(1,1) and fitted EWMA variance controls over a shared ridge VAR(16) mean; all six asset-level fits converged on each of 3 seeds.",
+      "source_sha256": "a137de57dca22fefa9fbc1993f9c95fccb7829840e749cebaf4fa6564d1df210",
+      "finding": "A/C beat fitted EWMA on mean NLL with positive paired lower 95% CI; A/C did not pass fitted GARCH CI gate; no promotion."
+    },
+    "smoke": "research/swarm-agfii/runs/2026-12-16-acf-screen/SMOKE_LOAD.json"
   }
 }
