@@ -1,0 +1,21 @@
+{
+  "run": "agfii_chunk_gru_20261216T1844",
+  "status": "EXECUTED_EXPLORATORY_SYNTHETIC_ONLY",
+  "base_reference": "NAD source 6554ce180f00293bdc7fab8202a7bb8c3be74893; current handoff base recorded as ba04c279e145ffa22b3f1661c2bda7a3550a8413",
+  "architecture": "GRU(3,24) with independent Student-t(df=5) per-asset one-step heads",
+  "parameters": 2238,
+  "training": "3 seeds; 2 epochs; 24 chronological chunks/epoch; chunk length 32; hidden state carried and detached at chunk boundaries; atomically saved per seed/epoch",
+  "seeds": [
+    {"seed":136011,"train_nll":[1.40458425,1.36950251],"shift_validation_nll":1.47332132,"marginal_90pct_coverage":0.85397786,"seconds":1.3208,"maxrss_kib":368928},
+    {"seed":136012,"train_nll":[1.35636970,1.30490176],"shift_validation_nll":1.34940839,"marginal_90pct_coverage":0.87814701,"seconds":0.2474,"maxrss_kib":369184},
+    {"seed":136013,"train_nll":[1.45226092,1.42277923],"shift_validation_nll":1.31503344,"marginal_90pct_coverage":0.92547834,"seconds":0.2391,"maxrss_kib":369184}
+  ],
+  "validation_nll_mean": 1.37925438,
+  "validation_nll_sd": 0.08325774,
+  "descriptive_t95_interval": [1.17243069,1.58607807],
+  "runtime": {"threads":1,"peak_rss_kib":369184,"target_limit_kib":1048576},
+  "source_sha256": "75de3149290f8a6c842bac957c973b498a8f7d5bc2cb4248c583e65585dc8c14",
+  "generator_sha256": "e30da32f793f0d30081a300f6e7733ce7ce2294f57cecdfe52b48286e7501589",
+  "limitations": ["Synthetic only","No GARCH/EWMA comparator in this run","No joint covariance or multi-horizon distribution","No real-world chronological dataset","No independent review","No scientific qualification"],
+  "decision": "Training/checkpoint path executed successfully under resource cap. Do not promote: insufficient comparator and task scope; continue with full joint multihorizon benchmark."
+}
