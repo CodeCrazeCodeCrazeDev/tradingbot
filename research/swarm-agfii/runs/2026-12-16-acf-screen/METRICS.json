@@ -1,0 +1,73 @@
+{
+  "run": "NAD-AGFII-SYN-ACF-20261216-01",
+  "status": "EXECUTED_SCREENING_NO_PROMOTION",
+  "models": {
+    "A": {
+      "parameters": 18124,
+      "nll_by_seed": [
+        1.6040834,
+        1.6530975,
+        1.7231166
+      ],
+      "mean_nll": 1.6600992,
+      "mean_coverage_90": 0.9187426,
+      "mean_fit_seconds": 1.5579,
+      "max_rss_kib": 416980
+    },
+    "C": {
+      "parameters": 38988,
+      "nll_by_seed": [
+        1.5972308,
+        1.6435454,
+        1.7246319
+      ],
+      "mean_nll": 1.655136,
+      "mean_coverage_90": 0.9203242,
+      "mean_fit_seconds": 1.5059,
+      "max_rss_kib": 433676
+    },
+    "F": {
+      "parameters": 15308,
+      "nll_by_seed": [
+        1.6474948,
+        1.6978917,
+        1.7507569
+      ],
+      "mean_nll": 1.6987145,
+      "mean_coverage_90": 0.8708976,
+      "mean_fit_seconds": 0.9426,
+      "max_rss_kib": 369224
+    }
+  },
+  "paired_differences": {
+    "A_minus_C": {
+      "mean": 0.0049632,
+      "ci95": [
+        -0.0093717,
+        0.019298
+      ]
+    },
+    "A_minus_F": {
+      "mean": -0.0386153,
+      "ci95": [
+        -0.0622886,
+        -0.014942
+      ]
+    },
+    "C_minus_F": {
+      "mean": -0.0435784,
+      "ci95": [
+        -0.0814674,
+        -0.0056895
+      ]
+    }
+  },
+  "resource": {
+    "threads": 1,
+    "max_rss_kib": 433676,
+    "target_kib": 1048576
+  },
+  "source_sha256": "e30da32f793f0d30081a300f6e7733ce7ce2294f57cecdfe52b48286e7501589",
+  "prereg_sha256": "5cfae37d21857d1c1543a2987e2e11ba078911d3406c3fe517f957f07ccbf255",
+  "decision": "A vs C inconclusive; F rejected for this synthetic screen; no candidate qualified."
+}
