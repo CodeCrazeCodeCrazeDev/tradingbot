@@ -1,0 +1,33 @@
+{
+  "id": "NAD-AGFII-SYN-ACF-20261216-01",
+  "status": "PREREGISTERED_BEFORE_RUN",
+  "data": "Existing original.py synthetic generator; no real-market claims",
+  "split": "Chronological train windows through index 796; validation windows from 800 to 1100; no separate test accessed",
+  "seeds": [
+    136021,
+    136022,
+    136023
+  ],
+  "candidates": [
+    "A causal Transformer",
+    "C GRU",
+    "F feature-conditioned MLP residual-scale"
+  ],
+  "objective": "Two forecast horizons x three assets, independent Student-t(df=5) marginal NLL",
+  "training": "3 epochs; Adam lr .003; batch 64; 39 optimizer steps per candidate/seed",
+  "primary_metric": "Validation mean Student-t NLL, lower is better",
+  "failure_gates": [
+    "nonfinite outputs/loss",
+    "chronological split violation",
+    "inference inconsistency",
+    "no promotion unless >=0.01 paired NLL improvement over controls and lower 95% paired t CI >0 across >=3 seeds"
+  ],
+  "limitations": [
+    "synthetic only",
+    "no GARCH/EWMA/HMM in this run",
+    "no joint covariance",
+    "no held-out test",
+    "no ablation",
+    "not qualification"
+  ]
+}
