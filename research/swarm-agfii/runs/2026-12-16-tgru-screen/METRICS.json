@@ -1,0 +1,15 @@
+{
+  "schema": "agfii-tgru-heavy-tail-screen-v1",
+  "synthetic_only": true,
+  "seed_results": [
+    {"seed":4201,"params":615,"train_epoch_nll":[1.3165359259,1.2842344999,1.2773061275],"val_neural_nll":1.8322480679,"test_neural_nll":2.9741457370,"val_ewma_student_nll":1.6765505275,"test_ewma_student_nll":2.3148806463,"train_seconds":0.3441},
+    {"seed":4202,"params":615,"train_epoch_nll":[1.3405224991,1.3247508383,1.3220249701],"val_neural_nll":1.8282702191,"test_neural_nll":2.6511988974,"val_ewma_student_nll":1.6654870789,"test_ewma_student_nll":2.2262307494,"train_seconds":0.2861},
+    {"seed":4203,"params":615,"train_epoch_nll":[1.3018198299,1.2898373270,1.2873552561],"val_neural_nll":1.8576649463,"test_neural_nll":2.6465082369,"val_ewma_student_nll":1.6868297592,"test_ewma_student_nll":2.1798835499,"train_seconds":0.2906}
+  ],
+  "paired_test_nll_delta_neural_minus_ewma_student":[0.6592650917,0.4249681480,0.4666246871],
+  "mean_delta":0.5169526422,
+  "sd_delta":0.1249937669,
+  "descriptive_t95_interval":[0.2064509122,0.8274543723],
+  "environment":{"torch":"2.10.0+cpu","threads":1,"peak_rss_mib":406.17},
+  "limitations":["Synthetic Student-t process only; not market data.","Only three seeds; interval descriptive and underpowered.","EWMA Student-t baseline fixed df=5, lambda=.94; no parameter fitting or GARCH in this bounded test.","Validation/test hidden state reset at segment boundaries.","Univariate one-step; no joint cross-asset covariance."]
+}
