@@ -4,9 +4,10 @@
   "date": "2026-12-16",
   "base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
   "status": "NO_QUALIFIED_ARCHITECTURE",
-  "checkpoint": "XVAR-01 three seeds: zero 5.083403, own 5.091202, cross 5.066298, shuffle 5.121387, neural 5.087074. Cross improvement .017104 CI [-.023694,.057903], fails confidence gate; neural rejected. ID-012 rejected; CSNRI V1.2 8/10 closure unverified.",
-  "artifacts": "Task output /mnt/data/agfii-xvar-huxp/evidence.tar.gz; local not repo blobs",
-  "archive_sha256": "8a3870fef26d25038c98bfb0bb7bb8ba9444a2eb9240b7ca962b7523e5501161",
-  "next_action": "Distinct conditional variance residual calibration or fresh preregistered mechanism-shift benchmark; do not retune XVAR on reused validation.",
-  "limitations": "Synthetic reused validation; ARC-0044 search empty; base commit verified via connector; no independent qualification."
+  "checkpoint": "NAD-F-01 fresh synthetic seeds 126001-3: calibrated EWMA 10.5102466, F 10.5129639, diagonal MLP 10.7505741. F vs EWMA gain -0.0027173 CI [-0.098431,0.092996]; rejected advancement. F vs MLP gain .237610 CI [.143570,.331651]. 6 trained checkpoints, 234 updates, 5.052s measured, peak 370196 KiB. Prior NAD01 A/C trained but not superior; NAD02 calibrated EWMA stronger. ID-012 rejected; CSNRI V1.2 8/10 closure unverified.",
+  "artifacts": "Task output /mnt/data/agfii-nad-f-tNbR/evidence.tar.gz (local, not repository blobs)",
+  "archive_sha256": "e6174c2c0faeff3590057215f29796644a3d9cab3604fc58ecfab130a7b73519",
+  "next_action": "Fresh common A/C/F comparison with full covariance nonanchored control and fitted GARCH/DCC; no repeat of F configuration.",
+  "limitations": "Synthetic validation only; no held-out confirmation; diagonal MLP confounds anchor and covariance structure; ARC-0044 search empty; no independent qualification.",
+  "previous_checkpoint": "XVAR-01 three seeds: zero 5.083403, own 5.091202, cross 5.066298, shuffle 5.121387, neural 5.087074. Cross improvement .017104 CI [-.023694,.057903], fails confidence gate; neural rejected. ID-012 rejected; CSNRI V1.2 8/10 closure unverified."
 }
