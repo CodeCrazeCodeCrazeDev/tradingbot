@@ -11,9 +11,27 @@
     "local_checkpoints": "/mnt/data/agfii-ssm-tgf0/run_20261216_1844/seed-{136011,136012,136013}-epoch-{1,2}.pt",
     "local_manifest": "/mnt/data/agfii-ssm-tgf0/run_20261216_1844/SHA256SUMS.txt"
   },
-  "literature": "Full text inspected: Gu, Goel, Re, Efficiently Modeling Long Sequences with Structured State Spaces, arXiv:2111.00396 v1 (2021-10-31), ICLR 2022. It motivates continuous-time latent state plus recurrent/convolutional representations and structured DPLR computation; its long-range benchmark results do not establish financial forecasting superiority. Code repository is Apache-2.0; arXiv manuscript license is non-exclusive distribution, not a blanket license for third-party datasets.",
+  "literature": "Full-text S4 and Chen et al. inspected in this cycle; details and falsifiers in RESULT_REPORT.md.",
   "taste": "Retain continuous-state and multiscale recurrence as testable hypotheses only. A diagonal decay pool is not S4 and is not a substitute for structured state-space dynamics. Any next SSM challenger must share the common encoder, Student-t/joint task head, input cutoff, train/validation split and tuning budget with Transformer and GRU; benchmark against fitted EWMA/GARCH/DCC, include full covariance, PIT/CRPS/QLIKE, regime shift and abstention. Fail if it cannot beat statistical baselines on validation with calibration not degraded.",
-  "next_action": "Recover ARC-0044 exact source and frozen contract from its actual branch/path; run matched joint multihorizon A/C/F with full covariance and GARCH/DCC, plus real-world licensed chronological data. Do not repeat rejected B01 diagonal decay. Keep validation-only screening and frozen confirmation gate.",
-  "blockers": "ARC-0044 path/source not found by targeted connector retrieval yet. No real-world licensed dataset confirmed in this run. No GARCH/EWMA matched comparison was run for this GRU candidate. No independent reviewer or held-out confirmation. Synthetic-only evidence cannot qualify an architecture.",
-  "preserved": "ID-012 fixed-share rejection unchanged. CSNRI V1.2 remains 8/10; closure unverified. Prior F01 rejection and XVAR-01 rejection remain unchanged. No AEAN edits, production changes, execution authority, live trades or deployment."
+  "next_action": "Recover ARC-0044 exact immutable path/branch; then joint multivariate Student-t A/C comparison with fitted GARCH/EWMA/HMM controls and lawful real-world chronological data.",
+  "blockers": "ARC-0044 exact source/contract absent from searched pinned/current trees; no licensed real-world dataset verified; no GARCH/EWMA matched comparison for this A/C/F screen; no untouched confirmation or independent reviewer.",
+  "preserved": "ID-012 fixed-share rejection unchanged. CSNRI V1.2 remains 8/10; closure unverified. Prior F01 rejection and XVAR-01 rejection remain unchanged. No AEAN edits, production changes, execution authority, live trades or deployment.",
+  "latest_worker_unit": {
+    "id": "NAD-AGFII-SYN-ACF-20261216-01",
+    "base": "d537d44dc87d831b08ec1ef3ec07911360a281ca",
+    "branch": "research/swarm-agfii/handoff-v1",
+    "result": "Executed 3-seed synthetic validation screen of causal Transformer A, GRU C and MLP residual-scale F; A/C inconclusive, F worse/undercovered; no promotion.",
+    "metrics": "research/swarm-agfii/runs/2026-12-16-acf-screen/METRICS.json",
+    "preregistration": "research/swarm-agfii/runs/2026-12-16-acf-screen/PREREGISTRATION.json",
+    "report": "research/swarm-agfii/runs/2026-12-16-acf-screen/RESULT_REPORT.md",
+    "source": "research/swarm-agfii/runs/2026-12-16-acf-screen/screening_source.py",
+    "local_checkpoints": "/mnt/data/agfii_run_20261216_1948/run_20261216_1844/{136021,136022,136023}-{A,C,F}.pt and .json; 9 completed model/seed runs; weights not uploaded",
+    "limitations": "Synthetic only; independent Student-t marginals; no GARCH/EWMA/HMM controls in this screen, no joint covariance, no untouched test, no ablation, no real-world dataset or independent review. Max RSS 433676 KiB, one thread.",
+    "paper_inspected": [
+      "Gu, Goel, Ré, S4, arXiv:2111.00396, ICLR 2022; full OpenReview PDF inspected.",
+      "Chen et al., Context-driven distribution shift calibration, arXiv:2310.14838, KDD 2024, DOI 10.1145/3637528.3671926; full article inspected."
+    ],
+    "arc0044": "Not found in pinned NAD tree, current master tree or handoff branch tree; targeted commit search empty. Exact source/contract still required.",
+    "next_action": "Recover ARC-0044 immutable source/contract; implement common joint multivariate Student-t head and matched fitted GARCH/EWMA/HMM controls on lawful chronological financial data."
+  }
 }
