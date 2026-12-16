@@ -1,12 +1,12 @@
 {
   "schema": "fnl-handoff-v1",
   "project": "AGFII",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
   "status": "NO_QUALIFIED_ARCHITECTURE",
-  "checkpoint": "NAD B 3/3 paired seeds plus smoke; selective gain over constant 0.001988 (95% CI 0.000262–0.003715), below 0.01 gate. A/C/F prior rejection preserved; ID-012 rejected; CSNRI V1.2 8/10 closure unverified.",
-  "artifacts": "Task output /mnt/data/agfii-nad-b-NQ1t/B-evidence.tar.gz; local not repo blobs",
-  "archive_sha256": "e781c22f7602fb34d8d3551d5ee64ea4def30c13b5fa70e7ff7323e23c8aef69",
-  "next_action": "Freeze D predictive latent screen with collapse controls; integrate fitted statistical challengers before promotion; reserved test untouched.",
-  "limitations": "Synthetic marginal forecasts, historical neural controls, no fitted statistical controls this cycle, wrapper timeout despite all checkpoints, ARC-0044 unavailable."
+  "checkpoint": "RI-01 three seeds: zero 5.083403, ridge 5.252807, MLP 5.176655, shuffle 5.214725 joint validation NLL. Reject tested residual mean correction. ID-012 rejected; CSNRI V1.2 8/10 closure unverified. Prior B checkpoint preserved in parent.",
+  "artifacts": "Task output /mnt/data/agfii-ri-yOsY/evidence.tar.gz; local not repo blobs",
+  "archive_sha256": "f3cd2ad9ec275d2e414326ba5eb524d406e2a92259111a4558d40ba45449f04b",
+  "next_action": "Distinct low-dimensional cross-asset lag control with chronological shift audit; no repeat high-dimensional mean correction.",
+  "limitations": "Synthetic validation only; ARC-0044 unavailable locally; base recorded not independently verified; no independent qualification."
 }
