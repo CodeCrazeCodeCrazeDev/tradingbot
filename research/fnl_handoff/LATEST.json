@@ -4,24 +4,24 @@
   "date": "2026-12-17",
   "base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
   "status": "NO_QUALIFIED_ARCHITECTURE",
-  "checkpoint": "NAD-AGFII-STUDENT-T-20261217-01: added research-only multivariate Student-t likelihood adapter with explicit Cholesky scale-vs-covariance semantics and stateful GRU chunk adapter; source is committed but PyTorch runtime validation was blocked because Python execution service was unavailable. Independent JavaScript scalar Student-t formula checks passed (finite values, symmetry, tail monotonicity, df=5 covariance multiplier 5/3). No neural training or statistical benchmark in this run.",
+  "checkpoint": "NAD-AGFII-STUDENT-T-20261217-01: committed a research-only multivariate Student-t log-density adapter and stateful GRU chunk adapter. Added rejection of chunks with no observed inputs. Independent JS scalar formula checks passed (finite values, symmetry, tail monotonicity, df=5 covariance multiplier 5/3). Python/PyTorch runtime unavailable, so module, gradients, chunk equivalence and training were not executed. No architecture ranking.",
   "artifacts": {
     "source": "research/swarm-agfii/runs/2026-12-17-student-t-interface/student_t_adapter.py",
-    "source_blob": "ae3d71f54b54c8ec8620d6e516d44525aaea1916",
+    "source_blob": "60cc671fb0f7309b5c8585713b31098baa0daa24",
     "report": "research/swarm-agfii/runs/2026-12-17-student-t-interface/REPORT.json",
-    "report_commit": "a2de5861adb8e608d92cad006755aba82afe95e9",
+    "report_blob": "dd296d96d85eb999360c91b8ec87ac3c04da19bf",
     "prior_reference_audit": "research/swarm-agfii/runs/2026-12-16-reference-audit/REPORT.json",
     "prior_benchmark_contract": "research/swarm-agfii/runs/2026-12-16-reference-audit/CONTRACT.md",
     "prior_chunk_training": "research/swarm-agfii/runs/2026-12-16-chunk-gru/REPORT.json"
   },
-  "literature": "FinStressTS arXiv:2606.03184 (Sun et al., 2026; abstract/index inspection; KDD 2026 Oral reported; license unverified) and Dynamic Regime-Aware Conformal Calibration arXiv:2608.17079 (Oancea, 2026; abstract/search inspection; license unverified). Both reinforce shift-specific calibration and strong simple baselines; neither provides qualification evidence for AGFII.",
-  "taste": "Preserve A/C as candidates, no winner. Student-t scale factor is not covariance; finite covariance requires df>2 and equals df/(df-2)*L L^T. A stateful GRU adapter must pass full-sequence/chunk equivalence before training. Statistical controls remain mandatory. Do not import unlicensed benchmark data or code.",
-  "next_action": "Run PyTorch tests for multivariate Student-t against trusted reference, gradients and batched broadcasting; prove full-sequence/chunked GRU equivalence; then one-seed profile. Recover ARC-0044 and lawful dataset provenance before any real-data experiment.",
-  "blockers": "Python execution runtime unavailable this run; ARC-0044/FNL-001 unrecovered; no verified licensed chronological market dataset; no independent reviewer or confirmation evidence.",
-  "preserved": "ID-012 rejection unchanged; CSNRI V1.2 remains 8/10 with closure unverified; prior B01 and T-GRU rejections unchanged. No AEAN changes, production modifications, merges, deployment, execution authority or live trades.",
+  "literature": "FinStressTS arXiv:2606.03184 (Sun et al., 2026; abstract/index inspection only; KDD 2026 Oral reported; code/data license unverified) and Dynamic Regime-Aware Conformal Calibration arXiv:2608.17079 (Oancea, 2026; abstract/search inspection only; license unverified).",
+  "taste": "Preserve A/C as candidates, no winner. Student-t scale factor is not covariance; finite covariance requires df>2 and equals df/(df-2)*L L^T. Stateful GRU chunk adapter must pass full-sequence/chunk equivalence and gradient tests before training. Statistical controls remain mandatory. No unlicensed data/code.",
+  "next_action": "Run PyTorch unit tests for batched multivariate Student-t against a trusted reference, gradients, df/covariance edge cases, and full-sequence versus chunked GRU equivalence. Then profile one-seed training. Recover ARC-0044 and lawful dataset provenance before real-data experiments.",
+  "blockers": "Python execution service unavailable this run; ARC-0044 and FNL-001 charter unrecovered; no verified licensed chronological market dataset; no independent reviewer or untouched confirmation.",
+  "preserved": "ID-012 rejection unchanged; CSNRI V1.2 remains 8/10 with closure unverified; prior B01 and T-GRU rejections unchanged. No AEAN edits, production modifications, merges, deployments, execution authority or live trades.",
   "latest_worker_unit": {
     "id": "NAD-AGFII-STUDENT-T-20261217-01",
-    "result": "Student-t/GRU adapter source implemented and committed; scalar formula checks executed in JS; PyTorch integration and model training not executed.",
+    "result": "Source implemented and committed; scalar mathematical smoke executed in JS; PyTorch integration/training not executed.",
     "qualification": "NOT_EXECUTED_IN_PYTORCH; NOT_TRAINED; NOT_INDEPENDENTLY_QUALIFIED"
   }
 }
