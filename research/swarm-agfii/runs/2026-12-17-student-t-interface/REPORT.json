@@ -19,13 +19,15 @@
   },
   "implemented": {
     "path": "research/swarm-agfii/runs/2026-12-17-student-t-interface/student_t_adapter.py",
-    "blob": "ae3d71f54b54c8ec8620d6e516d44525aaea1916",
+    "blob": "60cc671fb0f7309b5c8585713b31098baa0daa24",
     "features": [
       "multivariate Student-t log density with Cholesky scale factor",
       "explicit distinction between scale matrix and covariance; covariance only for df>2",
       "stateful chronological GRU chunk adapter with hidden-state input/output and positional offset",
-      "research-only; no execution/broker interface"
-    ]
+      "research-only; no execution/broker interface",
+      "rejects chunks with no observed inputs"
+    ],
+    "validation_note": "The empty-evidence guard was added after source review; PyTorch tests remain blocked."
   },
   "executed": {
     "environment": "functions JavaScript V8 isolate; no Python/PyTorch execution runtime available (Python service unavailable)",
