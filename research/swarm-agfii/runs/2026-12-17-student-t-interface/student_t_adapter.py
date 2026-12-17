@@ -73,6 +73,8 @@ class StatefulGRUChunkAdapter:
         t = x.shape[1]
         if t < 1 or position_offset < 0 or position_offset + t > m.pos.shape[0]:
             raise ValueError("chunk position outside positional embedding")
+        if not available.flatten(1).any(1).all():
+            raise ValueError("each sample requires at least one observed input")
         if not torch.isfinite(x[available]).all():
             raise ValueError("nonfinite observed input")
         clean = torch.where(available, x, torch.zeros_like(x))
