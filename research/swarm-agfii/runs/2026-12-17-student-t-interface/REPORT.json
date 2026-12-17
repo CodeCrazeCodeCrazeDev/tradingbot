@@ -1,0 +1,107 @@
+{
+  "schema": "agfii-student-t-interface-v1",
+  "unit": "NAD-AGFII-STUDENT-T-20261217-01",
+  "date": "2026-12-17",
+  "repository": "CodeCrazeCodeCrazeDev/tradingbot",
+  "branch": "research/swarm-agfii/handoff-v1",
+  "prior_handoff_blob": "af349bf625ff27bafd214e4f3bcda5d23b5e1397",
+  "prior_handoff_base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
+  "pinned_reference": {
+    "commit": "6554ce180f00293bdc7fab8202a7bb8c3be74893",
+    "path": "research/nad_delivery/agfii_backbone.py",
+    "blob": "0ec25a5238788d96f2cee735dd494d92de0541fd"
+  },
+  "recovered": {
+    "arc0044": "NOT_RECOVERED; repository code search and prior targeted fetch evidence in preceding handoff yielded no source/contract",
+    "fnl001": "NOT_RECOVERED",
+    "latest_experiment": "2026-12-16 chunked GRU synthetic screen, 3 seeds; preserved as executed but not qualified",
+    "frozen_contract": "research/swarm-agfii/runs/2026-12-16-reference-audit/CONTRACT.md; NAD screening contract only, not ARC-0044 replacement"
+  },
+  "implemented": {
+    "path": "research/swarm-agfii/runs/2026-12-17-student-t-interface/student_t_adapter.py",
+    "blob": "ae3d71f54b54c8ec8620d6e516d44525aaea1916",
+    "features": [
+      "multivariate Student-t log density with Cholesky scale factor",
+      "explicit distinction between scale matrix and covariance; covariance only for df>2",
+      "stateful chronological GRU chunk adapter with hidden-state input/output and positional offset",
+      "research-only; no execution/broker interface"
+    ]
+  },
+  "executed": {
+    "environment": "functions JavaScript V8 isolate; no Python/PyTorch execution runtime available (Python service unavailable)",
+    "deterministic_scalar_formula_checks": {
+      "finite": true,
+      "symmetry": true,
+      "tail_less_than_center": true,
+      "df5_covariance_multiplier": 1.6666666666666667,
+      "log_density_values": [
+        -0.9686195890547249,
+        -1.8081372621229663,
+        -10.102186902224995
+      ]
+    },
+    "interpretation": "Independent scalar Student-t formula sanity checks executed in JS. They do not execute or validate the committed PyTorch module, gradients, batched broadcasting, chunk equivalence, or model training.",
+    "resource_measurements": "No current-process RSS, PyTorch training, GARCH/EWMA benchmark or checkpoint measurements available; do not infer them."
+  },
+  "literature": [
+    {
+      "title": "FinStressTS: A Parametric Synthetic Benchmark for Time-Series Forecasting in Finance",
+      "authors": [
+        "Jiaze Sun",
+        "Kelvin J. L. Koa",
+        "Ruiyang Ni",
+        "Yize Liu",
+        "Haonan Chen",
+        "Ke-Wei Huang"
+      ],
+      "date": "2026-06-02",
+      "url": "https://arxiv.org/abs/2606.03184",
+      "version": "v1 identified",
+      "review": "KDD 2026 Oral reported by indexed paper record; paper full text not inspected in this run; abstract/index-level inspection only",
+      "claims": "30 synthetic environments across volatility clustering, multiscale persistence, heavy tails, regime switching, self-exciting jumps and zero-inflation; abstract reports classical linear models competitive and sometimes better than Transformers; probabilistic CRPS evaluation.",
+      "limitations": "Synthetic benchmark; abstract-level evidence only; no financial qualification; no license verified.",
+      "license": "Dataset/code license not verified; do not import artifacts until verified."
+    },
+    {
+      "title": "Dynamic Regime-Aware Conformal Calibration for Reliable Economic Forecast Intervals under Multiple Distribution Shifts",
+      "authors": [
+        "Bogdan Oancea"
+      ],
+      "date": "2026-08-17",
+      "url": "https://arxiv.org/abs/2608.17079",
+      "version": "version not verified",
+      "review": "arXiv preprint; abstract/search-result inspection only",
+      "claims": "Weighted regime-aware conformal method; indexed abstract reports comparison on 48 real series and calibration/efficiency trade-off.",
+      "limitations": "Not inspected in full; claims unreplicated; interval coverage is not joint density calibration; code/data licenses not verified.",
+      "license": "Unverified."
+    }
+  ],
+  "hypotheses": [
+    "A multivariate Student-t likelihood is a valid common distribution interface only when the Cholesky factor is explicitly a scale factor; do not silently call it covariance.",
+    "A stateful GRU chunk adapter should reproduce full-sequence GRU outputs in eval mode when positional offsets and hidden-state carry are exact; detach hidden only between optimizer chunks.",
+    "FinStressTS motivates retaining linear/statistical controls and multi-mechanism shift tests; no architecture superiority can be inferred from its abstract."
+  ],
+  "preregistered_failure_criteria": [
+    "Reject likelihood implementation if it fails numerical agreement with a trusted multivariate Student-t reference and finite-gradient tests.",
+    "Reject stateful chunk adapter if concatenated chunk outputs differ from full-sequence GRU outputs beyond declared floating-point tolerance.",
+    "Do not train or rank models until adapter tests, data provenance/license, and confirmation split are verified.",
+    "Preserve existing gate: candidate must beat best fitted statistical control by >=0.01 nat/observation on validation, paired seed-level 95% CI lower bound >0, and no material calibration/shift deterioration; independent review still required."
+  ],
+  "blockers": {
+    "type": [
+      "tool/runtime",
+      "data-license",
+      "scientific-contract",
+      "approval/reviewer"
+    ],
+    "details": [
+      "Python execution service unavailable in this invocation, so committed PyTorch module and chunk equivalence were not run.",
+      "No lawful chronological market dataset and license verified.",
+      "ARC-0044 and FNL-001 charter still unrecovered.",
+      "No independent reviewer or untouched confirmation evidence."
+    ]
+  },
+  "next_action": "When Python CPU runtime is available, run torch unit tests for batched multivariate Student-t against a trusted reference, gradcheck, df/covariance edge cases, and full-sequence versus chunked GRU equivalence; then profile one-seed training. Separately recover ARC-0044 and verify a public financial dataset license before any statistical comparison.",
+  "qualification": "NOT_EXECUTED_IN_PYTORCH; NOT_TRAINED; NOT_INDEPENDENTLY_QUALIFIED",
+  "budget": "$0; no paid compute or external dataset acquisition"
+}
