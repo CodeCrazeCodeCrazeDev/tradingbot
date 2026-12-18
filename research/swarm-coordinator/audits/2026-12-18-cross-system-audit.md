@@ -104,3 +104,49 @@ AGFII is treated as the shared programme plane; no separate AGFII repository was
 **NO-GO remains in force.** No architecture is qualified; no live trading, deployment, or authority promotion is authorized.
 
 Next priority: retrieve full logs for AEAN run `48343061344` and resolve AEAN-CI-001. In parallel, keep runner PRs #572/#13 unmerged until task-type routing, ref validation, dependency pinning and CI qualification are demonstrated. After CI recovery, execute the pinned AEAN and AGFII backbone component suites in a reproducible CPU runner, then run the frozen matched-baseline screens. Training and real-data qualification remain blocked by existing authorization, license, ethics and reviewer gates.
+
+## 18 December follow-up — current recovery and qualification pass
+
+### New findings and status changes
+
+- **RUNNER-QUAL-001 (High, confirmed):** PR #13 and #572 validate `task_type` but do not route by task type; validate SHA syntax but not approved-master ancestry; install unpinned pytest dependencies and use a floating Python 3.11 patch selector. Both draft PRs now have explicit review comments (#13 review `6407272975`; #572 review `6407273512`). Neither runner has a successful dispatch. Keep both draft.
+- **AEAN-STATE-001 (High, confirmed):** the typed state encoder silently clamps field indices beyond its configured width, allowing a 20-field tensor against a 19-field schema and aliasing field 19 to field 18. Tracked in AEAN issue #15. No guessed schema or code fix was applied.
+- **PUBLIC-REPO-001 (Medium, confirmed):** AEAN repository is public despite its name and contains a historical resource-preflight artifact with a local absolute Windows path and host resource metadata. Exact path omitted. No visibility change, history rewrite or deletion was performed.
+- **CONTRACT-RECOVERY-001 (High, blocker):** ARC-0044 was not recovered. AEAN handoff references ARC-0046; its immutable contract/results also remain unrecovered. Do not assume the IDs are aliases. FNL-001 charter was recovered on the worker handoff branches; its hourly schedule statement is stale.
+
+### AEAN CI evidence refinement
+
+- Run `48343061344` is confirmed as a `push` event on master, not a PR event. It failed in about four seconds. Job `148442592928` has zero recorded steps; log retrieval returned `BlobNotFound` / HTTP 404. Root cause remains unknown.
+- Run `49904739290` is the `pull_request` Governance and Contract CI check for PR #13. It ended `startup_failure` with zero jobs. It is not a run of the new `workflow_dispatch` secure runner.
+- Issue #14 remains open. No source-level cause or test assertion failure has been established.
+
+### Tests actually executed in this follow-up
+
+Environment: Python 3.13.5, PyTorch 2.10.0+cpu, CPU-only, one Torch thread.
+
+- AGFII: **4/4** adapter regression checks passed using the exact retrieved Student-t adapter and pinned AGFII GRU backbone source copied into an isolated temporary module. Checks covered independent Student-t formula comparison, finite gradients, covariance/df boundary, full-sequence versus chunked GRU equality and empty-observation rejection. This was not a full checkout or repository pytest run.
+- AEAN: **14/14** typed-decision component checks passed against the exact retrieved typed-decision module in a reconstructed component harness. The committed `tests/test_typed_decision.py` was not run verbatim.
+- AEAN state encoder probe reproduced silent aliasing of a 20th feature to the 19th field embedding.
+- Full `aean_v1_tiny()` composition and the full committed tiny-model test suite were not run: full checkout unavailable; direct git clone failed due GitHub DNS resolution failure. No full repository suite, runner workflow, training, data benchmark or Windows qualification was executed.
+
+### Durable artifacts and external tracking
+
+- Added runner qualification, AEAN state-contract and contract/resource-recovery addenda in this branch.
+- AEAN issue #15 records the state-encoder defect.
+- Draft PR #573 contains these addenda; no source code, model weights or runtime settings changed.
+- Existing AEAN issue #14 remains open for CI evidence recovery.
+- Existing PR #13 and #572 remain draft.
+
+### Schedule and authorization reconciliation
+
+Current enabled automations were re-read: coordinator daily ~08:00 EAT, AEAN worker daily ~09:00 EAT, AGFII worker daily ~10:00 EAT. FNL-001's older hourly :00/:15/:45 statement is stale. Current AEAN handoff remains `OBSERVABLE_STATE_ADAPTER_GAP_CONFIRMED_SCHEMA_OWNER_INPUT_BLOCKED_NO_TRAINING`; training, real-data use and architecture promotion remain blocked by missing operator schema, preflight, lawful license, ethics, 500/20, FinNLI and independent-review evidence.
+
+### Resume pointer
+
+1. Recover and classify the exact AEAN Governance CI startup failure from GitHub-side diagnostics; do not guess from empty logs.
+2. Obtain canonical ARC-0044 source/path and reconcile separately with ARC-0046.
+3. Obtain the frozen AEAN observable field/action schema and current identifiability preflight.
+4. Keep runner PRs draft until routing, ref ancestry, dependency pins and actual dispatch execution are verified.
+5. Run AEAN tiny-model tests only from a complete pinned checkout/runner; then continue the lawful-data and reviewer gates.
+
+Release decision remains **NO-GO**. No architecture is qualified.
