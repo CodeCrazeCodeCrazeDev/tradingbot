@@ -66,7 +66,8 @@
       "finite_parameters": true,
       "data": "generated synthetic AR(1)-like targets; not financial data"
     },
-    "limits": "Measured in current Python process. Training is only a plumbing smoke; no learned checkpoint was persisted and no performance claim is made."
+    "limits": "Measured in current Python process. Training is only a plumbing smoke; no learned checkpoint was persisted and no performance claim is made.",
+    "pytest_suite": "Committed pytest tests are not yet executed as a suite. Core formula, gradient, covariance and chunk equivalence assertions were executed directly in this Python session."
   },
   "preregistered_tests": "Four pytest regression tests committed: Student-t formula/gradient, covariance semantics/df boundary, stateful GRU full-vs-chunk equivalence, empty-observation rejection. They are executable artifacts; pytest was not run as a suite in this cycle. Equivalent assertions were executed directly in the Python session.",
   "blockers": {
@@ -77,18 +78,6 @@
   },
   "literature": [
     {
-      "title": "Zero-Shot Probabilistic Stock Returns Forecasting with Pretrained RVFL Networks",
-      "authors": [
-        "T. Moudiki"
-      ],
-      "date": "2026",
-      "url": "https://proceedings.mlr.press/v329/moudiki26a.html",
-      "review": "PMLR 329 proceedings; abstract inspected",
-      "claim": "Reports formal equivalence comparisons of QRVFL with Student-t eGARCH on 15 equity series and horizons 5/10/21 days; claimed calibration equivalence and faster inference.",
-      "limitation": "Only abstract/landing page inspected; not independently replicated; small 15-series panel and 500-day histories; code/data license not verified.",
-      "hypothesis": "Include a lightweight nonrecurrent random-feature challenger as a compute-efficient control; do not infer it beats recurrent models."
-    },
-    {
       "title": "Scalable Likelihood Inference for Student-t Copula Count Time Series",
       "authors": [
         "Quynh Nhu Nguyen",
@@ -97,10 +86,25 @@
       "date": "2026-04-17",
       "doi": "10.3390/stats9020043",
       "url": "https://www.mdpi.com/2571-905X/9/2/43",
-      "review": "Journal article landing page/full abstract and indexed article text inspected; peer-reviewed status indicated by journal publication.",
-      "claim": "Uses scale-mixture representation and conditional ARMA structure for scalable Student-t copula likelihood; emphasizes extremal dependence and computational costs.",
-      "limitation": "Count-valued series, not continuous financial returns; cannot transfer claimed gains to AGFII. Code/data license not verified.",
-      "hypothesis": "For joint returns, compare a direct multivariate Student-t head against t-copula/dependence-aware baselines; watch likelihood cost and tail-dependence calibration."
+      "version": "Journal version; Stats 9(2), article 43",
+      "peer_review": "Published journal article; full HTML article inspected, including multivariate-t scale-mixture and conditional-distribution sections plus simulation/application tables",
+      "exact_claims": "Constructs t-ARMA latent dependence via a common chi scale mixture; presents TMET likelihood approximation for discrete count series and reports near-linear time-series scaling while comparing CE/GHK. Student-t copulas add nonzero tail dependence. For df>2, covariance is df/(df-2) times scale.",
+      "limitations": "Count observations and discrete copula likelihood, not continuous asset-return forecasting. Claimed computational gains are specific to conditional latent ARMA structure; not evidence for a neural backbone. The paper notes added conditional-variance and simulation complexity under t processes.",
+      "license": "Article code/data license not established from inspected page; no code or data reused. Check article rights before redistribution.",
+      "reproducibility": "Reproduction requires exact count-series setup, truncated likelihood, numerical integration and solver details. AGFII borrows only the mathematical scale-mixture/df semantics and will test continuous returns independently."
+    },
+    {
+      "title": "Zero-Shot Probabilistic Stock Returns Forecasting with Pretrained RVFL Networks",
+      "authors": [
+        "T. Moudiki"
+      ],
+      "date": "2026",
+      "url": "https://proceedings.mlr.press/v329/moudiki26a.html",
+      "peer_review": "PMLR symposium proceedings; landing-page abstract inspected",
+      "exact_claims": "Abstract reports formal equivalence tests between zero-shot QRVFL and Student-t eGARCH over 15 equity series, 500 days, and 5/10/21-day horizons; reports calibration equivalence and faster RVFL inference.",
+      "limitations": "Only abstract/landing page inspected; small panel and limited history; not independently replicated. QRVFL model/code/data license not checked.",
+      "license": "Unverified; no code/data reused.",
+      "reproducibility": "Requires same 15 assets, 500-day rolling setup, horizons, exact eGARCH fit and equivalence margins; data rights need verification."
     }
   ],
   "failure_criteria": [
@@ -110,5 +114,6 @@
     "No candidate promotion absent validation gate >=0.01 nat/observation and paired 95% CI lower bound >0 against best statistical control, with no calibration/shift deterioration"
   ],
   "decision": "Engineering likelihood and recurrent state continuity hypotheses pass direct numerical checks. Synthetic one-seed training path executes and descends, but this is not scientific evidence. Do not rank or qualify any architecture.",
-  "next_action": "Recover ARC-0044 by searching repository tree/archives using exact identifier through coordinator or known path; verify dataset license; then execute preregistered multi-seed chronological joint benchmark against EWMA, fitted Student-t GARCH, MLP/RVFL and Transformer/GRU."
+  "next_action": "Execute committed pytest from a complete checkout; implement EWMA and Student-t GARCH controls plus RVFL/MLP and GRU/Transformer on an explicitly licensed chronological return dataset. Do not substitute for ARC-0044.",
+  "literature_conflict": "FinStressTS indexed claims report linear models competitive with or better than Transformers on synthetic finance mechanisms; Moudiki's PMLR abstract reports a nonrecurrent RVFL equivalent to Student-t eGARCH on a small stock panel. Both argue against assuming recurrent/attention superiority. They are not direct contradictions, and neither dataset/code license is verified."
 }
