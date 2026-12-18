@@ -150,3 +150,8 @@ Current enabled automations were re-read: coordinator daily ~08:00 EAT, AEAN wor
 5. Run AEAN tiny-model tests only from a complete pinned checkout/runner; then continue the lawful-data and reviewer gates.
 
 Release decision remains **NO-GO**. No architecture is qualified.
+
+
+### AEAN CI targeted retry
+
+After the original job's zero-step failure and missing logs, I performed one targeted rerun of failed job `148442592928` from run `48343061344`. GitHub accepted the rerun request, but the run returned to `startup_failure` within approximately two seconds; the jobs endpoint remained empty and no test steps/logs appeared. This is stronger evidence of a pre-job/runner bootstrap problem, but the exact cause is still unknown. One retry was sufficient; no repeated retries or gate weakening were performed. See `2026-12-18-aean-ci-retry-addendum.md`.
