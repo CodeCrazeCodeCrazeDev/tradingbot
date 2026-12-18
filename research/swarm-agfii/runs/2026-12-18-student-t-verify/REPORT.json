@@ -1,0 +1,114 @@
+{
+  "schema": "agfii-student-t-verification-v1",
+  "unit": "NAD-AGFII-STUDENT-T-VERIFY-20261218-01",
+  "date": "2026-12-18",
+  "repository": "CodeCrazeCodeCrazeDev/tradingbot",
+  "base_commit": "2f37653c57e6bed593d7366a499736e023b72bd7",
+  "branch": "research/swarm-agfii/student-t-verify-20261218-01",
+  "pinned_reference": {
+    "commit": "6554ce180f00293bdc7fab8202a7bb8c3be74893",
+    "path": "research/nad_delivery/agfii_backbone.py",
+    "blob": "0ec25a5238788d96f2cee735dd494d92de0541fd"
+  },
+  "prior_source": {
+    "path": "research/swarm-agfii/runs/2026-12-17-student-t-interface/student_t_adapter.py",
+    "blob": "60cc671fb0f7309b5c8585713b31098baa0daa24"
+  },
+  "execution": {
+    "environment": "Python 3.11-compatible runtime; PyTorch 2.10.0+cpu; one thread",
+    "student_t": {
+      "batches": 7,
+      "dimension": 3,
+      "df": 5.5,
+      "reference": "independent per-example triangular solve and scalar log-density",
+      "max_abs_error": 8.881784197001252e-16,
+      "finite_gradients": true,
+      "covariance_max_abs_error": 0,
+      "df_le_2_rejected": true
+    },
+    "gru_chunk_equivalence": {
+      "family": "GRU",
+      "batch": 2,
+      "sequence_length": 24,
+      "chunk_lengths": [
+        5,
+        6,
+        6,
+        7
+      ],
+      "mean_max_abs_error": 0,
+      "scale_max_abs_error": 0,
+      "eval_mode": true
+    },
+    "training_smoke": {
+      "seed": 12018,
+      "epochs": 2,
+      "chunks_per_epoch": 4,
+      "chunk_length": 8,
+      "parameters": 33915,
+      "loss_per_epoch": [
+        6.719716191291809,
+        5.179619073867798
+      ],
+      "elapsed_seconds": 0.0622086160000066,
+      "stage_seconds": [
+        0.009333175,
+        0.003835045,
+        0.003243189,
+        0.010023605,
+        0.003981238,
+        0.004933137,
+        0.00546558,
+        0.009924711
+      ],
+      "peak_rss_kib": 374272,
+      "threads": 1,
+      "finite_parameters": true,
+      "data": "generated synthetic AR(1)-like targets; not financial data"
+    },
+    "limits": "Measured in current Python process. Training is only a plumbing smoke; no learned checkpoint was persisted and no performance claim is made."
+  },
+  "preregistered_tests": "Four pytest regression tests committed: Student-t formula/gradient, covariance semantics/df boundary, stateful GRU full-vs-chunk equivalence, empty-observation rejection. They are executable artifacts; pytest was not run as a suite in this cycle. Equivalent assertions were executed directly in the Python session.",
+  "blockers": {
+    "arc0044": "NOT_RECOVERED after targeted path fetch and repository code search; exact path unknown",
+    "fnl001": "NOT_RECOVERED",
+    "real_data": "No verified lawful chronological dataset/license",
+    "qualification": "No untouched confirmation or independent reviewer"
+  },
+  "literature": [
+    {
+      "title": "Zero-Shot Probabilistic Stock Returns Forecasting with Pretrained RVFL Networks",
+      "authors": [
+        "T. Moudiki"
+      ],
+      "date": "2026",
+      "url": "https://proceedings.mlr.press/v329/moudiki26a.html",
+      "review": "PMLR 329 proceedings; abstract inspected",
+      "claim": "Reports formal equivalence comparisons of QRVFL with Student-t eGARCH on 15 equity series and horizons 5/10/21 days; claimed calibration equivalence and faster inference.",
+      "limitation": "Only abstract/landing page inspected; not independently replicated; small 15-series panel and 500-day histories; code/data license not verified.",
+      "hypothesis": "Include a lightweight nonrecurrent random-feature challenger as a compute-efficient control; do not infer it beats recurrent models."
+    },
+    {
+      "title": "Scalable Likelihood Inference for Student-t Copula Count Time Series",
+      "authors": [
+        "Quynh Nhu Nguyen",
+        "Victor De Oliveira"
+      ],
+      "date": "2026-04-17",
+      "doi": "10.3390/stats9020043",
+      "url": "https://www.mdpi.com/2571-905X/9/2/43",
+      "review": "Journal article landing page/full abstract and indexed article text inspected; peer-reviewed status indicated by journal publication.",
+      "claim": "Uses scale-mixture representation and conditional ARMA structure for scalable Student-t copula likelihood; emphasizes extremal dependence and computational costs.",
+      "limitation": "Count-valued series, not continuous financial returns; cannot transfer claimed gains to AGFII. Code/data license not verified.",
+      "hypothesis": "For joint returns, compare a direct multivariate Student-t head against t-copula/dependence-aware baselines; watch likelihood cost and tail-dependence calibration."
+    }
+  ],
+  "failure_criteria": [
+    "Student-t implementation fails independent formula tolerance 1e-8 or finite gradient test",
+    "Chunk outputs differ from full-sequence eval outputs beyond atol 1e-6/rtol 1e-5",
+    "Any nonfinite training parameter or RSS exceeds 1 GiB",
+    "No candidate promotion absent validation gate >=0.01 nat/observation and paired 95% CI lower bound >0 against best statistical control, with no calibration/shift deterioration"
+  ],
+  "decision": "Engineering likelihood and recurrent state continuity hypotheses pass direct numerical checks. Synthetic one-seed training path executes and descends, but this is not scientific evidence. Do not rank or qualify any architecture.",
+  "next_action": "Recover ARC-0044 by searching repository tree/archives using exact identifier through coordinator or known path; verify dataset license; then execute preregistered multi-seed chronological joint benchmark against EWMA, fitted Student-t GARCH, MLP/RVFL and Transformer/GRU."
+}
