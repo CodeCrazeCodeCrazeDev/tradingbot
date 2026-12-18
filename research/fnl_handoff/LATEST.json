@@ -1,10 +1,10 @@
 {
   "schema": "fnl-handoff-v1",
   "project": "AGFII",
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
   "status": "NO_QUALIFIED_ARCHITECTURE",
-  "checkpoint": "NAD-AGFII-STUDENT-T-20261217-01: committed a research-only multivariate Student-t log-density adapter and stateful GRU chunk adapter. Added rejection of chunks with no observed inputs. Independent JS scalar formula checks passed (finite values, symmetry, tail monotonicity, df=5 covariance multiplier 5/3). Python/PyTorch runtime unavailable, so module, gradients, chunk equivalence and training were not executed. No architecture ranking.",
+  "checkpoint": "NAD-AGFII-STUDENT-T-VERIFY-20261218-01: verified multivariate Student-t log density against independent per-example Cholesky formula (max abs error 8.9e-16), finite gradients, df/covariance semantics, and exact eval-mode GRU full-vs-chunk equivalence (zero max error). Executed one-seed synthetic 2-epoch chunked training smoke: loss 6.72 to 5.18, 33,915 parameters, 0.062s, peak RSS 374,272 KiB, one thread. No financial data or architecture ranking.",
   "artifacts": {
     "source": "research/swarm-agfii/runs/2026-12-17-student-t-interface/student_t_adapter.py",
     "source_blob": "60cc671fb0f7309b5c8585713b31098baa0daa24",
@@ -12,16 +12,21 @@
     "report_blob": "dd296d96d85eb999360c91b8ec87ac3c04da19bf",
     "prior_reference_audit": "research/swarm-agfii/runs/2026-12-16-reference-audit/REPORT.json",
     "prior_benchmark_contract": "research/swarm-agfii/runs/2026-12-16-reference-audit/CONTRACT.md",
-    "prior_chunk_training": "research/swarm-agfii/runs/2026-12-16-chunk-gru/REPORT.json"
+    "prior_chunk_training": "research/swarm-agfii/runs/2026-12-16-chunk-gru/REPORT.json",
+    "student_t_verification": "research/swarm-agfii/runs/2026-12-18-student-t-verify/REPORT.json",
+    "student_t_verification_blob": "1a353edab2b9f51f35d13deb87e4d1e2341e175e",
+    "student_t_tests": "research/swarm-agfii/runs/2026-12-18-student-t-verify/test_student_t_adapter.py",
+    "worker_branch": "research/swarm-agfii/student-t-verify-20261218-01",
+    "worker_commit": "e79cdfaf3c9f0e2cf03ba5df28578b9b46a0429a"
   },
-  "literature": "FinStressTS arXiv:2606.03184 (Sun et al., 2026; abstract/index inspection only; KDD 2026 Oral reported; code/data license unverified) and Dynamic Regime-Aware Conformal Calibration arXiv:2608.17079 (Oancea, 2026; abstract/search inspection only; license unverified).",
-  "taste": "Preserve A/C as candidates, no winner. Student-t scale factor is not covariance; finite covariance requires df>2 and equals df/(df-2)*L L^T. Stateful GRU chunk adapter must pass full-sequence/chunk equivalence and gradient tests before training. Statistical controls remain mandatory. No unlicensed data/code.",
-  "next_action": "Run PyTorch unit tests for batched multivariate Student-t against a trusted reference, gradients, df/covariance edge cases, and full-sequence versus chunked GRU equivalence. Then profile one-seed training. Recover ARC-0044 and lawful dataset provenance before real-data experiments.",
-  "blockers": "Python execution service unavailable this run; ARC-0044 and FNL-001 charter unrecovered; no verified licensed chronological market dataset; no independent reviewer or untouched confirmation.",
+  "literature": "Full HTML inspection: Nguyen & De Oliveira (2026), Scalable Likelihood Inference for Student-t Copula Count Time Series, Stats 9(2), 43, DOI 10.3390/stats9020043; full text inspected. Relevant scale-mixture, df/covariance, t-tail dependence; count-data setting limits transfer. License/code/data not verified. Abstract inspection: Moudiki (2026), Zero-Shot Probabilistic Stock Returns Forecasting with Pretrained RVFL Networks, PMLR 329; reports QRVFL/eGARCH equivalence on 15 series; abstract only, license unverified. Both support strong nonrecurrent/statistical controls, not architecture promotion.",
+  "taste": "A/C remain candidates; no winner. Student-t scale is not covariance; covariance df/(df-2)*LL^T only for df>2. Stateful GRU chunk/full equivalence passed direct test. Nonrecurrent RVFL is a required challenger. Preserve EWMA/GARCH and all prior rejections.",
+  "next_action": "Run committed pytest suite from complete checkout; recover ARC-0044 and FNL-001 charter by exact source/path from coordinator; verify lawful chronological dataset/license. Then preregister and execute matched Student-t GARCH, EWMA, RVFL/MLP, GRU and Transformer multi-horizon joint benchmark.",
+  "blockers": "ARC-0044 and FNL-001 charter not recovered; no verified licensed chronological market dataset; pytest suite not run as suite (equivalent core assertions run directly); no untouched confirmation or independent reviewer. Python runtime did become available for direct CPU tests and one synthetic smoke.",
   "preserved": "ID-012 rejection unchanged; CSNRI V1.2 remains 8/10 with closure unverified; prior B01 and T-GRU rejections unchanged. No AEAN edits, production modifications, merges, deployments, execution authority or live trades.",
   "latest_worker_unit": {
-    "id": "NAD-AGFII-STUDENT-T-20261217-01",
-    "result": "Source implemented and committed; scalar mathematical smoke executed in JS; PyTorch integration/training not executed.",
-    "qualification": "NOT_EXECUTED_IN_PYTORCH; NOT_TRAINED; NOT_INDEPENDENTLY_QUALIFIED"
+    "id": "NAD-AGFII-STUDENT-T-VERIFY-20261218-01",
+    "result": "Direct PyTorch formula/gradient/chunk-equivalence tests and synthetic training smoke executed; tests and report committed on isolated worker branch.",
+    "qualification": "ENGINEERING_CHECKS_PASS; SYNTHETIC_ONLY; NOT_SCIENTIFICALLY_TRAINED; NOT_INDEPENDENTLY_QUALIFIED"
   }
 }
