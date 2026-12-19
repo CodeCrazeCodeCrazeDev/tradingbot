@@ -35,5 +35,6 @@
     "id": "NAD-AGFII-STUDENT-T-VERIFY-20261218-01",
     "result": "Direct PyTorch formula/gradient/chunk-equivalence tests and synthetic training smoke executed; tests and report committed on isolated worker branch.",
     "qualification": "ENGINEERING_CHECKS_PASS; SYNTHETIC_ONLY; NOT_SCIENTIFICALLY_TRAINED; NOT_INDEPENDENTLY_QUALIFIED"
-  }
+  },
+  "literature_cycle_20261219": "Abstract-only inspection: Sun et al., FinStressTS: A Parametric Synthetic Benchmark for Time-Series Forecasting in Finance, arXiv:2606.03184 v1 (2026-06-02), DOI 10.48550/arXiv.2606.03184; search metadata reports KDD 2026 oral, peer-review status not independently verified. Full HTML inaccessible. Claims 30 synthetic DGP environments and findings that linear/statistical controls often match or beat Transformers under volatility/tail/jump mechanisms. Code/data licenses unverified; no reuse. See research/swarm-agfii/runs/2026-12-19-synthetic-volshift/LITERATURE.md."
 }
