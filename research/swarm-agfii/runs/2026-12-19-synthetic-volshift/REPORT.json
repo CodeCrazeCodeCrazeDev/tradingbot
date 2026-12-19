@@ -1,0 +1,23 @@
+{
+  "schema":"agfii-synthetic-volshift-screen-v1",
+  "unit":"NAD-AGFII-SYNTH-VOLSHIFT-20261219-01",
+  "repository":"CodeCrazeCodeCrazeDev/tradingbot",
+  "base_commit":"ba04c279e145ffa22b3f1661c2bda7a3550a8413",
+  "branch":"research/swarm-agfii/synthetic-volshift-20261219-01",
+  "scope":"Synthetic-only statistical pipeline screen; no financial data, neural training, production changes, or architecture qualification.",
+  "preregistered_hypothesis":"A fitted GARCH(1,1) variance forecast with Student-t(7) innovations will outperform fixed-lambda EWMA under a generated volatility-mechanism shift on held-out predictive NLL.",
+  "failure_criteria":["GARCH optimization fails or violates alpha+beta<0.999","GARCH does not improve held-out Student-t NLL over EWMA","paired circular block-bootstrap 95% CI for GARCH-minus-EWMA NLL includes zero"],
+  "execution":{
+    "seed":20261219,"n":1800,"split":{"train":[0,1200],"validation":[1200,1500],"heldout_shift":[1500,1800]},
+    "innovation":"standardized Student-t(7)","mechanism":"GARCH-like recursion; parameters change after train cutoff; no future observations used in forecasts",
+    "garch_fit_train_only":{"omega":0.02953582686931774,"alpha":0.06365438550750446,"beta":0.9110053861018399,"optimizer_success":true},
+    "validation":{"EWMA":{"gaussian_nll":1.2917028435125497,"student_t7_nll":1.280929569363509,"mean_variance":0.7767473983249479},"GARCH":{"gaussian_nll":1.280041890061832,"student_t7_nll":1.2699546461912181,"mean_variance":0.8834892528878655}},
+    "heldout_shift":{"EWMA":{"gaussian_nll":1.575060280070669,"student_t7_nll":1.4429805529236557,"mean_variance":1.3736610266230487},"GARCH":{"gaussian_nll":1.5459150700128153,"student_t7_nll":1.4252535680791258,"mean_variance":1.3148453829792828}},
+    "paired_student_t_nll_difference_garch_minus_ewma":-0.017726984844529732,
+    "circular_block_bootstrap_95ci_block10":[-0.032142938018405474,-0.004312354145968109],
+    "runtime":"Python 3.11-compatible; NumPy/SciPy; one-thread environment variables set; exact wall-clock/RSS not captured in this run"
+  },
+  "decision":"HYPOTHESIS_SURVIVES_SYNTHETIC_SCREEN_ONLY. GARCH beats EWMA in this generated process; result is not evidence about market returns, model architecture superiority, profitability, or real-world calibration.",
+  "limitations":["Single synthetic seed and single generated mechanism","Fixed df=7, not estimated","EWMA lambda fixed at 0.94","GARCH fitted only on first 1200 observations; held-out scoring is sequential one-step with realized prior returns","No neural challenger; no multi-asset dependence or abstention test","No independent review"],
+  "next_action":"Recover exact ARC-0044 and FNL-001 charter, verify an authorized chronological dataset/license, then add Student-t GARCH/EWMA controls to the frozen common benchmark before any A/C neural comparison."
+}
