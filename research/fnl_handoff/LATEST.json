@@ -23,7 +23,11 @@
       "source": "research/swarm-agfii/runs/2026-12-19-synthetic-volshift/run.py",
       "source_commit": "4e87467b3b2a56f1f0e1107726cd0ad0f0254484",
       "report": "research/swarm-agfii/runs/2026-12-19-synthetic-volshift/REPORT.json",
-      "report_commit": "24d080bb61da95f250ac1deffe30386707ccad05"
+      "report_commit": "24d080bb61da95f250ac1deffe30386707ccad05",
+      "source_blob": "3e2d79a1b40cb336e9d97dabfe904e9c05a160da",
+      "report_blob": "b57b170de94f044dfadf8057a3cd8e77bf4d74f7",
+      "literature": "research/swarm-agfii/runs/2026-12-19-synthetic-volshift/LITERATURE.md",
+      "literature_blob": "94708050e45a0dd35928a6204cb590091cedd000"
     }
   },
   "literature": "Full HTML inspection: Nguyen & De Oliveira (2026), Scalable Likelihood Inference for Student-t Copula Count Time Series, Stats 9(2), 43, DOI 10.3390/stats9020043; full text inspected. Relevant scale-mixture, df/covariance, t-tail dependence; count-data setting limits transfer. License/code/data not verified. Abstract inspection: Moudiki (2026), Zero-Shot Probabilistic Stock Returns Forecasting with Pretrained RVFL Networks, PMLR 329; reports QRVFL/eGARCH equivalence on 15 series; abstract only, license unverified. Both support strong nonrecurrent/statistical controls, not architecture promotion.",
