@@ -15,8 +15,8 @@ TRAIN=1200
 VALID=1500
 NU=7.0
 def simulate():
-    rng=np.random.default_rng(SEED)
-    z=rng.standard_t(NU,size=N)/np.sqrt(NU/(NU-2))
+    np.random.seed(SEED)
+    z=np.random.standard_t(NU,size=N)/np.sqrt(NU/(NU-2))
     v=np.empty(N); r=np.empty(N); v[0]=1.
     for i in range(N):
         if i:
