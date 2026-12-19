@@ -1,10 +1,10 @@
 {
   "schema": "fnl-handoff-v1",
   "project": "AGFII",
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
   "status": "NO_QUALIFIED_ARCHITECTURE",
-  "checkpoint": "NAD-AGFII-STUDENT-T-VERIFY-20261218-01: verified multivariate Student-t log density against independent per-example Cholesky formula (max abs error 8.9e-16), finite gradients, df/covariance semantics, and exact eval-mode GRU full-vs-chunk equivalence (zero max error). Executed one-seed synthetic 2-epoch chunked training smoke: loss 6.72 to 5.18, 33,915 parameters, 0.062s, peak RSS 374,272 KiB, one thread. No financial data or architecture ranking.",
+  "checkpoint": "NAD-AGFII-SYNTH-VOLSHIFT-20261219-01: preregistered synthetic volatility-mechanism shift comparison executed. Train-only fitted GARCH(1,1) beat fixed EWMA lambda=.94 under Student-t(7) NLL on synthetic held-out shift: delta -0.01773; circular block-bootstrap 95% CI [-0.03214,-0.00431]. This is a synthetic pipeline screen only; no real-market or neural comparison.",
   "artifacts": {
     "source": "research/swarm-agfii/runs/2026-12-17-student-t-interface/student_t_adapter.py",
     "source_blob": "60cc671fb0f7309b5c8585713b31098baa0daa24",
@@ -17,12 +17,19 @@
     "student_t_verification_blob": "1a353edab2b9f51f35d13deb87e4d1e2341e175e",
     "student_t_tests": "research/swarm-agfii/runs/2026-12-18-student-t-verify/test_student_t_adapter.py",
     "worker_branch": "research/swarm-agfii/student-t-verify-20261218-01",
-    "worker_commit": "e79cdfaf3c9f0e2cf03ba5df28578b9b46a0429a"
+    "worker_commit": "e79cdfaf3c9f0e2cf03ba5df28578b9b46a0429a",
+    "synthetic_volshift": {
+      "branch": "research/swarm-agfii/synthetic-volshift-20261219-01",
+      "source": "research/swarm-agfii/runs/2026-12-19-synthetic-volshift/run.py",
+      "source_commit": "4e87467b3b2a56f1f0e1107726cd0ad0f0254484",
+      "report": "research/swarm-agfii/runs/2026-12-19-synthetic-volshift/REPORT.json",
+      "report_commit": "24d080bb61da95f250ac1deffe30386707ccad05"
+    }
   },
   "literature": "Full HTML inspection: Nguyen & De Oliveira (2026), Scalable Likelihood Inference for Student-t Copula Count Time Series, Stats 9(2), 43, DOI 10.3390/stats9020043; full text inspected. Relevant scale-mixture, df/covariance, t-tail dependence; count-data setting limits transfer. License/code/data not verified. Abstract inspection: Moudiki (2026), Zero-Shot Probabilistic Stock Returns Forecasting with Pretrained RVFL Networks, PMLR 329; reports QRVFL/eGARCH equivalence on 15 series; abstract only, license unverified. Both support strong nonrecurrent/statistical controls, not architecture promotion.",
   "taste": "A/C remain candidates; no winner. Student-t scale is not covariance; covariance df/(df-2)*LL^T only for df>2. Stateful GRU chunk/full equivalence passed direct test. Nonrecurrent RVFL is a required challenger. Preserve EWMA/GARCH and all prior rejections.",
-  "next_action": "Run committed pytest suite from complete checkout; recover ARC-0044 and FNL-001 charter by exact source/path from coordinator; verify lawful chronological dataset/license. Then preregister and execute matched Student-t GARCH, EWMA, RVFL/MLP, GRU and Transformer multi-horizon joint benchmark.",
-  "blockers": "ARC-0044 and FNL-001 charter not recovered; no verified licensed chronological market dataset; pytest suite not run as suite (equivalent core assertions run directly); no untouched confirmation or independent reviewer. Python runtime did become available for direct CPU tests and one synthetic smoke.",
+  "next_action": "Recover exact ARC-0044 and FNL-001 charter; verify lawful chronological market dataset; execute frozen Student-t GARCH/EWMA/RVFL/MLP/GRU/Transformer common benchmark. Do not use synthetic result to rank architectures.",
+  "blockers": "ARC-0044 exact contract still unrecovered; FNL-001 charter not verified; no licensed chronological market dataset; no neural challenger or multi-asset benchmark in this cycle; independent reviewer/untouched confirmation absent.",
   "preserved": "ID-012 rejection unchanged; CSNRI V1.2 remains 8/10 with closure unverified; prior B01 and T-GRU rejections unchanged. No AEAN edits, production modifications, merges, deployments, execution authority or live trades.",
   "latest_worker_unit": {
     "id": "NAD-AGFII-STUDENT-T-VERIFY-20261218-01",
