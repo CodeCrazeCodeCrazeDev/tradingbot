@@ -21,14 +21,14 @@ Owner: repository administrator / GitHub Actions administrator.
 Remediation: obtain job startup annotations/logs and request/correlation IDs; inspect Actions settings, runner eligibility and billing without increasing spending. Do not change workflow source until a cause is evidenced.
 Verification: no fix; no tests run.
 
-### AGFII-CTRL-003 — supervisor dispatch is not protected by a durable pre-dispatch claim (High; confidence high for source sequence)
+### AGFII-CTRL-002 — existing duplicate-dispatch finding reaffirmed (High; confidence high for source sequence)
 Affected: AppDeploy AGFII Research Control, source snapshot `1797455275182`, `backend/index.ts` lines 152–243 and 501–534.
 Evidence: `researchQueueTick` selects queued/awaiting_runner records and calls `dispatchTask` without first atomically claiming the task. `dispatchTask` performs GitHub workflow discovery and one or more external workflow_dispatch calls, then invokes `updateTaskWithEvent` to conditionally update the task status. The conditional update is after the external side effect. No idempotency key or dispatch lease is present in the inspected sequence.
 Failure scenario/impact: overlapping cron invocations can both read the same queued task and both dispatch it before either conditional state update wins. This can create duplicate workflow runs and duplicate compute/evidence records. The five-minute cron is enabled; concurrent execution was not dynamically reproduced.
 Remediation: atomic queued→dispatching claim with lease owner, expiry, monotonically increasing attempt and unique idempotency key before GitHub API call; persist request intent/result; reconcile crash-after-dispatch by deterministic task/run correlation. Add concurrent invocation and crash-window regression tests. Do not deploy this change without a separate review and approval.
 Verification: static source inspection only; no tests executed.
 
-### AGFII-CTRL-004 — missing dispatch credential can be reported as successful cron execution (Medium; confidence high for code path)
+### AGFII-CTRL-003 — missing dispatch credential can be reported as successful cron execution (Medium; confidence high for code path)
 Affected: AppDeploy AGFII Research Control, source snapshot `1797455275182`, `backend/index.ts` lines 501–507.
 Evidence: the cron handler returns HTTP 200 immediately when `GITHUB_RUNNER_DISPATCH_TOKEN` is absent. The platform cron status therefore can be `success` even though no task is examined or dispatched. Current secret presence was not read in this invocation and is not asserted.
 Failure scenario/impact: operational dashboards can misrepresent a blocked supervisor as healthy; queued work may remain indefinitely without a visible failure event.
