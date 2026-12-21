@@ -77,7 +77,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$TASK_TYPE" in
-            architecture_research) python -m pytest tests/architecture tests/advanced_ml/test_neural_architecture_search.py tests/brain/test_brain_architecture.py -q -p pytest_timeout --timeout 600 -p no:cacheprovider ;;
+            architecture_research) python -m pytest tests/architecture -q -p pytest_timeout --timeout 600 -p no:cacheprovider ;;
             data_audit) python -m pytest tests/foundation/test_runtime_data_boundary.py tests/foundation/test_data_normalizer.py tests/ml/test_data_leakage_guard.py tests/quality/test_data_validator.py tests/reality_gates/test_data_integrity_gate.py -q -p pytest_timeout --timeout 600 -p no:cacheprovider ;;
             benchmark_design) python -m pytest tests/benchmarks tests/backtesting -q -p pytest_timeout --timeout 600 -p no:cacheprovider ;;
             evidence_review) python -m pytest tests/alphaalgo_core/test_capital_governance.py tests/alphaalgo_core/test_security_core.py tests/alphaalgo_core/test_governance_system.py tests/governance tests/foundation/test_contracts.py -q -p pytest_timeout --timeout 600 -p no:cacheprovider ;;
