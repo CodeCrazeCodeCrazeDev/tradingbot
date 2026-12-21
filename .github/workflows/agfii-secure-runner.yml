@@ -1,45 +1,41 @@
 name: AGFII Secure Repository Runner
 run-name: AlphaAlgo task ${{ inputs.task_id }}
-
 on:
   workflow_dispatch:
     inputs:
       task_id:
-        description: Opaque task identifier from AGFII Research Control
+        description: Opaque task identifier
         required: true
         type: string
       task_type:
         description: Allowlisted validation class
         required: true
         type: choice
-        options:
-          - architecture_research
-          - data_audit
-          - benchmark_design
-          - evidence_review
+        options: [architecture_research, data_audit, benchmark_design, evidence_review]
       target_sha:
-        description: Immutable 40-character commit SHA on master
+        description: Full commit SHA that must be an ancestor of master
         required: true
         type: string
-
 permissions:
   contents: read
-
 concurrency:
-  group: alphaalgo-secure-runner-${{ inputs.task_id }}
+  group: alphaalgo-secure-runner-${{ github.run_id }}
   cancel-in-progress: false
-
 jobs:
   validate-input:
     runs-on: ubuntu-latest
-    timeout-minutes: 1
+    timeout-minutes: 3
     outputs:
       target_sha: ${{ steps.validate.outputs.target_sha }}
       task_id: ${{ steps.validate.outputs.task_id }}
       task_type: ${{ steps.validate.outputs.task_type }}
     steps:
-      - name: Validate dispatch payload
-        id: validate
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: master
+          fetch-depth: 0
+          persist-credentials: false
+      - id: validate
         shell: bash
         env:
           TASK_ID: ${{ inputs.task_id }}
@@ -47,46 +43,46 @@ jobs:
           TARGET_SHA: ${{ inputs.target_sha }}
         run: |
           set -euo pipefail
-          [[ "$TASK_ID" =~ ^[A-Za-z0-9_-]{1,128}$ ]] || { echo "Invalid task id"; exit 2; }
-          [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "target_sha must be a full lowercase commit SHA"; exit 2; }
-          case "$TASK_TYPE" in
-            architecture_research|data_audit|benchmark_design|evidence_review) ;;
-            *) echo "Unsupported task type"; exit 2 ;;
-          esac
+          [[ "$TASK_ID" =~ ^[A-Za-z0-9_-]{1,128}$ ]]
+          [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]
+          case "$TASK_TYPE" in architecture_research|data_audit|benchmark_design|evidence_review) ;; *) exit 2 ;; esac
+          git cat-file -e "${TARGET_SHA}^{commit}"
+          git merge-base --is-ancestor "$TARGET_SHA" FETCH_HEAD
           echo "task_id=$TASK_ID" >> "$GITHUB_OUTPUT"
           echo "task_type=$TASK_TYPE" >> "$GITHUB_OUTPUT"
           echo "target_sha=$TARGET_SHA" >> "$GITHUB_OUTPUT"
-
   execute:
     needs: validate-input
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     permissions:
       contents: read
     steps:
-      - name: Checkout immutable source
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ needs.validate-input.outputs.target_sha }}
           fetch-depth: 1
           persist-credentials: false
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          python-version: "3.11"
-
-      - name: Compile production Python modules
+          python-version: "3.11.15"
+      - run: python -m pip install --disable-pip-version-check --no-cache-dir pytest==9.1.0 pytest-timeout==2.4.0
+      - name: Compile production modules
         run: python -m compileall -q trading_bot
-
-      - name: Install minimal isolated test dependencies
-        run: python -m pip install --disable-pip-version-check --no-cache-dir pytest pytest-timeout
-
-      - name: Run architecture boundary tests only
+      - name: Run task-specific allowlisted tests
+        shell: bash
         env:
+          TASK_TYPE: ${{ needs.validate-input.outputs.task_type }}
           PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
-        run: python -m pytest tests/architecture -q -p pytest_timeout --timeout 600 -p no:cacheprovider
-
+        run: |
+          set -euo pipefail
+          case "$TASK_TYPE" in
+            architecture_research) python -m pytest tests/architecture tests/advanced_ml/test_neural_architecture_search.py tests/brain/test_brain_architecture.py -q -p pytest_timeout --timeout 600 -p no:cacheprovider ;;
+            data_audit) python -m pytest tests/foundation/test_runtime_data_boundary.py tests/foundation/test_data_normalizer.py tests/ml/test_data_leakage_guard.py tests/quality/test_data_validator.py tests/reality_gates/test_data_integrity_gate.py -q -p pytest_timeout --timeout 600 -p no:cacheprovider ;;
+            benchmark_design) python -m pytest tests/benchmarks tests/backtesting -q -p pytest_timeout --timeout 600 -p no:cacheprovider ;;
+            evidence_review) python -m pytest tests/alphaalgo_core/test_capital_governance.py tests/alphaalgo_core/test_security_core.py tests/alphaalgo_core/test_governance_system.py tests/governance tests/foundation/test_contracts.py -q -p pytest_timeout --timeout 600 -p no:cacheprovider ;;
+            *) exit 2 ;;
+          esac
       - name: Capture immutable run manifest
         if: always()
         shell: bash
@@ -96,14 +92,10 @@ jobs:
           TARGET_SHA: ${{ needs.validate-input.outputs.target_sha }}
         run: |
           mkdir -p runner-evidence
-          printf 'task_id=%s\ntask_type=%s\nrepository=%s\ncommit=%s\nrun_id=%s\nrun_attempt=%s\n' \
-            "$TASK_ID" "$TASK_TYPE" "$GITHUB_REPOSITORY" "$TARGET_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" \
-            > runner-evidence/manifest.txt
+          printf 'task_id=%s\ntask_type=%s\nrepository=%s\ncommit=%s\nrun_id=%s\nrun_attempt=%s\n' "$TASK_ID" "$TASK_TYPE" "$GITHUB_REPOSITORY" "$TARGET_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > runner-evidence/manifest.txt
           git status --short > runner-evidence/worktree-status.txt
-
-      - name: Upload evidence bundle
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
         if: always()
-        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
         with:
           name: alphaalgo-runner-evidence-${{ github.run_id }}
           path: runner-evidence/
