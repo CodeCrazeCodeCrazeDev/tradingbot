@@ -1,10 +1,10 @@
 {
   "schema": "fnl-handoff-v1",
   "project": "AGFII",
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
   "status": "NO_QUALIFIED_ARCHITECTURE",
-  "checkpoint": "Cycle 2026-12-20: recovered existing handoff, frozen NAD contract and GRU chunk evidence. ARC-0044 and FNL-001 exact sources remain unrecovered after targeted GitHub code search and pinned handoff/default-branch fetch attempts. No new training or neural benchmark claimed in this invocation.",
+  "checkpoint": "Cycle 2026-12-21: re-fetched handoff, NAD contract, chunk-GRU report and Student-t adapter. Confirmed prior evidence is synthetic-only; attempted recovery of listed synthetic-volshift report returned 404 on handoff branch. ARC-0044/FNL-001 remain unlocated by GitHub code search. Inspected full NeurIPS 2025 CPTC paper and added a falsifiable, read-only regime-conditioned calibration hypothesis; no code or benchmark executed.",
   "verified_existing_artifacts": {
     "handoff_blob": "d2fef8b1850c38bbdb8ac5d77b845dc27ce6de8a",
     "nad_contract": "research/swarm-agfii/runs/2026-12-16-reference-audit/CONTRACT.md",
@@ -27,7 +27,11 @@
     "existing_gru_evidence": "Three synthetic seeds, 2 epochs, chronological chunks length 32, hidden carried and detached at optimizer boundaries, atomic per-seed/epoch checkpoints; 2,238 parameters; validation NLL mean 1.37925438, SD 0.08325774; peak RSS 369184 KiB. This is exploratory synthetic training, not scientific qualification.",
     "paper": {
       "title": "Model-Agnostic Online Certificate-Driven Calibration for Time Series Forecasting Under Distribution Shift",
-      "authors": ["Chenfeng Huang", "Zixuan Ma", "George Michailidis"],
+      "authors": [
+        "Chenfeng Huang",
+        "Zixuan Ma",
+        "George Michailidis"
+      ],
       "date": "2026-09-25",
       "url": "https://arxiv.org/abs/2609.31960",
       "version": "arXiv v1 not independently confirmed in fetched page",
@@ -53,5 +57,50 @@
   "frozen_gates": "NAD contract: 3+ seeds; common joint multivariate multi-horizon Student-t likelihood; fitted EWMA/GARCH, static covariance, ridge/adaptive linear and MLP controls; chronological train/validation/untouched confirmation; validation improvement >=0.01 nat/observation over strongest fitted statistical control with paired seed-level 95% CI lower bound >0; no material tail-calibration/CRPS/shift risk-coverage deterioration; beat parameter-matched MLP or disclose Pareto advantage; one CPU thread, target RSS <1 GiB; independent review required. ARC-0044 remains separately binding and unrecovered.",
   "preserved": "ID-012 fixed-share rejection unchanged; CSNRI V1.2 8/10 with closure unverified; previous B01/T-GRU decisions unchanged. No AEAN edits, production modifications, merges, deployments, execution authority or live trades.",
   "next_action": "Coordinator must supply ARC-0044 and FNL-001 immutable source references. Then verify a lawful chronological dataset and run the frozen joint Student-t benchmark with GARCH/EWMA/RVFL/MLP/GRU/Transformer, multi-seed chronological splits and shift-specific calibration/abstention tests.",
-  "qualification": "NO_QUALIFIED_ARCHITECTURE"
+  "qualification": "NO_QUALIFIED_ARCHITECTURE",
+  "cycle_20261221": {
+    "repository": "CodeCrazeCodeCrazeDev/tradingbot",
+    "branch": "research/swarm-agfii/handoff-v1",
+    "source_reference_commit": "6554ce180f00293bdc7fab8202a7bb8c3be74893",
+    "recovered_files": {
+      "nad_contract": {
+        "path": "research/swarm-agfii/runs/2026-12-16-reference-audit/CONTRACT.md",
+        "blob": "8a5b29da7a6b2ff876ddfcf204aa9bae9ad86458"
+      },
+      "gru_report": {
+        "path": "research/swarm-agfii/runs/2026-12-16-chunk-gru/REPORT.json",
+        "blob": "e140e558a4d78f260ccdcba0d975dad3324fa876"
+      },
+      "student_t_adapter": {
+        "path": "research/swarm-agfii/runs/2026-12-17-student-t-interface/student_t_adapter.py",
+        "blob": "60cc671fb0f7309b5c8585713b31098baa0daa24"
+      }
+    },
+    "integrity_findings": [
+      "The handoff lists research/swarm-agfii/runs/2026-12-19-synthetic-volshift/REPORT.json with blob b57b170de94f044dfadf8057a3cd8e77bf4d74f7, but fetch_file on handoff-v1 returned 404. Treat that artifact as unverified/unavailable, not as recovered evidence.",
+      "Student-t adapter implements multivariate Student-t log density and stateful GRU chunk forward; no current-cycle runtime test was possible.",
+      "Prior GRU report confirms 3-seed synthetic chunk training, 2,238 parameters, mean shift-validation NLL 1.37925438, SD 0.08325774 and peak RSS 369184 KiB. It lacks GARCH/EWMA, joint covariance and real market data."
+    ],
+    "arc_0044": "NOT RECOVERED; exact frozen source/contract still required.",
+    "fnl_001": "NOT RECOVERED; coordinator-owned charter/reference still required.",
+    "paper_inspected": {
+      "title": "Conformal Prediction for Time-series Forecasting with Change Points",
+      "authors": [
+        "Sophia Sun",
+        "Rose Yu"
+      ],
+      "venue": "NeurIPS 2025 Main Conference",
+      "doi": "10.52202/085713-0410",
+      "full_text": "NeurIPS proceedings PDF inspected, including algorithm and assumptions.",
+      "claims": "Switching dynamical system state predictions condition state-specific online conformal calibration; reported experiments on 3 synthetic and 3 real-world datasets and asymptotic coverage claim in its online setting.",
+      "limitations": "Calibration wrapper, not backbone/density superiority; asymptotic marginal coverage is not conditional financial-tail coverage; code/data licenses unverified.",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2025/file/12271b64c483ad8f6192eb6aaa102044-Paper-Conference.pdf"
+    },
+    "literature_artifact": "research/swarm-agfii/literature/2026-12-21-cptc-hypothesis-v1.md",
+    "artifact_commit": "c4214c7c0c01e6cdbe406441ba3aa051c1bbe50c",
+    "proposed_hypothesis": "CPTC-AGFII-H01: regime-conditioned predict-then-update conformal wrapper around frozen multivariate Student-t forecaster; compare static calibration, global ACI, state-conditioned calibration and shuffled-state negative control.",
+    "execution": "No new code, training, profiling or benchmark executed; connector provides repository operations but no authorized code execution runtime in this cycle.",
+    "qualification": "NO_QUALIFIED_ARCHITECTURE",
+    "next_action": "Coordinator supplies immutable ARC-0044 and FNL-001 refs; recover/repair missing synthetic-volshift artifact path; obtain lawful chronological market data and authorized runner; then run frozen multivariate Student-t comparison with GARCH/EWMA/RVFL/MLP/GRU/Transformer and calibration ablations."
+  }
 }
