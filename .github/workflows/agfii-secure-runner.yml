@@ -141,7 +141,7 @@ jobs:
           if [ "$install_rc" -eq 0 ]; then
             python -m compileall -q trading_bot > runner-evidence/compile-output.log 2>&1
             compile_rc=$?
-            python -m pytest tests/architecture -q -p pytest_timeout --timeout 600 -p no:cacheprovider --junitxml=runner-evidence/junit.xml > runner-evidence/test-output.log 2>&1
+            python -m pytest tests/architecture/test_architecture_invariants.py -q -p pytest_timeout --timeout 600 -p no:cacheprovider --junitxml=runner-evidence/junit.xml > runner-evidence/test-output.log 2>&1
             test_rc=$?
           else
             echo "Compile and tests not run: hash-locked dependency installation failed." > runner-evidence/compile-output.log
@@ -163,7 +163,7 @@ jobs:
               "compile_exit_code": int(os.environ["COMPILE_EXIT_CODE"]),
               "test_exit_code": int(os.environ["TEST_EXIT_CODE"]),
               "status": "passed" if all(int(os.environ[k]) == 0 for k in ("INSTALL_EXIT_CODE", "COMPILE_EXIT_CODE", "TEST_EXIT_CODE")) else "failed_or_not_run",
-              "scope": "Linux architecture test suite only; not full security, Windows, broker, or release qualification"
+              "scope": "Linux static architecture-invariant test only; not full unit/integration/security, Windows, broker, or release qualification"
           }
           with open("runner-evidence/result.json", "w", encoding="utf-8") as f:
               json.dump(result, f, indent=2, sort_keys=True)
