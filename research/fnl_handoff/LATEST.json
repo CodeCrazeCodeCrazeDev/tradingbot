@@ -1,10 +1,10 @@
 {
   "schema": "fnl-handoff-v1",
   "project": "AGFII",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
   "status": "NO_QUALIFIED_ARCHITECTURE",
-  "checkpoint": "Cycle 2026-12-21: re-fetched handoff, NAD contract, chunk-GRU report and Student-t adapter. Confirmed prior evidence is synthetic-only; attempted recovery of listed synthetic-volshift report returned 404 on handoff branch. ARC-0044/FNL-001 remain unlocated by GitHub code search. Inspected full NeurIPS 2025 CPTC paper and added a falsifiable, read-only regime-conditioned calibration hypothesis; no code or benchmark executed.",
+  "checkpoint": "Cycle 2026-12-22: recovered NAD contract/reference, prior GRU and Student-t adapter; ARC-0044/FNL-001 still not found. Executed and persisted a fresh 3-seed synthetic chunked-GRU training smoke with detached hidden state and exact full-vs-chunk inference equivalence. No statistical comparison or qualification.",
   "verified_existing_artifacts": {
     "handoff_blob": "d2fef8b1850c38bbdb8ac5d77b845dc27ce6de8a",
     "nad_contract": "research/swarm-agfii/runs/2026-12-16-reference-audit/CONTRACT.md",
@@ -102,5 +102,54 @@
     "execution": "No new code, training, profiling or benchmark executed; connector provides repository operations but no authorized code execution runtime in this cycle.",
     "qualification": "NO_QUALIFIED_ARCHITECTURE",
     "next_action": "Coordinator supplies immutable ARC-0044 and FNL-001 refs; recover/repair missing synthetic-volshift artifact path; obtain lawful chronological market data and authorized runner; then run frozen multivariate Student-t comparison with GARCH/EWMA/RVFL/MLP/GRU/Transformer and calibration ablations."
+  },
+  "cycle_20261222": {
+    "repository": "CodeCrazeCodeCrazeDev/tradingbot",
+    "base_commit": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
+    "worker_branch": "research/swarm-agfii/chunk-smoke-20261222-01",
+    "worker_commit": "6663e9ed8b08d54d446bae91a52fda321b596f0a",
+    "artifacts": [
+      "research/swarm-agfii/runs/2026-12-22-chunk-smoke/experiment.py",
+      "research/swarm-agfii/runs/2026-12-22-chunk-smoke/REPORT.md"
+    ],
+    "execution": {
+      "environment": "PyTorch 2.10.0+cpu; one thread",
+      "seeds": [
+        136021,
+        136022,
+        136023
+      ],
+      "epochs": 2,
+      "chunk_length": 16,
+      "parameters": 10302,
+      "full_vs_chunk_max_abs_error": 0,
+      "peak_rss_kib": 373760,
+      "total_seconds": 0.177416574,
+      "scope": "synthetic engineering smoke only"
+    },
+    "paper": {
+      "title": "Heavy-Tailed Diffusion Models",
+      "authors": [
+        "Kushagra Pandey",
+        "Jaideep Pathak",
+        "Yilun Xu",
+        "Stephan Mandt",
+        "Michael Pritchard",
+        "Arash Vahdat",
+        "Morteza Mardani"
+      ],
+      "venue": "ICLR 2025",
+      "arxiv": "https://arxiv.org/abs/2410.14171",
+      "inspected": "Full proceedings PDF",
+      "hypothesis": "Test Student-t versus Gaussian likelihood with matched causal GRU/MLP capacity before considering heavier generative mechanisms; financial transfer unproven."
+    },
+    "blockers": {
+      "arc_0044": "Exact frozen source/contract not recovered",
+      "fnl_001": "Coordinator-owned charter not recovered",
+      "real_data": "No verified licensed chronological market dataset",
+      "full_benchmark": "No GARCH/EWMA or joint multi-horizon real-world comparison executed"
+    },
+    "decision": "Engineering smoke passed; NO_QUALIFIED_ARCHITECTURE unchanged.",
+    "next_action": "Recover immutable ARC-0044/FNL-001 references and lawful data authorization, then execute frozen joint Student-t benchmark with fitted GARCH/EWMA and neural controls."
   }
 }
