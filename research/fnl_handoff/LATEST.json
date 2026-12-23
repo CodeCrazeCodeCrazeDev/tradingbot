@@ -1,7 +1,7 @@
 {
   "schema": "fnl-handoff-v1",
   "project": "AGFII",
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
   "status": "NO_QUALIFIED_ARCHITECTURE",
   "checkpoint": "Cycle 2026-12-22: recovered NAD contract/reference, prior GRU and Student-t adapter; ARC-0044/FNL-001 still not found. Executed and persisted a fresh 3-seed synthetic chunked-GRU training smoke with detached hidden state and exact full-vs-chunk inference equivalence. No statistical comparison or qualification.",
@@ -151,5 +151,86 @@
     },
     "decision": "Engineering smoke passed; NO_QUALIFIED_ARCHITECTURE unchanged.",
     "next_action": "Recover immutable ARC-0044/FNL-001 references and lawful data authorization, then execute frozen joint Student-t benchmark with fitted GARCH/EWMA and neural controls."
+  },
+  "cycle_20261223": {
+    "repository": "CodeCrazeCodeCrazeDev/tradingbot",
+    "base_commit": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
+    "worker_branch": "research/swarm-agfii/student-t-synth-20261223-01",
+    "artifacts": [
+      {
+        "path": "research/swarm-agfii/runs/2026-12-23-student-t-synthetic/experiment.py",
+        "commit": "c06d5bfd07445f90a0462b849f94de006f1b21e4",
+        "sha256": "08b3e65986293495a077ea159acaee386811b1be176e160d9cde75889a5a434d"
+      },
+      {
+        "path": "research/swarm-agfii/runs/2026-12-23-student-t-synthetic/REPORT.md",
+        "commit": "306d842000e954e6cca181c581c095d0367d3800"
+      }
+    ],
+    "execution": {
+      "environment": "Python 3.13.5; PyTorch 2.10.0+cpu; NumPy/SciPy; one Torch thread",
+      "seeds": [
+        3101,
+        3102,
+        3103
+      ],
+      "data": "worker-generated synthetic scalar GARCH returns; train 1000, observed validation/history 300, post-shift test 600",
+      "models": "Gaussian-QMLE GARCH(1,1) variance scored as Student-t(df=6); train-selected EWMA variance scored as Student-t(df=6); 16-lag 24-hidden MLP trained with Student-t(df=6) likelihood",
+      "mean_test_nll": {
+        "garch_student_t": -1.153770273624361,
+        "ewma_student_t": -1.1390845887477166,
+        "mlp_student_t": -0.9407499005975172
+      },
+      "mlp_minus_garch_seed_mean": 0.21302036089925094,
+      "paired_seed_t95_ci": [
+        0.08411061058157457,
+        0.3419301112169273
+      ],
+      "coverage90": {
+        "garch": [
+          0.8616667,
+          0.87,
+          0.8616667
+        ],
+        "ewma": [
+          0.875,
+          0.8883333,
+          0.8983333
+        ],
+        "mlp": [
+          0.7483333,
+          0.7866667,
+          0.755
+        ]
+      },
+      "peak_rss_kib": 416424,
+      "torch_threads": 1,
+      "subprocess_exit_code": 0
+    },
+    "decision": "Reject this scalar MLP challenger on this synthetic GARCH post-shift screen; statistical GARCH is the known-data-generating-family-favored control. Not joint, multihorizon, market-real, or qualification evidence.",
+    "paper": {
+      "title": "Battling the Non-stationarity in Time Series Forecasting via Test-time Adaptation",
+      "authors": [
+        "HyunGi Kim",
+        "Siwon Kim",
+        "Jisoo Mok",
+        "Sungroh Yoon"
+      ],
+      "date": "2025-01-09",
+      "url": "https://arxiv.org/abs/2501.04970",
+      "version": "arXiv v1",
+      "inspection": "Full arXiv HTML text inspected",
+      "peer_review": "No peer-reviewed acceptance verified",
+      "claims": "TAFAS uses periodicity-aware partially observed ground truth and gated calibration while freezing the source forecaster; reports long-horizon benchmark gains.",
+      "limitations": "Mostly point forecasting; finance transfer and probabilistic calibration unproven; partial-label timing is a leakage hazard.",
+      "code": "https://github.com/kimanki/TAFAS; code and dataset licenses not verified; no reuse."
+    },
+    "blockers": {
+      "arc_0044": "NOT_RECOVERED after code-search queries and path attempts; NAD contract is not a replacement",
+      "fnl_001": "Coordinator-owned charter unavailable",
+      "real_data": "No verified licensed chronological financial dataset",
+      "qualification": "NO_QUALIFIED_ARCHITECTURE"
+    },
+    "next_action": "Recover immutable ARC-0044/FNL-001 references and authorized multi-asset historical data. Then run frozen joint multi-horizon Student-t comparison including Student-t GARCH, EWMA, ridge/adaptive linear, MLP, GRU and Transformer with chronological untouched confirmation and shift/calibration/abstention ablations."
   }
 }
