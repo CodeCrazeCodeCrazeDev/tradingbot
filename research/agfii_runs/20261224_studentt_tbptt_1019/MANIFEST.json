@@ -1,0 +1,24 @@
+{
+  "run_id": "agfii-studentt-tbptt-20261224-1019",
+  "repository": "CodeCrazeCodeCrazeDev/tradingbot",
+  "base_branch": "master",
+  "base_sha": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
+  "worker_branch": "research/swarm-agfii/worker-20261224-studentt-tbptt-1019",
+  "source_sha256": "4efa059bf215d91921ceb95847052b906cb247f91aa7c2d6a3931c7e4ac3fe3d",
+  "summary_sha256": "1ceb937dd2714462a3a926b1bf3f20242db4fe1f5ba378fa3e5595d6a2448769",
+  "runtime_seconds": 6.706306934,
+  "peak_rss_kib": 566416,
+  "cpu_threads": 1,
+  "budget_usd": 0,
+  "data": "Synthetic Student-t GARCH only; no external dataset",
+  "status": {
+    "implemented": true,
+    "executed": true,
+    "synthetic_training": true,
+    "real_world_evaluated": false,
+    "independently_qualified": false,
+    "production_modified": false
+  },
+  "checkpoints": "Per-seed, per-epoch GRU/MLP optimizer+model state saved locally; final model-only weights included in run bundle.",
+  "next_action": "Recover ARC-0044 source/contract; then TBPTT equivalence test and lawful chronological multi-asset benchmark."
+}
