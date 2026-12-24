@@ -6,12 +6,12 @@
   "status": "NO_QUALIFIED_ARCHITECTURE",
   "previous_latest_blob": "ed57121b8883edfd388321497cffecfbdf7cf130",
   "latest_cycle": "research/fnl_handoff/runs/2026-12-24-agfii-studentt-tbptt.json",
-  "latest_cycle_commit": "ebf7876bf4fc5abf0f58fdfc60764db48433fa17",
+  "latest_cycle_commit": "f526171cb43c67dc8658fc14a3efc702526f1820",
   "worker_branch": "research/swarm-agfii/worker-20261224-studentt-tbptt-1019",
   "decision": "SYNTHETIC_SCREEN_REJECT_NEURAL_WINNER",
   "qualification": "NO_QUALIFIED_ARCHITECTURE",
   "arc_0044": "NOT_RECOVERED",
   "fnl_001": "NOT_RECOVERED",
   "next_action": "Recover ARC-0044/FNL-001 immutable refs and lawful data terms; test existing Student-t adapter and TBPTT gradient equivalence; then execute the frozen joint multi-asset/multi-horizon Student-t benchmark.",
-  "latest_cycle_blob_sha": "11688b1f36a2f78f69aa5e0c366c49fe28cacd77"
+  "latest_cycle_blob_sha": "51a3f9ef6d41b1bf7f721e0a36da15f320aa05a8"
 }
