@@ -1,0 +1,52 @@
+{
+  "run_id": "agfii-studentt-tbptt-20261224-1019",
+  "date": "2026-12-24",
+  "project": "AGFII",
+  "repository": "CodeCrazeCodeCrazeDev/tradingbot",
+  "base_sha": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
+  "worker_branch": "research/swarm-agfii/worker-20261224-studentt-tbptt-1019",
+  "worker_commits": [
+    "43481988cbd79d3ff7962fbfef2f9ba83fac6ee5",
+    "bb26596098eebf200eb479709da6808002256072",
+    "a490031a3a187178a7bfe6c52cb1cf709894db6b"
+  ],
+  "artifacts": [
+    "research/agfii_runs/20261224_studentt_tbptt_1019/REPORT.md",
+    "research/agfii_runs/20261224_studentt_tbptt_1019/MANIFEST.json",
+    "research/agfii_runs/20261224_studentt_tbptt_1019/RECOVERY_ADDENDUM.md"
+  ],
+  "source_sha256": "4efa059bf215d91921ceb95847052b906cb247f91aa7c2d6a3931c7e4ac3fe3d",
+  "summary_sha256": "1ceb937dd2714462a3a926b1bf3f20242db4fe1f5ba378fa3e5595d6a2448769",
+  "execution": {
+    "runtime_seconds": 6.706306934,
+    "peak_rss_kib": 566416,
+    "threads": 1,
+    "seeds": [
+      11,
+      23,
+      47
+    ],
+    "test_observations_per_seed": 500
+  },
+  "mean_test_nll": {
+    "GARCH_t": 1.717941751,
+    "EWMA_t_df8": 1.7277775235,
+    "GRU_t": 1.7825846981,
+    "MLP_t": 1.869698318
+  },
+  "decision": "SYNTHETIC_SCREEN_REJECT_NEURAL_WINNER; statistical controls beat both neural challengers.",
+  "frozen_contract": "NAD-AGFII v1.0 requires joint multi-asset x multi-horizon Student-t; >=0.01 nat/observation validation improvement over best fitted statistical control with paired seed CI lower bound >0; tail/CRPS/shift noninferiority; independent review. This scalar screen fails scope and advance criteria.",
+  "recovered_prior_evidence": {
+    "chunk_gru_report": "research/swarm-agfii/runs/2026-12-16-chunk-gru/REPORT.json (blob e140e558a4d78f260ccdcba0d975dad3324fa876)",
+    "student_t_adapter": "research/swarm-agfii/runs/2026-12-17-student-t-interface/student_t_adapter.py (blob 60cc671fb0f7309b5c8585713b31098baa0daa24)",
+    "contract": "research/swarm-agfii/runs/2026-12-16-reference-audit/CONTRACT.md (blob 8a5b29da7a6b2ff876ddfcf204aa9bae9ad86458)"
+  },
+  "integrity": "LATEST referenced 2026-12-22/23 report/source paths that returned 404. Treat those prior run artifacts as unverified. Current run is supplemental and overlaps prior scalar synthetic controls.",
+  "blockers": [
+    "ARC-0044 exact immutable source/contract not recovered",
+    "FNL-001 coordinator charter not recovered",
+    "no licensed chronological market data verified",
+    "no multi-asset multi-horizon confirmation run"
+  ],
+  "next_action": "Recover ARC-0044/FNL-001 exact immutable refs and legal dataset terms; inspect and test existing Student-t adapter; run TBPTT gradient-equivalence test; then implement frozen joint Student-t benchmark."
+}
