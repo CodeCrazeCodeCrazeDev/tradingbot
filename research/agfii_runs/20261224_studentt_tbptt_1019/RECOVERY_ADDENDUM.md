@@ -1,0 +1,12 @@
+# Recovery addendum — 2026-12-24
+
+## Newly recovered durable context
+The stable handoff branch already existed at `research/swarm-agfii/handoff-v1`; its LATEST blob before this cycle was `ed57121b8883edfd388321497cffecfbdf7cf130`. It records prior runs through 2026-12-23. The exact NAD-AGFII frozen contract is `research/swarm-agfii/runs/2026-12-16-reference-audit/CONTRACT.md`, blob `8a5b29da7a6b2ff876ddfcf204aa9bae9ad86458`. It requires joint Student-t likelihood over ordered assets × horizons, GARCH/EWMA/statistical/MLP controls, chronological splits, minimum three seeds, validation improvement >=0.01 nat/observation over best fitted statistical control with paired seed-level 95% CI lower bound >0, no material tail-calibration/CRPS/shift risk-coverage deterioration, and independent review. The current univariate screen does not satisfy this contract.
+
+Existing recurrent evidence: `research/swarm-agfii/runs/2026-12-16-chunk-gru/REPORT.json`, blob `e140e558a4d78f260ccdcba0d975dad3324fa876`, documents a 2,238-parameter multi-asset GRU, three synthetic seeds, two epochs, chunk length 32, detached hidden state, per-seed/epoch checkpoints, mean shifted-validation NLL 1.37925438 and peak RSS 369184 KiB. It is engineering evidence only, without GARCH/EWMA controls or joint multihorizon confirmation.
+
+Existing Student-t adapter: `research/swarm-agfii/runs/2026-12-17-student-t-interface/student_t_adapter.py`, blob `60cc671fb0f7309b5c8585713b31098baa0daa24`, already implements a multivariate Student-t log density and a stateful GRU chunk adapter over the pinned backbone. It enforces triangular positive-diagonal scale factors, df positivity, and chunk position offsets. This current run did not replace or modify that adapter.
+
+Integrity issue: LATEST reported 2026-12-23 artifacts `research/swarm-agfii/runs/2026-12-23-student-t-synthetic/REPORT.md` and `experiment.py` and 2026-12-22 chunk-smoke paths, but fetch_file returned 404 for all four. Treat them as unverified/unavailable. The handoff's 2026-12-23 summary reports GARCH/EWMA/MLP on synthetic post-shift data; the current run adds GRU but is still a scalar synthetic Student-t GARCH comparison, so it is a limited supplemental screen, not a new qualification milestone.
+
+ARC-0044 remains unrecovered; it is not interchangeable with the NAD contract. FNL-001 coordinator charter is also absent from accessible repo artifacts. Neither is to be reconstructed or silently waived.
