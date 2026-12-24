@@ -50,7 +50,8 @@
   ],
   "next_action": "Recover ARC-0044/FNL-001 exact immutable refs and legal dataset terms; inspect and test existing Student-t adapter; run TBPTT gradient-equivalence test; then implement frozen joint Student-t benchmark.",
   "additional_artifacts": [
-    "research/agfii_runs/20261224_studentt_tbptt_1019/STATS_ADDENDUM.md"
+    "research/agfii_runs/20261224_studentt_tbptt_1019/STATS_ADDENDUM.md",
+    "research/agfii_runs/20261224_studentt_tbptt_1019/PROFILE_ADDENDUM.md"
   ],
   "paired_seed_deltas": {
     "EWMA_t_df8": {
@@ -75,5 +76,24 @@
       ]
     },
     "note": "All intervals include zero (n=3); descriptive only; frozen NAD improvement gate fails."
+  },
+  "profile": {
+    "garch_fit_seconds": {
+      "seed11": 0.2056,
+      "seed23": 0.2411,
+      "seed47": 0.1992
+    },
+    "gru_mean_epoch_seconds": [
+      0.2617,
+      0.3103,
+      0.3192,
+      0.3026
+    ],
+    "mlp_mean_epoch_seconds": [
+      0.1092,
+      0.0954,
+      0.0782,
+      0.083
+    ]
   }
 }
