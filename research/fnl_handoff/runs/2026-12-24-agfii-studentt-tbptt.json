@@ -48,5 +48,32 @@
     "no licensed chronological market data verified",
     "no multi-asset multi-horizon confirmation run"
   ],
-  "next_action": "Recover ARC-0044/FNL-001 exact immutable refs and legal dataset terms; inspect and test existing Student-t adapter; run TBPTT gradient-equivalence test; then implement frozen joint Student-t benchmark."
+  "next_action": "Recover ARC-0044/FNL-001 exact immutable refs and legal dataset terms; inspect and test existing Student-t adapter; run TBPTT gradient-equivalence test; then implement frozen joint Student-t benchmark.",
+  "additional_artifacts": [
+    "research/agfii_runs/20261224_studentt_tbptt_1019/STATS_ADDENDUM.md"
+  ],
+  "paired_seed_deltas": {
+    "EWMA_t_df8": {
+      "mean": 0.0098357725,
+      "ci95": [
+        -0.0005116159,
+        0.0201831609
+      ]
+    },
+    "GRU_t": {
+      "mean": 0.064642947,
+      "ci95": [
+        -0.0181068941,
+        0.1473927882
+      ]
+    },
+    "MLP_t": {
+      "mean": 0.151756567,
+      "ci95": [
+        -0.0498688246,
+        0.3533819586
+      ]
+    },
+    "note": "All intervals include zero (n=3); descriptive only; frozen NAD improvement gate fails."
+  }
 }
