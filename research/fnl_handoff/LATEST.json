@@ -3,14 +3,14 @@
   "project": "AGFII",
   "date": "2026-12-25",
   "base": "2a956c9095b673a32bbedcbbad0f7f1a809f582f",
-  "previous_latest_blob": "9cd45e811f65fdeb0ddb607ff259a87049f651ad",
-  "latest_cycle": "research/agfii_runs/20261225_tbptt_smoke_1037/RECOVERY_ADDENDUM.md",
-  "latest_cycle_commit": "a2242ce124fe227add8af0f493a841b469b4002d",
+  "previous_latest_blob": "719e73588f9ee254abb75a8c62d05b9bbaced13b",
+  "latest_cycle": "research/agfii_runs/20261225_tbptt_smoke_1037/ADAPTER_SMOKE.md",
+  "latest_cycle_commit": "db4399cfe8758d17ed5f48cd16c6b54558de63df",
   "worker_branch": "research/swarm-agfii/worker-20261225-tbptt-smoke-1037",
-  "decision": "TBPTT_ENGINEERING_SMOKE_PASS_SYNTHETIC_ONLY; FNL001_RECOVERED; ARC0044_NOT_FOUND_IN_PINNED_OR_CURRENT_TREE; NO_QUALIFIED_ARCHITECTURE",
+  "decision": "PINNED_GRU_STUDENTT_ADAPTER_ENGINEERING_SMOKE_PASS_SYNTHETIC_RECONSTRUCTION; FNL001_RECOVERED; ARC0044_NOT_RECOVERED; NO_QUALIFIED_ARCHITECTURE",
   "qualification": "NO_QUALIFIED_ARCHITECTURE",
   "arc_0044": "NOT_RECOVERED_AFTER_COMPLETE_PINNED_AND_CURRENT_MASTER_TREE_AUDIT",
   "fnl_001": "RECOVERED_AT_PINNED_BACKBONE_COMMIT",
-  "next_action": "Recover ARC-0044 immutable archive/source pointer; test existing Student-t adapter against pinned GRU with TBPTT gradient equivalence; then run frozen joint multi-asset/multi-horizon benchmark.",
-  "latest_cycle_blob_sha": "a2242ce124fe227add8af0f493a841b469b4002d"
+  "next_action": "Recover ARC-0044 immutable archive/source pointer and authorized data terms; execute adapter gradient-scope and checkpoint-resume tests against a complete pinned checkout; then run frozen joint multi-asset/multi-horizon Student-t benchmark.",
+  "latest_cycle_blob_sha": "db4399cfe8758d17ed5f48cd16c6b54558de63df"
 }
