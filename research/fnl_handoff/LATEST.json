@@ -1,17 +1,16 @@
 {
   "schema": "fnl-handoff-v1",
   "project": "AGFII",
-  "date": "2026-12-24",
-  "base": "ba04c279e145ffa22b3f1661c2bda7a3550a8413",
-  "status": "NO_QUALIFIED_ARCHITECTURE",
-  "previous_latest_blob": "ed57121b8883edfd388321497cffecfbdf7cf130",
-  "latest_cycle": "research/fnl_handoff/runs/2026-12-24-agfii-studentt-tbptt.json",
-  "latest_cycle_commit": "c8a938d4b6cfa749ae32d28116048f9b77699bbc",
-  "worker_branch": "research/swarm-agfii/worker-20261224-studentt-tbptt-1019",
-  "decision": "SYNTHETIC_SCREEN_REJECT_NEURAL_WINNER",
+  "date": "2026-12-25",
+  "base": "2a956c9095b673a32bbedcbbad0f7f1a809f582f",
+  "previous_latest_blob": "d5f7ae416d6e2cd23c6611ce42740f477f38defc",
+  "latest_cycle": "research/agfii_runs/20261225_tbptt_smoke_1037/REPORT.md",
+  "latest_cycle_commit": "ac6e26874f3ca79fca7980da3ffdf31836648fff",
+  "worker_branch": "research/swarm-agfii/worker-20261225-tbptt-smoke-1037",
+  "decision": "TBPTT_ENGINEERING_SMOKE_PASS_SYNTHETIC_ONLY; NO_QUALIFIED_ARCHITECTURE",
   "qualification": "NO_QUALIFIED_ARCHITECTURE",
   "arc_0044": "NOT_RECOVERED",
   "fnl_001": "NOT_RECOVERED",
-  "next_action": "Recover ARC-0044/FNL-001 immutable refs and lawful data terms; test existing Student-t adapter and TBPTT gradient equivalence; then execute the frozen joint multi-asset/multi-horizon Student-t benchmark.",
-  "latest_cycle_blob_sha": "543f872905f5306bdfae70407830e2ddb9f6f19e"
+  "next_action": "Recover ARC-0044/FNL-001 immutable refs; validate Student-t adapter against pinned GRU with TBPTT gradient equivalence; then run frozen joint multi-asset/multi-horizon benchmark.",
+  "latest_cycle_blob_sha": "ac6e26874f3ca79fca7980da3ffdf31836648fff"
 }
