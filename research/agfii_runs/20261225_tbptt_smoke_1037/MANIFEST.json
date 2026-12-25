@@ -1,0 +1,19 @@
+{
+  "schema": "agfii-worker-run-v1",
+  "run_id": "agfii-tbptt-smoke-20261225-1037",
+  "repository": "CodeCrazeCodeCrazeDev/tradingbot",
+  "base_sha": "2a956c9095b673a32bbedcbbad0f7f1a809f582f",
+  "branch": "research/swarm-agfii/worker-20261225-tbptt-smoke-1037",
+  "source_file": "research/agfii_runs/20261225_tbptt_smoke_1037/TBPTT_SMOKE.py",
+  "report_file": "research/agfii_runs/20261225_tbptt_smoke_1037/REPORT.md",
+  "metrics": {
+    "threads": 1,
+    "elapsed_seconds": 0.148875586,
+    "peak_rss_kib": 371712,
+    "steps": 12,
+    "chunk": 16,
+    "full_chunk_forward_max_abs_error": 0
+  },
+  "qualification": "NOT_QUALIFIED",
+  "decision": "ENGINEERING_SMOKE_PASS_SYNTHETIC_ONLY"
+}
