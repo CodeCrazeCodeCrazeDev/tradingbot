@@ -1,0 +1,25 @@
+{
+  "python": "3.13.5",
+  "torch": "2.10.0+cpu",
+  "threads": 1,
+  "data": "fixed-seed synthetic [1,24,3], chunk length 8",
+  "gradient_scope": {
+    "hidden_detached": true,
+    "prior_chunk_input_grad_unchanged": true,
+    "current_chunk_input_gradient_finite": true,
+    "model_gradients_finite": true
+  },
+  "resume": {
+    "chunk1_loss_uninterrupted": 0.3909969627857208,
+    "chunk1_loss_checkpointed": 0.3909969627857208,
+    "chunk2_loss_uninterrupted": 0.2730451822280884,
+    "chunk2_loss_resumed": 0.2730451822280884,
+    "max_parameter_abs_difference": 0,
+    "max_hidden_abs_difference": 0,
+    "all_gradients_finite": true
+  },
+  "runtime_seconds": 0.015274228999999195,
+  "peak_rss_kib": 371712,
+  "acceptance": "PASS",
+  "limitations": "Toy synthetic engineering harness; not pinned integration, not financial forecasting or qualification."
+}
