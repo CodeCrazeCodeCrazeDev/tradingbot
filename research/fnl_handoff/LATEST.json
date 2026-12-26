@@ -1,16 +1,15 @@
 {
   "schema": "fnl-handoff-v1",
   "project": "AGFII",
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "base": "2a956c9095b673a32bbedcbbad0f7f1a809f582f",
-  "previous_latest_blob": "719e73588f9ee254abb75a8c62d05b9bbaced13b",
-  "latest_cycle": "research/agfii_runs/20261225_tbptt_smoke_1037/ADAPTER_SMOKE.md",
-  "latest_cycle_commit": "db4399cfe8758d17ed5f48cd16c6b54558de63df",
-  "worker_branch": "research/swarm-agfii/worker-20261225-tbptt-smoke-1037",
-  "decision": "PINNED_GRU_STUDENTT_ADAPTER_ENGINEERING_SMOKE_PASS_SYNTHETIC_RECONSTRUCTION; FNL001_RECOVERED; ARC0044_NOT_RECOVERED; NO_QUALIFIED_ARCHITECTURE",
+  "previous_latest_blob": "f8e9c5bb9fcb5027dfffc9c1c489951d703cdec5",
+  "latest_cycle": "research/agfii_runs/20261226_tbptt_resume_1009/REPORT.md",
+  "latest_cycle_commit": "ea93540b11ee6003f6d52002d3ffdf3a58c5ee09",
+  "worker_branch": "research/swarm-agfii/worker-20261226-tbptt-resume-1009",
+  "decision": "TBPTT_GRADIENT_SCOPE_AND_CHECKPOINT_RESUME_TOY_SMOKE_PASS; ARC0044_NOT_RECOVERED; NO_LICENSED_CHRONOLOGICAL_DATA; NO_QUALIFIED_ARCHITECTURE",
   "qualification": "NO_QUALIFIED_ARCHITECTURE",
-  "arc_0044": "NOT_RECOVERED_AFTER_COMPLETE_PINNED_AND_CURRENT_MASTER_TREE_AUDIT",
+  "arc_0044": "NOT_RECOVERED_AFTER_CONNECTOR_SEARCH_AND_PRIOR_TREE_AUDIT",
   "fnl_001": "RECOVERED_AT_PINNED_BACKBONE_COMMIT",
-  "next_action": "Recover ARC-0044 immutable archive/source pointer and authorized data terms; execute adapter gradient-scope and checkpoint-resume tests against a complete pinned checkout; then run frozen joint multi-asset/multi-horizon Student-t benchmark.",
-  "latest_cycle_blob_sha": "db4399cfe8758d17ed5f48cd16c6b54558de63df"
+  "next_action": "Recover ARC-0044 immutable archive pointer and authorized data terms; test exact adapter in complete pinned checkout; then execute frozen joint multi-asset/multi-horizon Student-t benchmark with conditional calibration and GARCH-scale ablation."
 }
