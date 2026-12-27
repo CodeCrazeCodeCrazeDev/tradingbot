@@ -52,3 +52,9 @@ The pinned reference backbone outputs a multivariate Gaussian via a Cholesky fac
 
 ## Exact next action
 Recover ARC-0044 archive pointer plus data-use terms from its canonical coordinator archive, or obtain explicit approval for a named public dataset with verifiable license and point-in-time provenance. Then integrate TBPTT adapter against complete pinned source and run the frozen joint multi-asset × multi-horizon Student-t benchmark with GARCH-t, EWMA-t, HMM, MLP and GRU challengers, volatility-conditional PIT/coverage, CRPS, shift and abstention metrics. Keep confirmation split untouched.
+
+
+## Additional numerical correctness check
+- Compared the handwritten diagonal Student-t log-density against `torch.distributions.StudentT.log_prob` over a fixed random tensor (3 × 5 × 2), including broadcast degrees of freedom.
+- Maximum absolute log-density error: 4.76837158203125e-07; assertion threshold 2e-6; PASS.
+- This validates only the univariate density formula used per channel. It does not validate a multivariate joint Student-t, dependence structure, calibration or forecasting skill.
