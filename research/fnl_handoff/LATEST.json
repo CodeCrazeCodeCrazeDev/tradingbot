@@ -1,17 +1,17 @@
 {
   "schema": "fnl-handoff-v1",
   "project": "AGFII",
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "base": "2a956c9095b673a32bbedcbbad0f7f1a809f582f",
-  "previous_latest_blob": "dea94a27820219b7dceb6a9c08324b0f88be45c0",
-  "latest_cycle": "research/agfii_runs/20261228_online_calibration_probe_1038/REPORT.md",
-  "latest_cycle_commit": "1342e5eec0ef5e467bf38b87a6e24576f9690247",
-  "worker_branch": "research/swarm-agfii/worker-20261228-online-calibration-probe-1038",
-  "source": "research/agfii_runs/20261228_online_calibration_probe_1038/probe.py",
-  "source_commit": "e1dfa5da5da94caeb16fcb20a9e39504559f033e",
-  "decision": "SYNTHETIC_CAUSAL_EWMA_LOCATION_SCALE_PROBE_PASS_WITH_FIVE_SEEDS; EXPLORATORY_ONLY; ARC0044_NOT_RECOVERED; NO_LICENSED_CHRONOLOGICAL_DATA; NO_QUALIFIED_ARCHITECTURE",
+  "previous_latest_blob": "993bca30237bbf1a51ed372e8cc9d01ed5e10670",
+  "latest_cycle": "research/agfii_runs/20261229_tbptt_detach_1041/REPORT.md",
+  "latest_cycle_commit": "bf831e8c57c4c00d39946b6cc20d61dc83f4eaf0",
+  "worker_branch": "research/swarm-agfii/worker-20261229-tbptt-detach-1041",
+  "source": "research/agfii_runs/20261229_tbptt_detach_1041/train_tbptt_smoke.py",
+  "source_commit": "d057f63a7d4c11e6935803ec8fce7b40bd259872",
+  "decision": "STATEFUL_GRU_TBPTT_ENGINEERING_SMOKE_PASS_ONE_SYNTHETIC_SEED; NOT_SCIENTIFIC_TRAINING; ARC0044_NOT_RECOVERED; NO_LICENSED_CHRONOLOGICAL_DATA; NO_QUALIFIED_ARCHITECTURE",
   "qualification": "NO_QUALIFIED_ARCHITECTURE",
   "arc_0044": "NOT_RECOVERED",
   "fnl_001": "LATEST_COORDINATOR_REFERENCE_UNCHANGED",
-  "next_action": "Recover ARC-0044 immutable archive pointer and data-use terms; then preregister a separate chronological confirmation comparing GARCH-t, EWMA-t, HMM, MLP and GRU on authorized multi-asset data with joint multi-horizon NLL, CRPS, PIT, conditional coverage, shift and abstention. Do not select EWMA alpha from the exploratory synthetic test."
+  "next_action": "Recover ARC-0044 immutable archive pointer and data-use terms. Then freeze a lawful chronological multi-asset benchmark and compare GARCH-t, EWMA-t, HMM, MLP and GRU with joint multi-horizon NLL, CRPS, PIT, conditional coverage, shift and abstention. Extend TBPTT checkpoint-resume to multiple seeds and verify exact resume."
 }
