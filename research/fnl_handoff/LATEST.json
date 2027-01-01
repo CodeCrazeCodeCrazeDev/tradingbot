@@ -1,18 +1,18 @@
 {
   "schema": "fnl-handoff-v1",
   "project": "AGFII",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "base": "2a956c9095b673a32bbedcbbad0f7f1a809f582f",
-  "previous_latest_blob": "7a2018bcad4f78d55bf06d48e57ac09c0049dc2b",
-  "latest_cycle": "research/agfii_runs/20261231_studentt_nll_1043/REPORT.md",
-  "latest_cycle_commit": "d7f67bc35f46c26a942512c3ea7f94676c6032dc",
-  "worker_branch": "research/swarm-agfii/worker-20261231-studentt-nll-1043",
-  "source": "research/agfii_runs/20261231_studentt_nll_1043/student_t_nll.py",
-  "source_commit": "fbd0f8475773f8bfec5b78ba12e8c6cbbbc04dc6",
-  "source_blob": "b496d46d1cd87489d7a270af97e817e4f0872fc9",
-  "decision": "STUDENT_T_NLL_NUMERICAL_PARITY_AND_GRADIENT_SMOKE_PASS; NO_FINANCIAL_BENCHMARK; ARC0044_NOT_RECOVERED; NO_LICENSED_CHRONOLOGICAL_DATA; NO_QUALIFIED_ARCHITECTURE",
+  "previous_latest_blob": "8ac42cdbb228ef44ea710cb14a88bbc6d1f6d187",
+  "latest_cycle": "research/agfii_runs/20270101_tbptt_state_smoke_1053/REPORT.md",
+  "latest_cycle_commit": "686580d334f0a3d2a2dc1eb796d2b2b48343f387",
+  "worker_branch": "research/swarm-agfii/worker-20270101-tbptt-state-smoke-1053",
+  "source": "research/agfii_runs/20270101_tbptt_state_smoke_1053/tbptt_studentt_smoke.py",
+  "source_commit": "1a1e6d80e9d0a644c983c2d4821c650eca1e3f3d",
+  "source_blob": "(see worker branch file blob)",
+  "decision": "TBPTT_STUDENTT_STATE_SMOKE_ENGINEERING_PASS; ARC0044_NOT_RECOVERED; NO_LICENSED_CHRONOLOGICAL_DATA; NO_QUALIFIED_ARCHITECTURE",
   "qualification": "NO_QUALIFIED_ARCHITECTURE",
   "arc_0044": "NOT_RECOVERED",
   "fnl_001": "LATEST_COORDINATOR_REFERENCE_UNCHANGED",
-  "next_action": "Recover ARC-0044 immutable archive pointer and explicit data-use terms from its designated owner. If unavailable, verify a public benchmark license/provenance and point-in-time access before freezing chronological splits. Then run matched GARCH-t, EWMA-t, HMM, MLP and GRU probabilistic comparisons with multi-seed block-bootstrap uncertainty."
+  "next_action": "Recover ARC-0044 immutable archive pointer and explicit data-use terms from designated owner. If unavailable, verify a named public benchmark's license, provenance and point-in-time policy before freezing splits; then test detached-state TBPTT against hidden-state recomputation under updated weights and run matched statistical/neural comparisons."
 }
