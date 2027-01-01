@@ -87,6 +87,11 @@ class SqliteTradingRepository:
                     event_json TEXT NOT NULL,
                     occurred_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS risk_state (
+                    account_id TEXT PRIMARY KEY,
+                    peak_equity REAL NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS reconciliation_runs (
                     reconciliation_id TEXT PRIMARY KEY,
                     venue TEXT NOT NULL,
@@ -262,6 +267,30 @@ class SqliteTradingRepository:
             )
             self._connection.commit()
         return result
+
+    async def get_peak_equity(self, account_id: str) -> Optional[float]:
+        """Session peak equity persisted for ``account_id`` (None if never recorded)."""
+        with self._lock:
+            row = self._connection.execute(
+                "SELECT peak_equity FROM risk_state WHERE account_id = ?", (account_id,)
+            ).fetchone()
+        return float(row["peak_equity"]) if row is not None else None
+
+    async def record_peak_equity(self, account_id: str, peak_equity: float) -> None:
+        """Persist the session peak. A stored peak is never lowered, so a stale or
+        racing writer cannot shrink the base used for the drawdown limit."""
+        with self._lock:
+            self._connection.execute(
+                """
+                INSERT INTO risk_state (account_id, peak_equity, updated_at)
+                VALUES (?, ?, ?)
+                ON CONFLICT(account_id) DO UPDATE SET
+                    peak_equity = MAX(peak_equity, excluded.peak_equity),
+                    updated_at = excluded.updated_at
+                """,
+                (account_id, float(peak_equity), datetime.now(timezone.utc).isoformat()),
+            )
+            self._connection.commit()
 
     def close(self) -> None:
         with self._lock:

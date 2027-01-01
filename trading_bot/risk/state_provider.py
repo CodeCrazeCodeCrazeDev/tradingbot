@@ -31,7 +31,8 @@ class PortfolioStateProvider:
     - ``daily_pnl`` = PnL realised by today's closing fills (long or short)
       + unrealized PnL on open positions, marked against their average entry
       price.
-    - ``drawdown_fraction`` = (session peak - equity) / session peak.
+    - ``drawdown_fraction`` = (session peak - equity) / session peak, where the
+      session peak is persisted in the repository per account.
     """
 
     def __init__(
@@ -43,7 +44,7 @@ class PortfolioStateProvider:
         self.repository = repository
         self.initial_equity = float(initial_equity)
         self.account_id = account_id
-        self._peak_equity: Optional[float] = None
+        self._peak_equity: Optional[float] = None  # cache of the persisted peak
 
     async def portfolio_state(
         self, observation: Optional[Mapping[str, Any]] = None
@@ -111,10 +112,14 @@ class PortfolioStateProvider:
             unrealized_pnl += quantity * (mark - float(cost))
 
         equity = cash + position_value
-        peak = self._peak_equity or self.initial_equity
-        if equity > peak:
-            peak = equity
+        # The session peak is persisted per account so a process restart cannot
+        # reset the max-drawdown limit. The repository never lowers a stored
+        # peak; the provider still tracks it in memory between calls.
+        stored_peak = await self.repository.get_peak_equity(self.account_id)
+        peak = max(stored_peak or self.initial_equity, self._peak_equity or self.initial_equity, equity)
         self._peak_equity = peak
+        if stored_peak is None or peak > stored_peak:
+            await self.repository.record_peak_equity(self.account_id, peak)
 
         return {
             "account_id": self.account_id,

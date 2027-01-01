@@ -162,6 +162,12 @@ async def test_zero_quantity_fill_does_not_break_state():
         async def snapshot(self, account_id):
             return PortfolioSnapshot(account_id=account_id, equity=10000.0, cash=10000.0)
 
+        async def get_peak_equity(self, account_id):
+            return None
+
+        async def record_peak_equity(self, account_id, peak_equity):
+            pass
+
     result = await state(FakeRepository())
 
     assert result["equity"] == pytest.approx(9998.0)  # only the commission is charged
