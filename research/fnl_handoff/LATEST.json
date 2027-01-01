@@ -9,7 +9,7 @@
   "worker_branch": "research/swarm-agfii/worker-20270101-tbptt-state-smoke-1053",
   "source": "research/agfii_runs/20270101_tbptt_state_smoke_1053/tbptt_studentt_smoke.py",
   "source_commit": "1a1e6d80e9d0a644c983c2d4821c650eca1e3f3d",
-  "source_blob": "(see worker branch file blob)",
+  "source_blob": "deddad3509b30b4f389b2954a66be9e00b0bc923",
   "decision": "TBPTT_STUDENTT_STATE_SMOKE_ENGINEERING_PASS; ARC0044_NOT_RECOVERED; NO_LICENSED_CHRONOLOGICAL_DATA; NO_QUALIFIED_ARCHITECTURE",
   "qualification": "NO_QUALIFIED_ARCHITECTURE",
   "arc_0044": "NOT_RECOVERED",
