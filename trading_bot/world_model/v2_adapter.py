@@ -24,8 +24,11 @@ class LegacyWorldModelAdapter:
         Legacy encode: maps raw state to latent.
         """
         # market_state: [batch, input_dim]
-        # V2 encoder expects Dict[str, [batch, seq_len, feature_dim]]
-        market_data = {'equities': market_state.unsqueeze(1)}
+        # V2 encoder expects Dict[str, [batch, seq_len, feature_dim]]. Use an
+        # asset key the model was actually built for: the encoder rejects
+        # unknown keys instead of silently returning zeros.
+        asset_key = next(iter(self.model_v2.encoder.asset_dims))
+        market_data = {asset_key: market_state.unsqueeze(1)}
         z_seq = self.model_v2.encoder(market_data)
         return z_seq[:, -1, :] # Return latest latent
 
@@ -60,11 +63,19 @@ class LegacyWorldModelAdapter:
         """
         Legacy get_world_state: bridges latent to structured MarketWorldState.
         """
-        output = self.model_v2({'equities': torch.randn(1, 1, 20)}) # Dummy to get shapes
-        # In reality, would use latent_state to drive heads
-
+        # The structured heads would be driven by ``latent_state``; until the
+        # model carries trained weights every structured value is unknown, so
+        # the state reports zero confidence and maximal uncertainty instead
+        # of a constant 0.9 / 0.1.
+        if not getattr(self.model_v2, "is_trained", False):
+            return MarketWorldState(
+                symbol=symbol,
+                state_confidence=0.0,
+                epistemic_uncertainty=1.0,
+            )
+        mu, uncertainty = self.model_v2.core(latent_state.unsqueeze(1))
         return MarketWorldState(
             symbol=symbol,
-            state_confidence=0.9,
-            epistemic_uncertainty=0.1
+            state_confidence=float(torch.exp(-uncertainty.detach().abs().mean())),
+            epistemic_uncertainty=float(1.0 - torch.exp(-uncertainty.detach().abs().mean())),
         )
