@@ -28,8 +28,9 @@ class PortfolioStateProvider:
       unmarked positions fall back to their average cost (neutral mark).
     - ``portfolio_exposure`` = sum(|qty| * mark) / equity. Returns 1.0 when
       equity <= 0 so the exposure check vetoes a bankrupt book.
-    - ``daily_pnl`` = realized PnL from today's sell fills + unrealized PnL
-      on open positions.
+    - ``daily_pnl`` = PnL realised by today's closing fills (long or short)
+      + unrealized PnL on open positions, marked against their average entry
+      price.
     - ``drawdown_fraction`` = (session peak - equity) / session peak.
     """
 
@@ -61,20 +62,34 @@ class PortfolioStateProvider:
             quantity = float(fill["quantity"])
             price = float(fill["price"])
             commission = float(fill.get("commission") or 0.0)
+            if quantity == 0.0:
+                # Nothing to account for beyond the commission; avoids dividing
+                # by a zero net quantity below.
+                cash -= commission
+                continue
+            # Signed average-cost accounting. ``book[symbol]`` holds the signed
+            # net quantity and the average entry price of the open side (always
+            # a real price, also for shorts). PnL is realised only by the part
+            # of a fill that closes an existing position; opening or adding to
+            # a position (either side) realises nothing.
+            signed = quantity if fill["side"] == "buy" else -quantity
+            cash -= signed * price + commission
             qty, cost = book.get(symbol, [0.0, 0.0])
-            if fill["side"] == "buy":
-                cash -= quantity * price + commission
-                net = qty + quantity
-                book[symbol] = [
-                    net,
-                    (qty * cost + quantity * price) / net if net else price,
-                ]
+            realized = 0.0
+            net = qty + signed
+            if qty == 0.0 or qty * signed > 0.0:
+                # Opening or increasing: weighted average of entry prices.
+                cost = (abs(qty) * cost + quantity * price) / abs(net)
             else:
-                cash += quantity * price - commission
-                realized = quantity * (price - cost)
-                if str(fill.get("occurred_at") or "").startswith(today):
-                    daily_realized += realized
-                book[symbol] = [qty - quantity, cost]
+                closing = min(abs(qty), quantity)
+                direction = 1.0 if qty > 0.0 else -1.0
+                realized = closing * (price - cost) * direction
+                if net * qty < 0.0:
+                    # Crossed through flat: the remainder opens the other side.
+                    cost = price
+            book[symbol] = [net, cost]
+            if realized and str(fill.get("occurred_at") or "").startswith(today):
+                daily_realized += realized
 
         position_value = 0.0
         exposure_notional = 0.0
