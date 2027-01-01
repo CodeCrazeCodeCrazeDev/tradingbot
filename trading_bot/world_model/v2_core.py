@@ -116,23 +116,36 @@ class UnifiedCrossAssetEncoder(nn.Module):
         """
         Processes dictionary of asset types to [batch, seq_len, latent_dim].
         """
-        encoded_streams = []
-        for asset_type, data in market_data.items():
-            if asset_type in self.encoders:
-                # data expected as [batch, seq_len, feature_dim]
-                encoded = self.encoders[asset_type](data)
-                encoded_streams.append(encoded)
+        # Unknown keys, missing streams or mismatched lengths are rejected
+        # here: a silently dropped stream would otherwise become an all-zero
+        # latent state (batch size 1) with no error at all.
+        unknown = [key for key in market_data if key not in self.encoders]
+        if unknown:
+            raise ValueError(
+                f"Unknown asset type(s) {sorted(unknown)}; this encoder was built "
+                f"for {sorted(self.encoders)}"
+            )
+        if not market_data:
+            raise ValueError("market_data is empty: there is no asset stream to encode")
 
-        if not encoded_streams:
-            return torch.zeros(1, 1, self.latent_dim)
+        # data expected as [batch, seq_len, feature_dim]
+        encoded_streams = [self.encoders[asset_type](data) for asset_type, data in market_data.items()]
+        lengths = sorted({stream.size(1) for stream in encoded_streams})
+        if len(lengths) != 1:
+            raise ValueError(
+                f"All asset streams must share one sequence length, got {lengths}"
+            )
 
         # Global multi-asset synthesis (summing for now, could be concat + attn)
-        # Assuming all streams have the same sequence length
         fused = torch.stack(encoded_streams).sum(dim=0)
 
         seq_len = fused.size(1)
-        fused = fused + self.pos_embedding[:, :seq_len, :]
-        return fused
+        capacity = self.pos_embedding.size(1)
+        if seq_len > capacity:
+            raise ValueError(
+                f"Sequence length {seq_len} exceeds the positional embedding capacity {capacity}"
+            )
+        return fused + self.pos_embedding[:, :seq_len, :]
 
 # =============================================================================
 # 3. Hybrid Predictive Core
@@ -207,65 +220,104 @@ class FutureScenarioSimulator:
     Generates multiple probabilistic future trajectories.
     Models Bull, Bear, and Volatile scenarios.
     """
-    def __init__(self, core: PredictiveMarketCore, horizon: int = 20):
+    def __init__(
+        self,
+        core: PredictiveMarketCore,
+        horizon: int = 20,
+        volatility_head: Optional[nn.Module] = None,
+    ):
         self.core = core
         self.horizon = horizon
+        # Optional module mapping a latent [..., latent_dim] to a predicted
+        # volatility [..., 1]. WorldModelV2 passes its own volatility head.
+        self.volatility_head = volatility_head
 
-    def simulate(self, current_latent: torch.Tensor, n_scenarios: int = 3) -> List[MarketScenario]:
+    def simulate(
+        self,
+        current_latent: torch.Tensor,
+        n_scenarios: int = 3,
+        seed: int = 0,
+        grounded: bool = False,
+        uncertainty: Optional[torch.Tensor] = None,
+    ) -> List[MarketScenario]:
+        """Roll ``horizon`` steps forward from ``current_latent`` for each scenario.
+
+        ``current_latent``: [batch, latent_dim].
+
+        - Reproducible: the scenario perturbations come from a generator
+          seeded with ``seed`` (the same state and seed give the same
+          scenarios; the default makes planning deterministic).
+        - All scenarios advance in one core call per step (``horizon`` calls
+          in total instead of ``horizon * n_scenarios``) and no autograd
+          graph is built.
+        - ``grounded`` says whether the core carries trained weights. When it
+          does not, the rollouts are not forecasts: rewards are zero and the
+          confidence is 0.0 instead of a made-up number. The reward proxy and
+          the confidence mapping below are conventions that still need to be
+          calibrated on held-out data once a trained model exists.
         """
-        Generates diverse trajectories using ancestral sampling or diverse beam search.
-        current_latent: [batch, latent_dim]
-        """
-        scenarios = []
         names = ["Scenario_A (Bull)", "Scenario_B (Bear)", "Scenario_C (Mean)"]
+        offsets = [0.02, -0.02, 0.0]  # scenario-specific bias of the latent perturbation
+        n = min(n_scenarios, len(names))
         batch_size = current_latent.size(0)
+        latent_dim = current_latent.size(-1)
         device = current_latent.device
 
-        for i in range(min(n_scenarios, len(names))):
-            trajectory = []
-            current = current_latent.clone()
+        generator = torch.Generator(device=device)
+        generator.manual_seed(int(seed))
+        # Rollouts are inference: dropout in the transformer layers must be off,
+        # otherwise two rollouts of the same state differ even with the same seed.
+        was_training = self.core.training
+        self.core.eval()
+        try:
+            with torch.no_grad():
+                noise = torch.randn(n, batch_size, latent_dim, generator=generator, device=device) * 0.05
+                bias = torch.tensor(offsets[:n], device=device).view(n, 1, 1)
+                perturbation = (noise + bias).reshape(n * batch_size, latent_dim)
 
-            # Simplified diverse sampling: perturb current latent based on scenario type
-            perturbation = torch.randn_like(current) * 0.05
-            if i == 0: perturbation += 0.02 # Bull bias
-            if i == 1: perturbation -= 0.02 # Bear bias
+                # scenario-major layout: rows [i*batch, (i+1)*batch) belong to scenario i
+                current = current_latent.detach().repeat(n, 1).reshape(n * batch_size, latent_dim)
+                trajectory = []
+                for _ in range(self.horizon):
+                    # Predict next: input needs [batch, seq_len, latent_dim]
+                    mu, _ = self.core(current.unsqueeze(1))
+                    current = mu + perturbation
+                    trajectory.append(current)
+                # [horizon, n * batch, latent_dim]
+                rollouts = torch.stack(trajectory)
 
-            for _ in range(self.horizon):
-                # Predict next: input needs [batch, seq_len, latent_dim]
-                mu, _ = self.core(current.unsqueeze(1))
-                current = mu + perturbation
-                trajectory.append(current)
+                if grounded:
+                    step_latent = rollouts
+                    pred_vol = torch.zeros(step_latent.shape[:-1], device=device)
+                    # The volatility head lives on WorldModelV2, never on the core:
+                    # looking it up on the core kept this risk term at exactly zero.
+                    if self.volatility_head is not None:
+                        pred_vol = F.softplus(self.volatility_head(step_latent)).squeeze(-1)
+                    # Proxy: latent level minus a volatility penalty (to be calibrated).
+                    rewards = (step_latent.mean(dim=-1) * 0.1) - (pred_vol * 0.01)  # [horizon, n * batch]
+                    if uncertainty is not None:
+                        confidence_value = float(torch.exp(-uncertainty.detach().abs().mean()))
+                    else:
+                        confidence_value = 0.5
+                else:
+                    rewards = torch.zeros(self.horizon, n * batch_size, device=device)
+                    confidence_value = 0.0
+        finally:
+            self.core.train(was_training)
 
-            # trajectory: [horizon, batch, latent_dim] -> [batch, horizon, latent_dim]
-            full_trajectory = torch.stack(trajectory).transpose(0, 1)
-
-            # INTELL-01: Rewards must be grounded in predicted execution dynamics and price moves
-            # Calculate grounded rewards based on the trajectory
-            # For each step in the horizon, we estimate reward = (price_change - costs)
-            scenario_rewards = []
-            for t in range(self.horizon):
-                step_latent = full_trajectory[:, t, :]
-                # Predicted price change is encoded in latent transitions
-                # We use the volatility head as a proxy for risk-adjusted reward potential
-                # in this simplified implementation. In full, we'd decode to prices.
-                pred_vol = torch.zeros(batch_size, device=device) # Placeholder
-                if hasattr(self.core, 'volatility_head'):
-                    pred_vol = F.softplus(self.core.volatility_head(step_latent)).squeeze(-1)
-
-                # Reward = direction * magnitude - impact
-                # Here we use a more stable grounded heuristic than randn
-                step_reward = (step_latent.mean(dim=-1) * 0.1) - (pred_vol * 0.01)
-                scenario_rewards.append(step_reward)
-
-            grounded_rewards = torch.stack(scenario_rewards, dim=1) # [batch, horizon]
-
+        scenarios = []
+        for i in range(n):
+            rows = slice(i * batch_size, (i + 1) * batch_size)
             scenarios.append(MarketScenario(
                 name=names[i],
-                trajectory=full_trajectory,
-                rewards=grounded_rewards,
-                confidence=0.9 - (i * 0.1)
+                trajectory=rollouts[:, rows, :].transpose(0, 1).contiguous(),  # [batch, horizon, latent]
+                rewards=rewards[:, rows].transpose(0, 1).contiguous(),        # [batch, horizon]
+                confidence=confidence_value,
+                reasoning=(
+                    "" if grounded
+                    else "Untrained core: this rollout is not a forecast; rewards and confidence are unset"
+                ),
             ))
-
         return scenarios
 
 # =============================================================================
@@ -341,7 +393,6 @@ class WorldModelV2(nn.Module):
         super().__init__()
         self.encoder = UnifiedCrossAssetEncoder(asset_dims, latent_dim)
         self.core = PredictiveMarketCore(latent_dim)
-        self.simulator = FutureScenarioSimulator(self.core)
 
         # Internalized Capabilities
         self.causal_model = CausalDynamicsModel(latent_dim)
@@ -352,10 +403,27 @@ class WorldModelV2(nn.Module):
         self.volatility_head = nn.Linear(latent_dim, 1)    # Predicted volatility
         self.liquidity_head = nn.Linear(latent_dim, 1)     # Predicted liquidity
 
+        # Created after the heads so the rollouts can price risk with the
+        # model's own volatility head.
+        self.simulator = FutureScenarioSimulator(self.core, volatility_head=self.volatility_head)
+
+        # No training pipeline exists for this model (the stages in
+        # v2_training.WorldModelSpecialistTrainer refuse to run); weights are
+        # random until a checkpoint is loaded.
+        self.is_trained = False
+        self._warned_untrained = False
+
     def forward(self, market_data: Dict[str, torch.Tensor], order_size: Optional[torch.Tensor] = None) -> Dict[str, Any]:
         """
         The main 'Think' step of the World Model.
         """
+        if not self.is_trained and not self._warned_untrained:
+            logger.warning(
+                "WorldModelV2 has no trained weights: its outputs are not forecasts "
+                "(scenario rewards and confidence are unset)"
+            )
+            self._warned_untrained = True
+
         # 1. Encode multi-asset state
         z_seq = self.encoder(market_data)
 
@@ -363,7 +431,9 @@ class WorldModelV2(nn.Module):
         current_mu, uncertainty = self.core(z_seq)
 
         # 3. Simulate hypothetical futures
-        scenarios = self.simulator.simulate(current_mu)
+        scenarios = self.simulator.simulate(
+            current_mu, grounded=self.is_trained, uncertainty=uncertainty
+        )
 
         # 4. Probabilistic Regime & Dynamics Assessment
         regime_logits = self.regime_classifier(current_mu)
@@ -398,7 +468,9 @@ class WorldModelV2(nn.Module):
         z_perturbed = self.causal_model.do_intervention(current_mu, intervention)
 
         # Simulate from the perturbed state
-        return self.simulator.simulate(z_perturbed)
+        return self.simulator.simulate(
+            z_perturbed, grounded=self.is_trained, uncertainty=None
+        )
 
     def save(self, path: str):
         torch.save(self.state_dict(), path)
@@ -407,4 +479,5 @@ class WorldModelV2(nn.Module):
     def load(self, path: str):
         # SEC-05: Use weights_only=True for safe loading
         self.load_state_dict(torch.load(path, weights_only=True))
+        self.is_trained = True
         logger.info(f"Model V2 loaded from {path}")
